@@ -1,0 +1,34 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+
+node_modules
+.ddev/ddev-status.json
+*.local
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+dist
+public
+
+backend
+.venv/
+.env
+*.pyc
+__pycache__/
+db.sqlite3
+staticfiles/
+media/
+static/
+index.html
+blocks
