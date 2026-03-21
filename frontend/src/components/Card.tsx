@@ -1,20 +1,41 @@
-
+import { AiFillBug } from "react-icons/ai"
+import { useState } from "react";
 
 type Props = {
   title: string;
-  image: string;
+  image: string | null;
   onClick: () => void;
   subtitle?: string;
-  imgClass?: string
+  imgClass?: string;
 };
 
-export default function Card({ title, image, onClick, subtitle, imgClass="w-full h-48 object-cover" }: Props) {
+export default function Card({ 
+  title, 
+  image, 
+  onClick, 
+  subtitle, 
+  imgClass="w-full h-48 object-contain" 
+}: Props) {
+  const [imgError, setImgError] = useState(false);
+
+  const showImage = image && !imgError;
+
   return (
+
     <div
       onClick={onClick}
       className="bg-gray-800/30 flex flex-col justify-center items-center rounded-lg overflow-hidden shadow hover:scale-105 transition cursor-pointer"
     >
-      <img alt={title} src={image} className={imgClass} />
+      {showImage ? (
+        <img 
+        src={image} 
+        alt={title} 
+        loading="lazy" 
+        className={imgClass}
+        onError={() => setImgError(true)} />
+      ) : (
+        <AiFillBug className="text-sky-500 w-48 h-48" />
+      )}
       <div className="p-4">
         <h2 className="text-lg font-semibold">{title}</h2>
         {subtitle && (
