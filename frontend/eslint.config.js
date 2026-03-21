@@ -1,4 +1,4 @@
-import { defineConfig } from 'eslint/config';
+import {defineConfig} from 'eslint/config';
 import js from '@eslint/js';
 import globals from 'globals';
 import tseslint from 'typescript-eslint';
@@ -34,7 +34,7 @@ export default defineConfig([
       'react/react-in-jsx-scope': 'off', // Not needed in React 17+
       'react/prop-types': 'off', // We're using TypeScript
       'react/jsx-uses-react': 'off', // Not needed in React 17+
-      'react/jsx-key': ['error', { 'checkFragmentShorthand': true }],
+      'react/jsx-key': ['error', {'checkFragmentShorthand': true}],
       'react/no-unescaped-entities': 'off',
     },
   },
@@ -55,7 +55,7 @@ export default defineConfig([
     },
     rules: {
       // General rules
-      'no-console': ['warn', { allow: ['warn', 'error'] }],
+      'no-console': ['warn', {allow: ['warn', 'error']}],
       'no-unused-vars': 'off', // Disabled in favor of TypeScript version
       '@typescript-eslint/no-unused-vars': ['warn'],
       '@typescript-eslint/no-explicit-any': 'warn',

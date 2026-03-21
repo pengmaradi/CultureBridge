@@ -1,5 +1,5 @@
 import { FiSun, FiMoon } from 'react-icons/fi';
-import { useEffect, useState } from 'react'; 
+import { useEffect, useState } from 'react';
 
 type Theme = 'light' | 'dark'
 
