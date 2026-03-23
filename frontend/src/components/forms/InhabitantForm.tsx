@@ -1,0 +1,159 @@
+'use client';
+
+import type { Planets } from '@/data/planets';
+
+type Props = {
+  data: {
+    name: string;
+    birthYear: string;
+    height: string;
+    gender: 'Männlich' | 'Weiblich' | 'Divers';
+    homePlanetId: string;
+  };
+  errors: {
+    name?: string;
+    birthYear?: string;
+    height?: string;
+    homePlanetId?: string;
+  };
+  planets: Planets[];
+  onChange: (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => void;
+  onSubmit: (e: React.SubmitEvent) => void;
+  onCancel: () => void;
+};
+
+export default function InhabitantForm({
+  data,
+  errors,
+  planets,
+  onChange,
+  onSubmit,
+  onCancel,
+}: Props) {
+  return (
+    <form onSubmit={onSubmit}>
+      <h3 className="text-xl font-semibold mb-4">
+        Neuen Bewohner hinzufügen
+      </h3>
+
+      <div className="grid grid-cols-2 gap-4">
+        {/* Name */}
+        <div>
+          <label className="block mb-1 font-medium">Name *</label>
+          <input
+            type="text"
+            name="name"
+            value={data.name}
+            onChange={onChange}
+            className="w-full px-3 py-2 border border-gray-300 rounded-md"
+          />
+          {errors.name && (
+            <small className="text-red-500 block mt-1">
+              {errors.name}
+            </small>
+          )}
+        </div>
+
+        {/* Birth Year */}
+        <div>
+          <label className="block mb-1 font-medium">
+            Geburtsjahr *
+          </label>
+          <input
+            type="number"
+            name="birthYear"
+            value={data.birthYear}
+            onChange={onChange}
+            min="0"
+            className="w-full px-3 py-2 border border-gray-300 rounded-md"
+          />
+          {errors.birthYear && (
+            <small className="text-red-500 block mt-1">
+              {errors.birthYear}
+            </small>
+          )}
+        </div>
+
+        {/* Height */}
+        <div>
+          <label className="block mb-1 font-medium">
+            Grösse (cm) *
+          </label>
+          <input
+            type="number"
+            name="height"
+            value={data.height}
+            onChange={onChange}
+            min="0"
+            className="w-full px-3 py-2 border border-gray-300 rounded-md"
+          />
+          {errors.height && (
+            <small className="text-red-500 block mt-1">
+              {errors.height}
+            </small>
+          )}
+        </div>
+
+        {/* Gender */}
+        <div>
+          <label className="block mb-1 font-medium">
+            Geschlecht *
+          </label>
+          <select
+            name="gender"
+            value={data.gender}
+            onChange={onChange}
+            className="w-full px-3 py-2 border border-gray-300 rounded-md"
+          >
+            <option value="Männlich">Männlich</option>
+            <option value="Weiblich">Weiblich</option>
+            <option value="Divers">Divers</option>
+          </select>
+        </div>
+
+        {/* Home Planet */}
+        <div className="col-span-2">
+          <label className="block mb-1 font-medium">
+            Heimatplanet *
+          </label>
+          <select
+            name="homePlanetId"
+            value={data.homePlanetId}
+            onChange={onChange}
+            required
+            className="w-full px-3 py-2 border border-gray-300 rounded-md"
+          >
+            <option value="">Bitte wählen</option>
+            {planets.map((planet) => (
+              <option key={planet.id} value={planet.id}>
+                {planet.name}
+              </option>
+            ))}
+          </select>
+          {errors.homePlanetId && (
+            <small className="text-red-500 block mt-1">
+              {errors.homePlanetId}
+            </small>
+          )}
+        </div>
+      </div>
+
+      {/* Buttons */}
+      <div className="flex gap-4 mt-5">
+        <button
+          type="submit"
+          className="px-4 py-2 bg-blue-600 text-white rounded-md cursor-pointer hover:bg-blue-700"
+        >
+          Bewohner hinzufügen
+        </button>
+        <button
+          type="button"
+          onClick={onCancel}
+          className="px-4 py-2 bg-red-600 text-white rounded-md cursor-pointer hover:bg-red-700"
+        >
+          Abbrechen
+        </button>
+      </div>
+    </form>
+  );
+}

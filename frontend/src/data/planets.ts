@@ -37,7 +37,7 @@ export const planets: Planets[] = [
       },
       {
         name: 'Anakin Skywalker',
-        birthYear: -41,
+        birthYear: 41,
         height: 188,
         gender: 'Männlich',
       },
@@ -59,7 +59,7 @@ export const planets: Planets[] = [
       },
       {
         name: 'Bail Organa',
-        birthYear: -67,
+        birthYear: 67,
         height: 191,
         gender: 'Männlich',
       },
@@ -75,7 +75,7 @@ export const planets: Planets[] = [
     inhabitants: [
       {
         name: 'Yoda',
-        birthYear: -896,
+        birthYear: 896,
         height: 66,
         gender: 'Männlich',
       },
@@ -91,19 +91,19 @@ export const planets: Planets[] = [
     inhabitants: [
       {
         name: 'Padmé Amidala',
-        birthYear: -46,
+        birthYear: 46,
         height: 165,
         gender: 'Weiblich',
       },
       {
         name: 'Jar Jar Binks',
-        birthYear: -52,
+        birthYear: 52,
         height: 196,
         gender: 'Männlich',
       },
       {
         name: 'Boss Nass',
-        birthYear: -100,
+        birthYear: 100,
         height: 206,
         gender: 'Männlich',
       },
@@ -115,17 +115,17 @@ export const planets: Planets[] = [
     diameter: 7200,
     gravity: 1.1,
     terrain: 'Eis, Tundra',
-    population: 0,
+    population: 2,
     inhabitants: [
       {
         name: 'Han Solo',
-        birthYear: -29,
+        birthYear: 29,
         height: 180,
         gender: 'Männlich',
       },
       {
         name: 'Chewbacca',
-        birthYear: -200,
+        birthYear: 200,
         height: 228,
         gender: 'Männlich',
       },

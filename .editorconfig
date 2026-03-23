@@ -8,31 +8,26 @@ root = true
 charset = utf-8
 end_of_line = lf
 indent_style = space
-indent_size = 4
+indent_size = 2
 insert_final_newline = true
 trim_trailing_whitespace = true
 
-[*.{py,c,cpp,h,rst,md,yml}]
-trim_trailing_whitespace = true
-insert_final_newline = true
-indent_style = space
-
-[*.{py,c,cpp,h}]
+[*.py]
+# Python / PEP 8 standards
 indent_size = 4
+max_line_length = 79
 
-[*.rst]
-indent_size = 3
-
-[*.{css,yml}]
+[*.{js,ts,json,html,yaml,yml,pcss}]
+# Standard web dev nesting
 indent_size = 2
 
-# TS/JS-Files
-[*.{ts,js}]
-indent_size = 2
+[*.{pcss,html}]
+# Ensures CSS and HTML maintain clean structures
+trim_trailing_whitespace = true
 
 # JSON-Files
 [*.json]
-indent_style = tab
+indent_size = 4
 
 # ReST-Files
 [*.{rst,rst.txt}]
@@ -43,31 +38,13 @@ max_line_length = 80
 [*.md]
 max_line_length = 80
 
-# YAML-Files
-[*.{yaml,yml}]
-indent_size = 2
+[*.rst]
+indent_size = 3
 
 # NEON-Files
 [*.neon]
 indent_size = 2
 indent_style = tab
-
-#.eslintrc.json
-[.eslintrc.json]
-indent_size = 2
-indent_style = space
-
-# stylelint
-[.stylelintrc]
-indent_size = 2
-
-# package.json
-[package.json]
-indent_size = 2
-
-# TypoScript
-[*.{typoscript,tsconfig}]
-indent_size = 2
 
 # XLF-Files
 [*.xlf]
