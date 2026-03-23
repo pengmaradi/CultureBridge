@@ -18,6 +18,9 @@ node_modules
 *.sln
 *.sw?
 
+__snapshots__
+*.snap
+
 dist
 public
 tmp
