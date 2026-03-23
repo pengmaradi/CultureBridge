@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import {
   planets as initialPlanets,
   type Planets,
@@ -35,7 +35,14 @@ const inhabitantColumns = [
 
 export default function Home() {
   // ================= STATE =================
-  const [planets, setPlanets] = useState<Planets[]>(initialPlanets);
+  const [planets, setPlanets] = useState<Planets[]>(() => {
+    const saved = localStorage.getItem('planets');
+    return saved ? JSON.parse(saved) : initialPlanets;
+  });
+
+  useEffect(() => {
+    localStorage.setItem('planets', JSON.stringify(planets));
+  }, [planets]);
 
   const [planetSort, setPlanetSort] = useState<SortConfig>(null);
   const [inhabitantSort, setInhabitantSort] = useState<SortConfig>(null);
