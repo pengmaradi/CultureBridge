@@ -1,8 +1,8 @@
-import { useParams } from "react-router-dom";
-import { useEffect, useState } from "react";
-import Loading from "../components/Loading";
-import { swapiFetch } from "../api/swapi";
-import { imageFor } from "../utils/images";
+import { useParams } from 'react-router-dom';
+import { useEffect, useState } from 'react';
+import Loading from '../components/Loading';
+import { swapiFetch } from '../api/swapi';
+import { imageFor } from '../utils/images';
 
 type Film = {
   title: string;

@@ -1,42 +1,42 @@
-import axios from 'axios'
-import {useAuthStore} from '@/store/authStore'
+import axios from 'axios';
+import { useAuthStore } from '@/store/authStore';
 
 const client = axios.create({
   baseURL: '/api/v2',
-  headers: {'Content-Type': 'application/json'},
+  headers: { 'Content-Type': 'application/json' },
   withCredentials: true,
-})
+});
 
 // 从 cookie 读取 CSRF token
 function getCsrfToken(): string {
-  const name = 'csrftoken'
-  const cookies = document.cookie.split(';')
+  const name = 'csrftoken';
+  const cookies = document.cookie.split(';');
   for (const cookie of cookies) {
-    const [key, val] = cookie.trim().split('=')
-    if (key === name) return decodeURIComponent(val)
+    const [key, val] = cookie.trim().split('=');
+    if (key === name) return decodeURIComponent(val);
   }
-  return ''
+  return '';
 }
 
 client.interceptors.request.use(config => {
-  const token = useAuthStore.getState().token
-  if (token) config.headers.Authorization = `Bearer ${token}`
+  const token = useAuthStore.getState().token;
+  if (token) config.headers.Authorization = `Bearer ${token}`;
   // POST/PATCH/PUT/DELETE 加上 CSRF token
   if (['post', 'patch', 'put', 'delete'].includes(config.method || '')) {
-    config.headers['X-CSRFToken'] = getCsrfToken()
+    config.headers['X-CSRFToken'] = getCsrfToken();
   }
-  return config
-})
+  return config;
+});
 
 client.interceptors.response.use(
   res => res,
   err => {
     if (err.response?.status === 401) {
-      useAuthStore.getState().logout()
-      window.location.href = '/login'
+      useAuthStore.getState().logout();
+      window.location.href = '/login';
     }
-    return Promise.reject(err)
-  }
-)
+    return Promise.reject(err);
+  },
+);
 
-export default client
+export default client;

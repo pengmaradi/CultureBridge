@@ -1,8 +1,8 @@
-import { useParams } from "react-router-dom";
-import { useEffect, useState } from "react";
-import Loading from "../components/Loading";
-import { swapiFetch } from "../api/swapi";
-import { imageFor } from "../utils/images";
+import { useParams } from 'react-router-dom';
+import { useEffect, useState } from 'react';
+import Loading from '../components/Loading';
+import { swapiFetch } from '../api/swapi';
+import { imageFor } from '../utils/images';
 
 type Person = {
   name: string;
@@ -22,12 +22,12 @@ export default function PersonDetail() {
     swapiFetch<Person>(`people/${id}/`).then(setPerson);
     const loadImages = async () => {
 
-        try {
-            const imageUrl = await imageFor.person(id);
-            setPeopleImages(imageUrl);
-        } catch (error) {
-            console.error(`Failed to load image for:`, error);
-        }
+      try {
+        const imageUrl = await imageFor.person(id);
+        setPeopleImages(imageUrl);
+      } catch (error) {
+        console.error('Failed to load image for:', error);
+      }
     };
     
     loadImages();

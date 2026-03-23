@@ -1,13 +1,10 @@
-import {defineConfig} from 'eslint/config';
-import js from '@eslint/js';
+// eslint.config.js
 import globals from 'globals';
 import tseslint from 'typescript-eslint';
 import reactPlugin from 'eslint-plugin-react';
 import parser from '@typescript-eslint/parser';
 
-
-export default defineConfig([
-  // Base JavaScript configuration
+export default [
   {
     ignores: [
       'node_modules/**',
@@ -18,31 +15,26 @@ export default defineConfig([
     ],
   },
 
-  // TypeScript configuration
   ...tseslint.configs.recommended,
 
-  // React configuration
   {
     ...reactPlugin.configs.flat.recommended,
     settings: {
       react: {
-        version: '19.2', // Match your React version from package.json
+        version: '19.2',
       },
     },
     rules: {
-      // React specific rules
-      'react/react-in-jsx-scope': 'off', // Not needed in React 17+
-      'react/prop-types': 'off', // We're using TypeScript
-      'react/jsx-uses-react': 'off', // Not needed in React 17+
-      'react/jsx-key': ['error', {'checkFragmentShorthand': true}],
+      'react/react-in-jsx-scope': 'off',
+      'react/prop-types': 'off',
+      'react/jsx-uses-react': 'off',
+      'react/jsx-key': ['error', { checkFragmentShorthand: true }],
       'react/no-unescaped-entities': 'off',
     },
   },
 
-  // Custom rules for all files
   {
     files: ['**/*.{js,ts,tsx}'],
-    extends: [js.configs.recommended],
     languageOptions: {
       ecmaVersion: 'latest',
       sourceType: 'module',
@@ -54,10 +46,12 @@ export default defineConfig([
       },
     },
     rules: {
-      // General rules
-      'no-console': ['warn', {allow: ['warn', 'error']}],
-      'no-unused-vars': 'off', // Disabled in favor of TypeScript version
-      '@typescript-eslint/no-unused-vars': ['warn'],
+      'no-console': 'off', //['warn', { allow: ['warn', 'error'] }],
+      'no-unused-vars': 'off',
+      '@typescript-eslint/no-unused-vars': ['warn', {
+        argsIgnorePattern: '^_',
+        varsIgnorePattern: '^_',
+      }],
       '@typescript-eslint/no-explicit-any': 'warn',
       '@typescript-eslint/explicit-function-return-type': 'off',
       '@typescript-eslint/explicit-module-boundary-types': 'off',
@@ -69,17 +63,14 @@ export default defineConfig([
           allowTaggedTemplates: true,
         },
       ],
-
-      // Code style
       'quotes': ['warn', 'single'],
       'semi': ['warn', 'always'],
-      'indent': ['error', 2],
-      'comma-dangle': ['error', 'always-multiline'],
-      'object-curly-spacing': ['error', 'always'],
+      'indent': ['warn', 2],
+      'comma-dangle': ['warn', 'always-multiline'],
+      'object-curly-spacing': ['warn', 'always'],
     },
   },
 
-  // Configuration for development files
   {
     files: ['**/vite.config.*', '**/eslint.config.*', '**/postcss.config.*'],
     languageOptions: {
@@ -88,4 +79,4 @@ export default defineConfig([
       },
     },
   },
-]);
+];

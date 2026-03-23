@@ -1,15 +1,15 @@
-import { useTranslation } from 'react-i18next'
+import { useTranslation } from 'react-i18next';
 
 const LANGUAGES = [
   { code: 'de', label: 'DE' },
   { code: 'fr', label: 'FR' },
   { code: 'it', label: 'IT' },
   { code: 'en', label: 'EN' },
-]
+];
 
 export default function LanguageSwitcher() {
-  const { i18n } = useTranslation()
-  const current  = i18n.language?.slice(0, 2)
+  const { i18n } = useTranslation();
+  const current  = i18n.language?.slice(0, 2);
 
   return (
     <div className="flex items-center gap-1">
@@ -27,5 +27,5 @@ export default function LanguageSwitcher() {
         </button>
       ))}
     </div>
-  )
+  );
 }

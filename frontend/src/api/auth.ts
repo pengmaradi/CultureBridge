@@ -1,4 +1,4 @@
-import client from './client'
+import client from './client';
 
 export const register = (data: {
   username: string
@@ -12,12 +12,12 @@ export const register = (data: {
   interests?: string
   skills?: string
   needs?: string
-}) => client.post('/users/register/', data)
+}) => client.post('/users/register/', data);
 
 export const login = (username: string, password: string) =>
-  client.post('/users/login/', {username, password})
+  client.post('/users/login/', { username, password });
 
-export const getProfile = () => client.get('/users/profile/')
+export const getProfile = () => client.get('/users/profile/');
 
 export const updateProfile = (data: Partial<{
   bio: string
@@ -28,4 +28,4 @@ export const updateProfile = (data: Partial<{
   needs: string
   native_language: string
   learning_language: string
-}>) => client.patch('/users/profile/', data)
+}>) => client.patch('/users/profile/', data);

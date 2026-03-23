@@ -1,5 +1,5 @@
-import {useLocation} from 'react-router';
-import {useEffect, useState} from 'react';
+import { useLocation } from 'react-router';
+import { useEffect, useState } from 'react';
 import Loading from '../components/Loading';
 
 interface DelayRouterProps {
@@ -7,35 +7,35 @@ interface DelayRouterProps {
     delay?: number;
 }
 
-const DelayRouter: React.FC<DelayRouterProps> = ({children, delay = 500}) => {
-    const [isLoading, setIsLoading] = useState(false);
-    const [pendingPath, setPendingPath] = useState<string | null>(null);
-    const location = useLocation();
+const DelayRouter: React.FC<DelayRouterProps> = ({ children, delay = 500 }) => {
+  const [isLoading, setIsLoading] = useState(false);
+  const [pendingPath, setPendingPath] = useState<string | null>(null);
+  const location = useLocation();
 
-    useEffect(() => {
-        setIsLoading(true);
-        setPendingPath(location.pathname);
+  useEffect(() => {
+    setIsLoading(true);
+    setPendingPath(location.pathname);
 
-        const timer = setTimeout(() => {
-            setIsLoading(false);
-            setPendingPath(null);
-        }, delay);
+    const timer = setTimeout(() => {
+      setIsLoading(false);
+      setPendingPath(null);
+    }, delay);
 
-        return () => clearTimeout(timer);
-    }, [location.pathname, delay]);
+    return () => clearTimeout(timer);
+  }, [location.pathname, delay]);
 
-    return (
-        <>
-            {isLoading && (
-                <Loading text={`Loading ${pendingPath} ...`}/>
-            )}
+  return (
+    <>
+      {isLoading && (
+        <Loading text={`Loading ${pendingPath} ...`}/>
+      )}
 
-            {/* Render the actual content with optional delay */}
-            <>
-                {!isLoading && children}
-            </>
-        </>
-    );
+      {/* Render the actual content with optional delay */}
+      <>
+        {!isLoading && children}
+      </>
+    </>
+  );
 };
 
 export default DelayRouter;

@@ -1,12 +1,12 @@
-import { useEffect, useState, useMemo, useCallback } from "react";
-import { useNavigate } from "react-router-dom";
-import SearchBar from "../components/SearchBar";
-import Pagination from "../components/Pagination";
-import Card from "../components/Card";
-import Loading from "../components/Loading";
-import { swapiFetch } from "../api/swapi";
-import { getIdFromUrl } from "../utils/getIdFromUrl";
-import { imageFor } from "../utils/images";
+import { useEffect, useState, useMemo, useCallback } from 'react';
+import { useNavigate } from 'react-router-dom';
+import SearchBar from '../components/SearchBar';
+import Pagination from '../components/Pagination';
+import Card from '../components/Card';
+import Loading from '../components/Loading';
+import { swapiFetch } from '../api/swapi';
+import { getIdFromUrl } from '../utils/getIdFromUrl';
+import { imageFor } from '../utils/images';
 
 
 type Person = {
@@ -26,7 +26,7 @@ export default function People() {
   const [people, setPeople] = useState<Person[]>([]);
   const [peopleImages, setPeopleImages] = useState<Record<string, string>>({});
   const [loading, setLoading] = useState(true);
-  const [search, setSearch] = useState("");
+  const [search, setSearch] = useState('');
   const [page, setPage] = useState(1);
   const [totalCount, setTotalCount] = useState(0);
 
@@ -38,21 +38,21 @@ export default function People() {
     const loadImages = async () => {
       const entries = await Promise.all(
         people.map(async (p) => {
-          const id = getIdFromUrl(p.url)
+          const id = getIdFromUrl(p.url);
           try {
-            const imageUrl = await imageFor.person(id)
-            return [p.url, imageUrl] as [string, string]
+            const imageUrl = await imageFor.person(id);
+            return [p.url, imageUrl] as [string, string];
           } catch (error) {
             console.error(`Failed to load image for ${p.name}:`, error);
-            return [p.url, ""]
+            return [p.url, ''];
           }
-        })
-      )
-      setPeopleImages(Object.fromEntries(entries))
-  };
+        }),
+      );
+      setPeopleImages(Object.fromEntries(entries));
+    };
   
-  loadImages();
-}, [people]);
+    loadImages();
+  }, [people]);
 
   useEffect(() => {
     setLoading(true);
@@ -64,7 +64,7 @@ export default function People() {
       .finally(() => setLoading(false));
   }, [page, search]);
 
-  const totalPages = useMemo(() => Math.max(1, Math.ceil(totalCount / PAGE_SIZE)), [totalCount])
+  const totalPages = useMemo(() => Math.max(1, Math.ceil(totalCount / PAGE_SIZE)), [totalCount]);
 
   const handleSearchChange = useCallback((v: string) => {
     setPage(1);
@@ -76,7 +76,7 @@ export default function People() {
       const id = getIdFromUrl(url);
       navigate(`/people/${id}`);
     },
-    [navigate]
+    [navigate],
   );
 
   if (loading) return <Loading />;
@@ -93,14 +93,14 @@ export default function People() {
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         {people.map((p) => (
-            <Card
-              key={p.url}
-              title={p.name}
-              subtitle={p.gender}
-              image={peopleImages[p.url] || null }
-              onClick={() => handleCardClick(p.url)}
-            />
-          ))}
+          <Card
+            key={p.url}
+            title={p.name}
+            subtitle={p.gender}
+            image={peopleImages[p.url] || null }
+            onClick={() => handleCardClick(p.url)}
+          />
+        ))}
       </div>
 
       <Pagination page={page} totalPages={totalPages} onChange={setPage} />

@@ -1,12 +1,12 @@
-import { useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
-import SearchBar from "../components/SearchBar";
-import Pagination from "../components/Pagination";
-import Card from "../components/Card";
-import Loading from "../components/Loading";
-import { swapiFetch } from "../api/swapi";
-import { getIdFromUrl } from "../utils/getIdFromUrl";
-import { imageFor } from "../utils/images";
+import { useEffect, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+import SearchBar from '../components/SearchBar';
+import Pagination from '../components/Pagination';
+import Card from '../components/Card';
+import Loading from '../components/Loading';
+import { swapiFetch } from '../api/swapi';
+import { getIdFromUrl } from '../utils/getIdFromUrl';
+import { imageFor } from '../utils/images';
 
 type Film = {
   title: string;
@@ -24,7 +24,7 @@ const PAGE_SIZE = 10;
 export default function Films() {
   const [films, setFilms] = useState<Film[]>([]);
   const [loading, setLoading] = useState(true);
-  const [search, setSearch] = useState("");
+  const [search, setSearch] = useState('');
   const [page, setPage] = useState(1);
   const [totalCount, setTotalCount] = useState(0);
 

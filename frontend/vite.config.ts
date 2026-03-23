@@ -1,14 +1,14 @@
-import {defineConfig, loadEnv} from 'vite';
+import { defineConfig, loadEnv } from 'vite';
 import react from '@vitejs/plugin-react';
-import {resolve} from 'node:path';
+import { resolve } from 'node:path';
 // import { viteStaticCopy } from 'vite-plugin-static-copy';
 
 // 项目根目录
 const PROJECT_ROOT = __dirname;
 
-console.log('*'.repeat(100))
-console.log('start run npm: ', PROJECT_ROOT)
-console.log('*'.repeat(100))
+console.log('*'.repeat(100));
+console.log('start run npm: ', PROJECT_ROOT);
+console.log('*'.repeat(100));
 
 const ENTRY = {
   app: resolve(PROJECT_ROOT, 'src/main.tsx'),
@@ -19,9 +19,9 @@ const ENTRY = {
 
 const OUTPUT = resolve(PROJECT_ROOT, 'public/');
 
-export default defineConfig(({mode}) => {
-  const env = loadEnv(mode, process.cwd(), '')
-  console.log(env.COMMAND_MODE, env.NODE_ENV)
+export default defineConfig(({ mode }) => {
+  const env = loadEnv(mode, process.cwd(), '');
+  console.log(env.COMMAND_MODE, env.NODE_ENV);
   return {
     define: {
       // 'import.meta.env.VITE_NEWS_API_KEY': JSON.stringify(env.VITE_NEWS_API_KEY),
@@ -64,7 +64,7 @@ export default defineConfig(({mode}) => {
     resolve: {
       alias: {
         '@': resolve(PROJECT_ROOT, 'src'),
-      }
+      },
     },
 
     css: {

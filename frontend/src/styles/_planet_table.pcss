@@ -1,0 +1,56 @@
+.planet {
+    @apply flex flex-col space-y-8;
+
+    h2 {
+        @apply text-2xl font-bold mb-4;
+    }
+
+    table {
+        @apply min-w-full border-collapse border border-gray-300/30;
+
+        thead {
+            @apply bg-gray-100/50;
+
+            th {
+                @apply border border-gray-300/30 px-4 py-2 text-left cursor-pointer;
+            }
+        }
+
+        tbody {
+            tr {
+                @apply hover:bg-gray-50/30;
+
+                td {
+                    @apply border border-gray-300/30 px-4 py-2;
+                }
+            }
+        }
+    }
+
+    .add-form {
+        @apply w-full flex gap-4;
+        firm {
+            @apply grow w-full ;
+        }
+
+        h3 {
+            @apply text-xl;
+        }
+
+        label {
+            @apply block text-sm font-medium mb-1;
+        }
+
+        input {
+            @apply w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500;
+        }
+
+        select {
+            @apply w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500
+        }
+
+        button {
+            @apply bg-sky-500 hover:bg-sky-500/50 w-auto rounded-lg p-2 text-sm font-medium disabled:opacity-50 transition-colors
+        }
+    }
+}

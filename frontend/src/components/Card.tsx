@@ -1,5 +1,5 @@
-import { AiFillBug } from "react-icons/ai"
-import { useState } from "react";
+import { AiFillBug } from 'react-icons/ai';
+import { useState } from 'react';
 
 type Props = {
   title: string;
@@ -14,7 +14,7 @@ export default function Card({
   image, 
   onClick, 
   subtitle, 
-  imgClass="w-full h-48 object-contain" 
+  imgClass='w-full h-48 object-contain', 
 }: Props) {
   const [imgError, setImgError] = useState(false);
 
@@ -28,11 +28,11 @@ export default function Card({
     >
       {showImage ? (
         <img 
-        src={image} 
-        alt={title} 
-        loading="lazy" 
-        className={imgClass}
-        onError={() => setImgError(true)} />
+          src={image} 
+          alt={title} 
+          loading="lazy" 
+          className={imgClass}
+          onError={() => setImgError(true)} />
       ) : (
         <AiFillBug className="text-sky-500 w-48 h-48" />
       )}
