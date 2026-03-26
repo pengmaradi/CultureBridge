@@ -33,7 +33,9 @@ export default function LoginPage() {
       <title>{t('auth.signInTo')}</title>
       <div className="flex items-center justify-center px-4">
         <div className="w-full max-w-sm rounded-2xl shadow-sm border border-gray-200 p-8">
-          <h1 className="text-2xl font-semibold text-gray-900 dark:text-gray-100 mb-1">{t('auth.login')} login:</h1>
+          <h1 
+            data-testid="login-heading"
+            className="text-2xl font-semibold text-gray-900 dark:text-gray-100 mb-1">{t('auth.login')}{t('login')}:</h1>
           <p className="text-sm text-gray-500 dark:text-gray-400 mb-6">{t('auth.signInTo')}</p>
 
           {error && (

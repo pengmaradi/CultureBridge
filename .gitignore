@@ -18,6 +18,8 @@ node_modules
 *.sln
 *.sw?
 
+*.test.*
+coverage
 __snapshots__
 *.snap
 
