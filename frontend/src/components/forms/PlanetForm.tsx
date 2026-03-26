@@ -43,8 +43,10 @@ export default function PlanetForm({
       <div className="grid grid-cols-2 gap-4 mb-4">
         {/* Name */}
         <div>
-          <label className="block mb-1 font-medium">Name *</label>
+          <label className="block mb-1 font-medium" htmlFor="name">Name *</label>
           <input
+            id="name"
+            placeholder="name"
             type="text"
             name="name"
             value={data.name}
@@ -60,10 +62,12 @@ export default function PlanetForm({
 
         {/* Diameter */}
         <div>
-          <label className="block mb-1 font-medium">
+          <label className="block mb-1 font-medium" htmlFor="diameter">
             Durchmesser (km) *
           </label>
           <input
+            id="diameter"
+            placeholder="123456789"
             type="number"
             name="diameter"
             value={data.diameter}
@@ -80,10 +84,12 @@ export default function PlanetForm({
 
         {/* Gravity */}
         <div>
-          <label className="block mb-1 font-medium">
+          <label className="block mb-1 font-medium" htmlFor="gravity">
             Gravitation *
           </label>
           <input
+            id="gravity"
+            placeholder="0.9"
             type="number"
             name="gravity"
             value={data.gravity}
@@ -100,10 +106,12 @@ export default function PlanetForm({
 
         {/* Terrain */}
         <div>
-          <label className="block mb-1 font-medium">
+          <label className="block mb-1 font-medium" htmlFor="terrain">
             Terrain *
           </label>
           <input
+            id="terrain"
+            placeholder="Terrain"
             type="text"
             name="terrain"
             value={data.terrain}
@@ -119,10 +127,12 @@ export default function PlanetForm({
 
         {/* Population */}
         <div>
-          <label className="block mb-1 font-medium">
+          <label className="block mb-1 font-medium" htmlFor="population">
             Bevölkerung
           </label>
           <input
+            id="population"
+            placeholder="123,456,000"
             type="number"
             name="population"
             value={data.population}
@@ -146,8 +156,9 @@ export default function PlanetForm({
       <div className="grid grid-cols-2 gap-4 mb-4">
         {/* Inhabitant name */}
         <div>
-          <label className="block mb-1">Name</label>
-          <input
+          <label className="block mb-1" htmlFor="inhabitantName">Name</label>
+          <input id="inhabitantName"
+            placeholder="name"
             type="text"
             name="inhabitantName"
             value={data.inhabitantName}
@@ -158,9 +169,10 @@ export default function PlanetForm({
 
         {/* Birth year */}
         <div>
-          <label className="block mb-1">Geburtsjahr</label>
-          <input
+          <label className="block mb-1" htmlFor="inhabitantBirthYear">Geburtsjahr</label>
+          <input id="inhabitantBirthYear"
             type="number"
+            placeholder="1234"
             name="inhabitantBirthYear"
             value={data.inhabitantBirthYear}
             onChange={onChange}
@@ -176,9 +188,10 @@ export default function PlanetForm({
 
         {/* Height */}
         <div>
-          <label className="block mb-1">Grösse (cm)</label>
-          <input
+          <label className="block mb-1" htmlFor="inhabitantHeight">Grösse (cm)</label>
+          <input id="inhabitantHeight"
             type="number"
+            placeholder="185"
             name="inhabitantHeight"
             value={data.inhabitantHeight}
             onChange={onChange}
@@ -194,8 +207,8 @@ export default function PlanetForm({
 
         {/* Gender */}
         <div>
-          <label className="block mb-1">Geschlecht</label>
-          <select
+          <label className="block mb-1" htmlFor="inhabitantGender">Geschlecht</label>
+          <select id="inhabitantGender"
             name="inhabitantGender"
             value={data.inhabitantGender}
             onChange={onChange}

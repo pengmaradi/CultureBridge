@@ -230,20 +230,24 @@ export default function Home() {
   return (
     <div className="planet p-6 space-y-10">
       {/* Planet Table */}
-      <PlanetTable
-        planets={sortedPlanets}
-        columns={planetColumns}
-        sortConfig={planetSort}
-        onSort={(key) => handleSort(key, 'planet')}
-      />
-
+      <div className="max-w-full overflow-x-auto">
+        <PlanetTable
+          planets={sortedPlanets}
+          columns={planetColumns}
+          sortConfig={planetSort}
+          onSort={(key) => handleSort(key, 'planet')}
+        />
+      </div>
+      
       {/* Inhabitant Table */}
-      <InhabitantTable
-        inhabitants={sortedInhabitants}
-        columns={inhabitantColumns}
-        sortConfig={inhabitantSort}
-        onSort={(key) => handleSort(key, 'inhabitant')}
-      />
+      <div className="max-w-full overflow-x-auto">
+        <InhabitantTable
+          inhabitants={sortedInhabitants}
+          columns={inhabitantColumns}
+          sortConfig={inhabitantSort}
+          onSort={(key) => handleSort(key, 'inhabitant')}
+        />
+      </div>
 
       {/* Buttons */}
       <div className="add-form flex gap-4">

@@ -18,7 +18,7 @@ node_modules
 *.sln
 *.sw?
 
-*.test.*
+# *.test.*
 coverage
 __snapshots__
 *.snap

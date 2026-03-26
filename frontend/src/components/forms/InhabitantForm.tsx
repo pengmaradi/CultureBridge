@@ -39,8 +39,10 @@ export default function InhabitantForm({
       <div className="grid grid-cols-2 gap-4">
         {/* Name */}
         <div>
-          <label className="block mb-1 font-medium">Name *</label>
-          <input
+          <label className="block mb-1 font-medium" htmlFor="name">Name *</label>
+          <input 
+            id="name"
+            placeholder="name"
             type="text"
             name="name"
             value={data.name}
@@ -56,10 +58,11 @@ export default function InhabitantForm({
 
         {/* Birth Year */}
         <div>
-          <label className="block mb-1 font-medium">
+          <label className="block mb-1 font-medium" htmlFor="birthYear">
             Geburtsjahr *
           </label>
-          <input
+          <input id="birthYear"
+            placeholder="1234"
             type="number"
             name="birthYear"
             value={data.birthYear}
@@ -76,10 +79,11 @@ export default function InhabitantForm({
 
         {/* Height */}
         <div>
-          <label className="block mb-1 font-medium">
+          <label className="block mb-1 font-medium" htmlFor="height">
             Grösse (cm) *
           </label>
-          <input
+          <input id="height"
+            placeholder="180"
             type="number"
             name="height"
             value={data.height}
@@ -96,10 +100,10 @@ export default function InhabitantForm({
 
         {/* Gender */}
         <div>
-          <label className="block mb-1 font-medium">
+          <label className="block mb-1 font-medium" htmlFor="gender">
             Geschlecht *
           </label>
-          <select
+          <select id="gender"
             name="gender"
             value={data.gender}
             onChange={onChange}
@@ -113,10 +117,10 @@ export default function InhabitantForm({
 
         {/* Home Planet */}
         <div className="col-span-2">
-          <label className="block mb-1 font-medium">
+          <label className="block mb-1 font-medium" htmlFor="homePlanetId">
             Heimatplanet *
           </label>
-          <select
+          <select id="homePlanetId"
             name="homePlanetId"
             value={data.homePlanetId}
             onChange={onChange}
