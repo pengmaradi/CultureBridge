@@ -1,6 +1,6 @@
 //import { AiFillBug } from 'react-icons/ai';
 import { useState } from 'react';
-import SvgBall from '@/components/SvgBall'
+import SvgBall from '@/components/SvgBall';
 
 type Props = {
   title: string;

@@ -1,10 +1,10 @@
-import { getRandomRGB } from '@/utils/images'
+import { getRandomRGB } from '@/utils/images';
 
 export default function SvgBall() {
-    const color1 = '#' + getRandomRGB(16777299)
-    const color2 = '#' + getRandomRGB(22721500)
+  const color1 = '#' + getRandomRGB(16777299);
+  const color2 = '#' + getRandomRGB(22721500);
 
-    const percent = `${Math.floor(Math.random() * 41) + 35}%`
+  const percent = `${Math.floor(Math.random() * 41) + 35}%`;
   return (
     <svg className="size-60" viewBox="0 0 100 100">
       <defs>

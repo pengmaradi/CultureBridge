@@ -1,197 +1,214 @@
-// MorphingCanvasSoft.tsx
-import { useEffect, useRef, useState } from 'react';
+import { useLayoutEffect, useRef, useState, useMemo } from 'react';
 
-const BLOB_COUNT = 10; // 减少数量，让画面更清爽
+// ── Constants ──────────────────────────────────────────────────────────────
+const BLOB_COUNT = 10;
 
-interface BlobState {
+// ── Config (tweak here) ────────────────────────────────────────────────────
+const CONFIG = {
+  moveDuration: { min: 4, max: 8 },        // seconds per waypoint — smaller = faster
+  phaseSpeed:   { min: 0.001, max: 0.028 }, // morph speed — larger = faster
+  blur:         38,                          // px
+  opacity:      { center: 0.9, mid: 0.06 },
+  lightness:    { center: 55, mid: 15 },       // % — larger = brighter
+  darkHueShift: 180,                           // hue offset in dark mode (0–360)
+} as const;
+
+// ── Types ──────────────────────────────────────────────────────────────────
+interface BlobConfig {
+  size: number;
+  hue: number;
+}
+
+interface BlobState extends BlobConfig {
   x: number;
   y: number;
   targetX: number;
   targetY: number;
-  size: number;
-  hue: number;
-  saturation: number;
-  lightness: number;
-  shape: number;
-  speed: number;
+  phase: number;
+  phaseSpeed: number;
+  t: number;
+  duration: number;
 }
 
-export default function Morphing() {
-  const canvasRef = useRef<HTMLCanvasElement>(null);
-  const blobsRef = useRef<BlobState[]>([]);
-  const [dimensions, setDimensions] = useState({ width: 0, height: 0 });
-  const animationRef = useRef<number>(undefined);
+// ── Helpers ────────────────────────────────────────────────────────────────
+const rand = (min: number, max: number) => min + Math.random() * (max - min);
 
-  // 初始化 blobs
-  useEffect(() => {
-    const updateDimensions = () => {
-      const width = window.innerWidth;
-      const height = window.innerHeight;
-      setDimensions({ width, height });
-      
-      if (canvasRef.current) {
-        canvasRef.current.width = width;
-        canvasRef.current.height = height;
-      }
-    };
-    
-    updateDimensions();
-    window.addEventListener('resize', updateDimensions);
-    
-    return () => window.removeEventListener('resize', updateDimensions);
+const smoothstep = (t: number) => t * t * (3 - 2 * t);
+
+function drawBlob(
+  ctx: CanvasRenderingContext2D,
+  cx: number,
+  cy: number,
+  radius: number,
+  phase: number,
+) {
+  const POINTS = 8;
+  ctx.beginPath();
+  for (let j = 0; j <= POINTS; j++) {
+    const angle = (j / POINTS) * Math.PI * 2;
+    const wobble =
+      1 +
+      0.30 * Math.sin(phase + j * 2.4) +
+      0.15 * Math.cos(phase * 1.3 + j * 3.7);
+    const x = cx + Math.cos(angle) * radius * wobble;
+    const y = cy + Math.sin(angle) * radius * wobble;
+    j === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+  }
+  ctx.closePath();
+}
+
+function createBlobState(
+  config: BlobConfig,
+  canvasW: number,
+  canvasH: number,
+): BlobState {
+  return {
+    ...config,
+    x:          rand(0, canvasW),
+    y:          rand(0, canvasH),
+    targetX:    rand(0, canvasW),
+    targetY:    rand(0, canvasH),
+    phase:      rand(0, Math.PI * 2),
+    phaseSpeed: rand(CONFIG.phaseSpeed.min, CONFIG.phaseSpeed.max),
+    t:          0,
+    duration:   rand(CONFIG.moveDuration.min, CONFIG.moveDuration.max),
+  };
+}
+
+// ── Component ──────────────────────────────────────────────────────────────
+export default function Morphing() {
+  const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const [mounted, setMounted] = useState(false);
+
+  useLayoutEffect(() => {
+    setMounted(true);
   }, []);
 
-  // 初始化 blob 配置 - 使用柔和的颜色
-  useEffect(() => {
-    if (dimensions.width === 0) return;
-    
-    blobsRef.current = Array.from({ length: BLOB_COUNT }).map((_, i) => ({
-      x: Math.random() * dimensions.width,
-      y: Math.random() * dimensions.height,
-      targetX: Math.random() * dimensions.width,
-      targetY: Math.random() * dimensions.height,
-      size: 120 + Math.sin(i) * 40,
-      hue: 200 + i * 30, // 蓝绿色系为主
-      saturation: 40 + Math.random() * 80, // 降低饱和度 40-70%
-      lightness: 50 + Math.random() * 20, // 中等亮度 50-70%
-      shape: 0,
-      speed: 0.003 + Math.random() * 0.008,
-    }));
-  }, [dimensions]);
+  const blobConfigs = useMemo<BlobConfig[]>(
+    () =>
+      Array.from({ length: BLOB_COUNT }, (_, i) => ({
+        size: 100 + Math.sin(i) * 50,
+        hue:  i * 36,
+      })),
+    [],
+  );
 
-  // 绘制单个 blob - 柔和的渐变
-  const drawBlob = (
-    ctx: CanvasRenderingContext2D,
-    blob: BlobState,
-    time: number
-  ) => {
-    const { x, y, size, hue, saturation, lightness, shape } = blob;
-    
-    ctx.save();
-    ctx.beginPath();
-    
-    const centerX = x + size / 2;
-    const centerY = y + size / 2;
-    const points = 12;
-    const angleStep = (Math.PI * 2) / points;
-    
-    for (let i = 0; i <= points; i++) {
-      const angle = i * angleStep;
-      let radius = size / 2;
-      
-      // 柔和的变形
-      const wave1 = Math.sin(angle * 3 + time * 0.001);
-      const wave2 = Math.cos(angle * 4 + time * 0.0008);
-      const deformation = 0.08 * (wave1 + wave2) * (Math.sin(shape) + 1);
-      
-      radius = radius * (0.9 + deformation);
-      
-      const px = centerX + Math.cos(angle) * radius;
-      const py = centerY + Math.sin(angle) * radius;
-      
-      if (i === 0) {
-        ctx.moveTo(px, py);
-      } else {
-        ctx.lineTo(px, py);
-      }
-    }
-    
-    ctx.closePath();
-    
-    // 柔和的径向渐变
-    const gradient = ctx.createRadialGradient(
-      centerX - size * 0.25, centerY - size * 0.25, 0,
-      centerX, centerY, size * 0.7
+  // Track dark mode via ref so the animation loop always reads the latest value
+  const isDarkRef = useRef(
+    document.documentElement.classList.contains('dark'),
+  );
+
+  useLayoutEffect(() => {
+    const observer = new MutationObserver(() => {
+      isDarkRef.current = document.documentElement.classList.contains('dark');
+    });
+    observer.observe(document.documentElement, {
+      attributes:      true,
+      attributeFilter: ['class'],
+    });
+    return () => observer.disconnect();
+  }, []);
+
+  useLayoutEffect(() => {
+    if (!mounted) return;
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    // Resize
+    const resize = () => {
+      canvas.width  = window.innerWidth;
+      canvas.height = window.innerHeight;
+    };
+    resize();
+    window.addEventListener('resize', resize);
+
+    // Offscreen canvas for blur compositing
+    const offscreen = document.createElement('canvas');
+    const offCtx    = offscreen.getContext('2d')!;
+
+    // Init blobs
+    const blobs: BlobState[] = blobConfigs.map((cfg) =>
+      createBlobState(cfg, canvas.width, canvas.height),
     );
-    
-    // 使用较低的饱和度和合适的亮度
-    gradient.addColorStop(0, `hsla(${hue}, ${saturation}%, ${lightness + 10}%, 0.4)`);
-    gradient.addColorStop(0.5, `hsla(${hue + 15}, ${saturation - 5}%, ${lightness}%, 0.3)`);
-    gradient.addColorStop(1, `hsla(${hue + 30}, ${saturation - 10}%, ${lightness - 10}%, 0.2)`);
-    
-    ctx.fillStyle = gradient;
-    ctx.filter = 'blur(35px)'; // 更柔和的模糊
-    ctx.fill();
-    ctx.filter = 'none';
-    ctx.restore();
-  };
 
-  // 绘制背景光晕
-  const drawBackgroundGlow = (ctx: CanvasRenderingContext2D, width: number, height: number) => {
-    const gradient = ctx.createLinearGradient(0, 0, width, height);
-    gradient.addColorStop(0, 'rgba(20, 30, 50, 0.3)');
-    gradient.addColorStop(0.5, 'rgba(15, 25, 45, 0.2)');
-    gradient.addColorStop(1, 'rgba(10, 20, 40, 0.1)');
-    
-    ctx.fillStyle = gradient;
-    ctx.fillRect(0, 0, width, height);
-  };
+    // Animation loop
+    let rafId: number;
+    let last = performance.now();
 
-  // 动画循环
-  useEffect(() => {
-    if (blobsRef.current.length === 0) return;
-    
-    let lastTime = performance.now();
-    
-    const animate = (currentTime: number) => {
-      const delta = Math.min(currentTime - lastTime, 100) / 1000;
-      lastTime = currentTime;
-      
-      const canvas = canvasRef.current;
-      if (!canvas) return;
-      
-      const ctx = canvas.getContext('2d');
-      if (!ctx) return;
-      
-      // 更新 blob 位置
-      blobsRef.current.forEach((blob) => {
-        const dx = blob.targetX - blob.x;
-        const dy = blob.targetY - blob.y;
-        blob.x += dx * blob.speed * 20 * delta;
-        blob.y += dy * blob.speed * 20 * delta;
-        
-        blob.shape = (blob.shape + 0.005) % (Math.PI * 2);
-        
-        if (Math.abs(dx) < 8 && Math.abs(dy) < 8) {
-          blob.targetX = Math.random() * (canvas.width - blob.size);
-          blob.targetY = Math.random() * (canvas.height - blob.size);
-          
-          // 缓慢变化颜色
-          blob.hue = (blob.hue + (Math.random() - 0.5) * 20) % 360;
-          blob.saturation = Math.min(70, Math.max(30, blob.saturation + (Math.random() - 0.5) * 5));
-        }
-        
-        blob.x = Math.min(Math.max(blob.x, -blob.size * 0.5), canvas.width - blob.size * 0.5);
-        blob.y = Math.min(Math.max(blob.y, -blob.size * 0.5), canvas.height - blob.size * 0.5);
-      });
-      
-      // 清空并重绘 - 使用半透明清除，产生柔和拖尾
+    const tick = (now: number) => {
+      const dt = Math.min((now - last) / 1000, 0.05);
+      last = now;
+
       ctx.clearRect(0, 0, canvas.width, canvas.height);
-      
-      // 绘制背景光晕
-      drawBackgroundGlow(ctx, canvas.width, canvas.height);
-      
-      // 绘制所有 blobs
-      blobsRef.current.forEach((blob) => {
-        drawBlob(ctx, blob, currentTime);
-      });
-      
-      animationRef.current = requestAnimationFrame(animate);
-    };
-    
-    animationRef.current = requestAnimationFrame(animate);
-    
-    return () => {
-      if (animationRef.current) {
-        cancelAnimationFrame(animationRef.current);
+
+      // Sync offscreen size
+      if (
+        offscreen.width  !== canvas.width ||
+        offscreen.height !== canvas.height
+      ) {
+        offscreen.width  = canvas.width;
+        offscreen.height = canvas.height;
       }
+      offCtx.clearRect(0, 0, offscreen.width, offscreen.height);
+
+      for (const b of blobs) {
+        b.phase += b.phaseSpeed;
+        b.t     += dt / b.duration;
+
+        if (b.t >= 1) {
+          b.x        = b.targetX;
+          b.y        = b.targetY;
+          b.targetX  = rand(0, canvas.width);
+          b.targetY  = rand(0, canvas.height);
+          b.t        = 0;
+          b.duration = rand(CONFIG.moveDuration.min, CONFIG.moveDuration.max);
+        }
+
+        const ease = smoothstep(b.t);
+        const cx   = b.x + (b.targetX - b.x) * ease;
+        const cy   = b.y + (b.targetY - b.y) * ease;
+        const r    = b.size * 1.2;
+
+        const hue  = (b.hue + (isDarkRef.current ? CONFIG.darkHueShift : 0)) % 360;
+        const lum  = CONFIG.lightness;
+        const grad = offCtx.createRadialGradient(
+          cx - r * 0.2, cy - r * 0.2, 0,
+          cx, cy, r,
+        );
+        grad.addColorStop(0,   `hsla(${hue},      100%, ${lum.center}%, ${CONFIG.opacity.center})`);
+        grad.addColorStop(0.6, `hsla(${hue + 40}, 100%, ${lum.mid}%,    ${CONFIG.opacity.mid})`);
+        grad.addColorStop(1,   `hsla(${hue + 60}, 100%, 40%, 0)`);
+
+        offCtx.save();
+        offCtx.filter    = `blur(${CONFIG.blur}px)`;
+        offCtx.fillStyle = grad;
+        drawBlob(offCtx, cx, cy, r, b.phase);
+        offCtx.fill();
+        offCtx.restore();
+      }
+
+      ctx.globalCompositeOperation = 'source-over';
+      ctx.drawImage(offscreen, 0, 0);
+
+      rafId = requestAnimationFrame(tick);
     };
-  }, [dimensions]);
+
+    rafId = requestAnimationFrame(tick);
+
+    return () => {
+      cancelAnimationFrame(rafId);
+      window.removeEventListener('resize', resize);
+    };
+  }, [mounted, blobConfigs]);
+
+  if (!mounted) return null;
 
   return (
     <canvas
       ref={canvasRef}
-      className="fixed inset-0 w-full h-full -z-1 pointer-events-none"
+      className="fixed inset-0 w-full h-full -z-1 pointer-events-none bg-sky-400/20 dark:bg-sky-400/10"
     />
   );
 }

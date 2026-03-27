@@ -2,7 +2,7 @@ import { useParams } from 'react-router-dom';
 import { useEffect, useState } from 'react';
 import Loading from '@/components/Loading';
 import { swapiFetch } from '@/api/swapi';
-import SvgBall from '@/components/SvgBall'
+import SvgBall from '@/components/SvgBall';
 
 interface Person {
   name: string
@@ -34,14 +34,14 @@ export default function PlanetDetail() {
     if (!id) return;
 
     swapiFetch<Planet>(`planets/${id}/`).then(async (planetData) => {
-      setPlanet(planetData)
+      setPlanet(planetData);
 
       if (planetData.residents.length) {
-        setLoadingResidents(true)
+        setLoadingResidents(true);
 
         try {
           const residentsData = await Promise.all(
-            planetData.residents.map(url => fetch(url).then(res => res.json()))
+            planetData.residents.map(url => fetch(url).then(res => res.json())),
           );
 
           setResidents(residentsData);
@@ -72,18 +72,18 @@ export default function PlanetDetail() {
           <h2 className="text-2xl font-semibold mb-4">Residents ({planet.residents.length})</h2>
           {loadingResidents ? (
             <Loading />
-            ) : residents ? (
-              <ul className="space-y-2 ml-8">
-                {residents.map((person) => (
-                  <li key={person.name} className="text-gray-200">
-                    {person.name} - {person.birth_year} - {person.gender}
-                  </li>
-                ))}
-              </ul>
-            ) : (
-              <p className="text-gray-400">No known residents</p>
-            )}
-          </div>
+          ) : residents ? (
+            <ul className="space-y-2 ml-8">
+              {residents.map((person) => (
+                <li key={person.name} className="text-gray-200">
+                  {person.name} - {person.birth_year} - {person.gender}
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p className="text-gray-400">No known residents</p>
+          )}
+        </div>
       </div>
     </div>
   );

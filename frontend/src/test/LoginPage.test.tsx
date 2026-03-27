@@ -8,7 +8,7 @@ describe('LoginPage', () => {
     render(
       <MemoryRouter>
         <LoginPage />
-      </MemoryRouter>
+      </MemoryRouter>,
     );
     const linkElement = screen.getByTestId('login-heading');
     expect(linkElement).toBeInTheDocument();

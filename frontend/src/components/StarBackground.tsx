@@ -292,7 +292,7 @@ const StarBackgroundWithDebounce: React.FC = () => {
       const gradient = ctx.createLinearGradient(meteor.x, meteor.y, endX, endY);
       gradient.addColorStop(0, `${meteorColor[0]}${meteor.alpha * 0.9})`);
       gradient.addColorStop(0.6, `${meteorColor[1]}${meteor.alpha * 0.5})`);
-      gradient.addColorStop(1, `rgba(255, 255, 255, 0)`);
+      gradient.addColorStop(1, 'rgba(255, 255, 255, 0)');
       
       ctx.beginPath();
       ctx.moveTo(meteor.x, meteor.y);
@@ -362,7 +362,7 @@ const StarBackgroundWithDebounce: React.FC = () => {
     observer.observe(window.document.documentElement, { attributes: true, attributeFilter: ['class'] });
 
     // Animation loop
-    let startTime = performance.now();
+    const startTime = performance.now();
     let animationFrameId: number;
     
     const animate = (currentTime: number) => {
