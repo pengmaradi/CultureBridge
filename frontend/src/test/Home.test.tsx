@@ -5,7 +5,7 @@
 import { render, screen } from '@testing-library/react';
 import { expect, test } from 'vitest';
 import { MemoryRouter } from 'react-router-dom';
-import People from "../pages/People";
+import People from "@/pages/People";
 
 test('People 页面快照应该保持一致', async () => {
   //console.log('当前环境：', navigator.userAgent);

@@ -1,0 +1,108 @@
+{
+  "translation": {
+    "nav": {
+      "matches": "Matches",
+      "logout":  "Logout"
+    },
+    "auth": {
+      "culture": "Culture",
+      "brige": "Bridge",
+      "logoText":          "CultureBridge",
+      "login":             "Sign in",
+      "register":          "Register",
+      "username":          "Username",
+      "email":             "Email",
+      "password":          "Password",
+      "confirmPassword":   "Confirm password",
+      "noAccount":         "No account?",
+      "hasAccount":        "Already have an account?",
+      "signingIn":         "Signing in...",
+      "creating":          "Creating account...",
+      "invalidCredentials":"Invalid username or password.",
+      "welcomeBack":       "Welcome back",
+      "signInTo":          "Sign in to CultureBridge",
+      "joinTitle":         "Join CultureBridge",
+      "joinSubtitle":      "Connect through culture and language"
+    },
+    "dashboard": {
+      "greeting":    "Hello, {{name}} 👋",
+      "subtitle":    "Your active cultural exchange tasks",
+      "noTasks":     "No active tasks yet.",
+      "aiPreparing": "Your AI match is being prepared!",
+      "autoRefresh": "Auto-refreshes every 30 seconds",
+      "viewTask":    "View task",
+      "feedback":    "Submit feedback"
+    },
+    "task": {
+      "level":    "Level {{n}}",
+      "online":   "Online",
+      "offline":  "Offline",
+      "with":     "with {{name}}",
+      "completed":"Task completed — submit feedback"
+    },
+    "feedback": {
+      "title":       "How did it go?",
+      "subtitle":    "Your feedback helps AI generate the next task.",
+      "mood":        "How was the experience?",
+      "nextType":    "What would you like next?",
+      "online":      "Online",
+      "offline":     "Meet up",
+      "same":        "Same type",
+      "comment":     "Comment",
+      "optional":    "(optional)",
+      "placeholder": "Share how it went...",
+      "submit":      "Submit feedback",
+      "submitting":  "Submitting...",
+      "submitted":   "Feedback submitted!",
+      "waiting":     "Waiting for your partner. AI will generate the next task.",
+      "moodLabels": {
+        "1": "Very difficult",
+        "2": "Difficult",
+        "3": "OK",
+        "4": "Good",
+        "5": "Excellent"
+      }
+    },
+    "matches": {
+      "activeExchanges": "Active exchanges",
+      "aiSuggested":     "AI suggested matches",
+      "similarity":      "{{pct}}% match",
+      "noCandidates":    "No new candidates right now. Check back later!",
+      "startExchange":   "Start exchange",
+      "connecting":      "Connecting...",
+      "nativeLanguage":  "Native language",
+      "learning":        "Learning"
+    },
+    "profile": {
+      "memberSince":    "Member since {{date}}",
+      "edit":           "Edit profile",
+      "save":           "Save changes",
+      "cancel":         "Cancel",
+      "saving":         "Saving...",
+      "saved":          "Profile updated successfully!",
+      "languages":      "Languages",
+      "native":         "Native language",
+      "learning":       "Learning",
+      "location":       "Location",
+      "city":           "City",
+      "canton":         "Canton",
+      "interests":      "Interests & Skills",
+      "interestsLabel": "Interests",
+      "skills":         "Skills I offer",
+      "needs":          "What I want to learn",
+      "bio":            "About me",
+      "bioPlaceholder": "Tell your exchange partner a little about yourself..."
+    },
+    "notification": {
+      "newTask":  "New task with {{name}}!",
+      "viewTask": "View task",
+      "dismiss":  "Dismiss"
+    },
+    "community": {
+        "bord": "Community board",
+        "exchanges": "Completed exchanges from the KulturBrücke community",
+        "notask": "No completed tasks yet.",
+        "toolbar": "Customize Toolbar…"
+    }
+  }
+}

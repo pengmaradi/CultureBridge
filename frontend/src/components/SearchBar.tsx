@@ -24,7 +24,8 @@ export default function SearchBar({ value, onChange, debounceMs = 500 }: Props) 
   }, [inputValue, debounceMs, onChange, value]);
 
   return (
-    <input
+    <input 
+      name="search"
       value={inputValue}
       onChange={(e) => setInputValue(e.target.value)}
       placeholder="Search..."

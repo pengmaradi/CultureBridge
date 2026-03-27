@@ -1,12 +1,12 @@
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import SearchBar from '../components/SearchBar';
-import Pagination from '../components/Pagination';
-import Card from '../components/Card';
-import Loading from '../components/Loading';
-import { swapiFetch } from '../api/swapi';
-import { getIdFromUrl } from '../utils/getIdFromUrl';
-import { imageFor } from '../utils/images';
+import SearchBar from '@/components/SearchBar';
+import Pagination from '@/components/Pagination';
+import Card from '@/components/Card';
+import Loading from '@/components/Loading';
+import { swapiFetch } from '@/api/swapi';
+import { getIdFromUrl } from '@/utils/getIdFromUrl';
+import { imageFor } from '@/utils/images';
 
 type Planet = {
   name: string;
@@ -63,7 +63,7 @@ export default function Planets() {
               title={p.name}
               subtitle={p.climate}
               image={imageFor.planet(id)}
-              imgClass="h-48 w-48 object-cover rounded-full"
+              imgClass="h-48 w-48 shadow-xl/30 dark:shadow-xl/90 object-cover rounded-full"
               onClick={() => navigate(`/planets/${id}`)}
             />
           );

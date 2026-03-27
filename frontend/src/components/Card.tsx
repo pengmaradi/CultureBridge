@@ -1,5 +1,6 @@
-import { AiFillBug } from 'react-icons/ai';
+//import { AiFillBug } from 'react-icons/ai';
 import { useState } from 'react';
+import SvgBall from '@/components/SvgBall'
 
 type Props = {
   title: string;
@@ -34,7 +35,7 @@ export default function Card({
           className={imgClass}
           onError={() => setImgError(true)} />
       ) : (
-        <AiFillBug className="text-sky-500 w-48 h-48" />
+        <SvgBall />
       )}
       <div className="p-4">
         <h2 className="text-lg font-semibold">{title}</h2>

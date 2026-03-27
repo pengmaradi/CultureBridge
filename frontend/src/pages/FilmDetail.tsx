@@ -1,8 +1,8 @@
 import { useParams } from 'react-router-dom';
 import { useEffect, useState } from 'react';
-import Loading from '../components/Loading';
-import { swapiFetch } from '../api/swapi';
-import { imageFor } from '../utils/images';
+import Loading from '@/components/Loading';
+import { swapiFetch } from '@/api/swapi';
+import { imageFor } from '@/utils/images';
 
 type Film = {
   title: string;
@@ -26,6 +26,7 @@ export default function FilmDetail() {
 
   return (
     <div className="grid md:grid-cols-[auto,1fr] gap-6">
+      
       <img alt="film"
         src={imageFor.film(id!)}
         className="w-64 rounded shadow object-cover"

@@ -1,8 +1,8 @@
 import { useParams } from 'react-router-dom';
 import { useEffect, useState } from 'react';
-import Loading from '../components/Loading';
-import { swapiFetch } from '../api/swapi';
-import { imageFor } from '../utils/images';
+import Loading from '@/components/Loading';
+import { swapiFetch } from '@/api/swapi';
+import SvgBall from '@/components/SvgBall'
 
 type Planet = {
   name: string;
@@ -24,11 +24,7 @@ export default function PlanetDetail() {
 
   return (
     <div className="grid md:grid-cols-[auto,1fr] gap-6">
-      <img alt="planet"
-        src={imageFor.planet(id!)}
-        className="w-64 rounded shadow object-cover"
-      />
-
+      <SvgBall />
       <div>
         <h1 className="text-3xl font-bold mb-4">{planet.name}</h1>
         <div className="space-y-2 text-gray-200">

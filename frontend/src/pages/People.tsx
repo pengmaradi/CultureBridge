@@ -1,12 +1,12 @@
 import { useEffect, useState, useMemo, useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
-import SearchBar from '../components/SearchBar';
-import Pagination from '../components/Pagination';
-import Card from '../components/Card';
-import Loading from '../components/Loading';
-import { swapiFetch } from '../api/swapi';
-import { getIdFromUrl } from '../utils/getIdFromUrl';
-import { imageFor } from '../utils/images';
+import SearchBar from '@/components/SearchBar';
+import Pagination from '@/components/Pagination';
+import Card from '@/components/Card';
+import Loading from '@/components/Loading';
+import { swapiFetch } from '@/api/swapi';
+import { getIdFromUrl } from '@/utils/getIdFromUrl';
+import { imageFor } from '@/utils/images';
 
 
 type Person = {

@@ -1,7 +1,6 @@
 
-const getRandomRGB = () => {
-  const hex = Math.floor(Math.random() * 16777215).toString(16).padStart(6, '0');
-  return hex;
+export const getRandomRGB = (n = 16777215) => {
+  return Math.floor(Math.random() * n).toString(16).padStart(6, '0');
 };
 
 export const imageFor = {
@@ -13,7 +12,7 @@ export const imageFor = {
   },
 
   planet: (id: string) =>
-    `https://placeholders.xyz/300x200/${getRandomRGB()}/${getRandomRGB()}?text=Planet-${id}`,
+    `https://placehold.co/300X300/${getRandomRGB()}/${getRandomRGB()}?text=Planet-${id}`,
   film: (id: string) =>
-    `https://placeholders.xyz/300x200/${getRandomRGB()}/${getRandomRGB()}?text=Film-${id}`,
+    `https://placehold.co/300X200/${getRandomRGB()}/${getRandomRGB()}?text=Film-${id}`,
 };
