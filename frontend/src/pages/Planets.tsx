@@ -8,10 +8,15 @@ import { swapiFetch } from '@/api/swapi';
 import { getIdFromUrl } from '@/utils/getIdFromUrl';
 import { imageFor } from '@/utils/images';
 
-type Planet = {
+
+interface Planet {
   name: string;
-  url: string;
   climate: string;
+  terrain: string;
+  gravity: string;
+  population: string;
+  residents: string[];
+  url: string;
 };
 
 type ApiResponse = {

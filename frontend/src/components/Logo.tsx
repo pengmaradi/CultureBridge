@@ -127,7 +127,7 @@ const Logo = ({
       className="flex gap-2 items-center justify-center text-xl font-semibold"
     >
       <span ref={cultureRef} className={'culture ' + textColor}>
-        {t('auth.culture', { defaultValue: 'Planeten' })}
+        {t('_auth.culture', { defaultValue: 'Planeten' })}
       </span>
 
       <span ref={iconRef}>
@@ -135,7 +135,7 @@ const Logo = ({
       </span>
 
       <span ref={bridgeRef} className={'bridge ' + textColor}>
-        {t('auth.brige', { defaultValue: 'I' })}
+        {t('_auth.brige', { defaultValue: 'II' })}
       </span>
 
       <span className="sr-only">{t('auth.logoText')}</span>
