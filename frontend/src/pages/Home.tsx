@@ -14,23 +14,25 @@ import PlanetTable from '@/components/table/PlanetTable';
 import InhabitantTable from '@/components/table/InhabitantTable';
 import PlanetForm from '@/components/forms/PlanetForm';
 import InhabitantForm from '@/components/forms/InhabitantForm';
+import i18n from '@/i18n';
+
 
 // 表格列配置
 const planetColumns = [
-  { key: 'name' as keyof Planets, label: 'Name' },
-  { key: 'diameter' as keyof Planets, label: 'Durchmesser in km' },
-  { key: 'gravity' as keyof Planets, label: 'Gravitation' },
-  { key: 'terrain' as keyof Planets, label: 'Terrain' },
-  { key: 'population' as keyof Planets, label: 'Bevölkerung' },
-  { key: 'inhabitants' as keyof Planets, label: 'Bewohner' },
+  { key: 'name' as keyof Planets, label: i18n.t('planet.name') },
+  { key: 'diameter' as keyof Planets, label: i18n.t('planet.diameter') },
+  { key: 'gravity' as keyof Planets, label: i18n.t('planet.gravity') },
+  { key: 'terrain' as keyof Planets, label: i18n.t('planet.terrain') },
+  { key: 'population' as keyof Planets, label: i18n.t('planet.population') },
+  { key: 'inhabitants' as keyof Planets, label: i18n.t('planet.inhabitants') },
 ];
 
 const inhabitantColumns = [
-  { key: 'name' as keyof Inhabitants, label: 'Name' },
-  { key: 'birthYear' as keyof Inhabitants, label: 'Geburtsjahr' },
-  { key: 'height' as keyof Inhabitants, label: 'Grösse in cm' },
-  { key: 'gender' as keyof Inhabitants, label: 'Geschlecht' },
-  { key: 'homePlanet' as keyof Inhabitants, label: 'Heimatplanet' },
+  { key: 'name' as keyof Inhabitants, label: i18n.t('planet.name') },
+  { key: 'birthYear' as keyof Inhabitants, label: i18n.t('planet.birthYear') },
+  { key: 'height' as keyof Inhabitants, label: i18n.t('planet.height') },
+  { key: 'gender' as keyof Inhabitants, label: i18n.t('planet.gender') },
+  { key: 'homePlanet' as keyof Inhabitants, label: i18n.t('planet.homePlanet') },
 ];
 
 export default function Home() {
@@ -60,14 +62,14 @@ export default function Home() {
     inhabitantName: '',
     inhabitantBirthYear: '',
     inhabitantHeight: '',
-    inhabitantGender: 'Männlich' as 'Männlich' | 'Weiblich' | 'Divers',
+    inhabitantGender: i18n.t('planet.man') as 'Männlich' | 'Weiblich' | 'Divers',
   });
 
   const [newInhabitant, setNewInhabitant] = useState({
     name: '',
     birthYear: '',
     height: '',
-    gender: 'Männlich' as 'Männlich' | 'Weiblich' | 'Divers',
+    gender: i18n.t('planet.man') as 'Männlich' | 'Weiblich' | 'Divers',
     homePlanetId: '',
   });
 
@@ -251,16 +253,17 @@ export default function Home() {
 
       {/* Buttons */}
       <div className="add-form flex gap-4">
-        <button onClick={() => setShowPlanetForm(!showPlanetForm)}>
-          Planet hinzufügen
+        <button type="button"
+          onClick={() => setShowPlanetForm(!showPlanetForm)}>
+          {i18n.t('planet.addPlanet')}
         </button>
 
-        <button
+        <button type="button"
           onClick={() =>
             setShowInhabitantForm(!showInhabitantForm)
           }
         >
-          Bewohner hinzufügen
+          {i18n.t('planet.addInhabitant')}
         </button>
       </div>
 

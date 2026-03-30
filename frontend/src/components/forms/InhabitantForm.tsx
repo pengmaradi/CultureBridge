@@ -1,6 +1,7 @@
 'use client';
 
 import type { Planets } from '@/data/planets';
+import { useTranslation } from 'react-i18next';
 
 type Props = {
   data: {
@@ -30,16 +31,18 @@ export default function InhabitantForm({
   onSubmit,
   onCancel,
 }: Props) {
+  const { t } = useTranslation();
+  
   return (
     <form onSubmit={onSubmit}>
       <h3 className="text-xl font-semibold mb-4">
-        Neuen Bewohner hinzufügen
+        {t('inhabitant.addNewInhabitant')}
       </h3>
 
       <div className="grid grid-cols-2 gap-4">
         {/* Name */}
         <div>
-          <label className="block mb-1 font-medium" htmlFor="name">Name *</label>
+          <label className="block mb-1 font-medium" htmlFor="name">{t('planet.name')} *</label>
           <input 
             id="name"
             placeholder="name"
@@ -59,7 +62,7 @@ export default function InhabitantForm({
         {/* Birth Year */}
         <div>
           <label className="block mb-1 font-medium" htmlFor="birthYear">
-            Geburtsjahr *
+            {t('planet.birthYear')} *
           </label>
           <input id="birthYear"
             placeholder="1234"
@@ -80,7 +83,7 @@ export default function InhabitantForm({
         {/* Height */}
         <div>
           <label className="block mb-1 font-medium" htmlFor="height">
-            Grösse (cm) *
+            {t('planet.height')} *
           </label>
           <input id="height"
             placeholder="180"
@@ -101,7 +104,7 @@ export default function InhabitantForm({
         {/* Gender */}
         <div>
           <label className="block mb-1 font-medium" htmlFor="gender">
-            Geschlecht *
+            {t('planet.gender')} *
           </label>
           <select id="gender"
             name="gender"
@@ -109,9 +112,9 @@ export default function InhabitantForm({
             onChange={onChange}
             className="w-full px-3 py-2 border border-gray-300 rounded-md"
           >
-            <option value="Männlich">Männlich</option>
-            <option value="Weiblich">Weiblich</option>
-            <option value="Divers">Divers</option>
+            <option value="Männlich">{t('planet.man')}</option>
+            <option value="Weiblich">{t('planet.woman')}</option>
+            <option value="Divers">{t('planet.divers')}</option>
           </select>
         </div>
 
@@ -148,14 +151,14 @@ export default function InhabitantForm({
           type="submit"
           className="px-4 py-2 bg-blue-600 text-white rounded-md cursor-pointer hover:bg-blue-700"
         >
-          Bewohner hinzufügen
+          {t('planet.save')}
         </button>
         <button
           type="button"
           onClick={onCancel}
           className="px-4 py-2 bg-red-600 text-white rounded-md cursor-pointer hover:bg-red-700"
         >
-          Abbrechen
+          {t('planet.cancel')}
         </button>
       </div>
     </form>

@@ -1,5 +1,9 @@
 'use client';
 
+import { useTranslation } from 'react-i18next';
+
+type GenderKey = 'Männlich' | 'Weiblich' | 'Divers';
+
 type Props = {
   data: {
     name: string;
@@ -10,7 +14,7 @@ type Props = {
     inhabitantName: string;
     inhabitantBirthYear: string;
     inhabitantHeight: string;
-    inhabitantGender: 'Männlich' | 'Weiblich' | 'Divers';
+    inhabitantGender: GenderKey;
   };
   errors: {
     name?: string;
@@ -33,17 +37,18 @@ export default function PlanetForm({
   onSubmit,
   onCancel,
 }: Props) {
+  const { t } = useTranslation();
   return (
     <form onSubmit={onSubmit}>
       <h3 className="text-xl font-semibold mb-4">
-        Neuen Planeten hinzufügen
+        {t('planet.addNewPlanet')}
       </h3>
 
       {/* Planet fields */}
       <div className="grid grid-cols-2 gap-4 mb-4">
         {/* Name */}
         <div>
-          <label className="block mb-1 font-medium" htmlFor="name">Name *</label>
+          <label className="block mb-1 font-medium" htmlFor="name">{t('planet.name')} *</label>
           <input
             id="name"
             placeholder="name"
@@ -63,7 +68,7 @@ export default function PlanetForm({
         {/* Diameter */}
         <div>
           <label className="block mb-1 font-medium" htmlFor="diameter">
-            Durchmesser (km) *
+            {t('planet.diameter')} *
           </label>
           <input
             id="diameter"
@@ -85,7 +90,7 @@ export default function PlanetForm({
         {/* Gravity */}
         <div>
           <label className="block mb-1 font-medium" htmlFor="gravity">
-            Gravitation *
+            {t('planet.gravity')} *
           </label>
           <input
             id="gravity"
@@ -107,7 +112,7 @@ export default function PlanetForm({
         {/* Terrain */}
         <div>
           <label className="block mb-1 font-medium" htmlFor="terrain">
-            Terrain *
+            {t('planet.terrain')} *
           </label>
           <input
             id="terrain"
@@ -128,7 +133,7 @@ export default function PlanetForm({
         {/* Population */}
         <div>
           <label className="block mb-1 font-medium" htmlFor="population">
-            Bevölkerung
+            {t('planet.population')}
           </label>
           <input
             id="population"
@@ -150,13 +155,13 @@ export default function PlanetForm({
 
       {/* Optional first inhabitant */}
       <h4 className="font-semibold mb-3">
-        Erster Bewohner (optional)
+        {t('planet.firstInhabitant')}
       </h4>
 
       <div className="grid grid-cols-2 gap-4 mb-4">
         {/* Inhabitant name */}
         <div>
-          <label className="block mb-1" htmlFor="inhabitantName">Name</label>
+          <label className="block mb-1" htmlFor="inhabitantName">{t('planet.name')}</label>
           <input id="inhabitantName"
             placeholder="name"
             type="text"
@@ -169,7 +174,7 @@ export default function PlanetForm({
 
         {/* Birth year */}
         <div>
-          <label className="block mb-1" htmlFor="inhabitantBirthYear">Geburtsjahr</label>
+          <label className="block mb-1" htmlFor="inhabitantBirthYear">{t('planet.birthYear')}</label>
           <input id="inhabitantBirthYear"
             type="number"
             placeholder="1234"
@@ -188,7 +193,7 @@ export default function PlanetForm({
 
         {/* Height */}
         <div>
-          <label className="block mb-1" htmlFor="inhabitantHeight">Grösse (cm)</label>
+          <label className="block mb-1" htmlFor="inhabitantHeight">{t('planet.height')}</label>
           <input id="inhabitantHeight"
             type="number"
             placeholder="185"
@@ -207,16 +212,16 @@ export default function PlanetForm({
 
         {/* Gender */}
         <div>
-          <label className="block mb-1" htmlFor="inhabitantGender">Geschlecht</label>
+          <label className="block mb-1" htmlFor="inhabitantGender">{t('planet.gender')}</label>
           <select id="inhabitantGender"
             name="inhabitantGender"
             value={data.inhabitantGender}
             onChange={onChange}
             className="w-full px-3 py-2 border border-gray-300 rounded-md"
           >
-            <option value="Männlich">Männlich</option>
-            <option value="Weiblich">Weiblich</option>
-            <option value="Divers">Divers</option>
+            <option value="{t('planet.man')}">{t('planet.man')}</option>
+            <option value="{t('planet.woman')}">{t('planet.woman')}</option>
+            <option value="{t('planet.divers')}">{t('planet.divers')}</option>
           </select>
         </div>
       </div>
@@ -227,7 +232,7 @@ export default function PlanetForm({
           type="submit"
           className="px-4 py-2 bg-green-600 text-white rounded-md cursor-pointer hover:bg-green-700"
         >
-          Planeten hinzufügen
+          {t('planet.save')}
         </button>
 
         <button
@@ -235,7 +240,7 @@ export default function PlanetForm({
           onClick={onCancel}
           className="px-4 py-2 bg-red-600 text-white rounded-md cursor-pointer hover:bg-red-700"
         >
-          Abbrechen
+          {t('planet.cancel')}
         </button>
       </div>
     </form>

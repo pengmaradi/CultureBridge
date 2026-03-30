@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef, useState, useMemo } from 'react';
+import { useRef, useEffect, useState } from 'react';
 
 // ── Constants ──────────────────────────────────────────────────────────────
 const BLOB_COUNT = 10;
@@ -14,27 +14,80 @@ const CONFIG = {
 } as const;
 
 // ── Types ──────────────────────────────────────────────────────────────────
-interface BlobConfig {
-  size: number;
-  hue: number;
-}
 
-interface BlobState extends BlobConfig {
+interface BlobState {
   x: number;
   y: number;
   targetX: number;
   targetY: number;
+  size: number;
+  hue: number;
   phase: number;
   phaseSpeed: number;
   t: number;
   duration: number;
 }
 
-// ── Helpers ────────────────────────────────────────────────────────────────
-const rand = (min: number, max: number) => min + Math.random() * (max - min);
+// ── Utils ────────────────────────────────────────────────────────────────
+const rand = (min: number, max: number) =>
+  min + Math.random() * (max - min);
 
 const smoothstep = (t: number) => t * t * (3 - 2 * t);
 
+// ── Canvas Init ──────────────────────────────────────────
+function initCanvas(canvas: HTMLCanvasElement) {
+  const ctx = canvas.getContext('2d')!;
+  const offscreen = document.createElement('canvas');
+  const offCtx = offscreen.getContext('2d')!;
+
+  let width = 0;
+  let height = 0;
+
+  const resize = () => {
+    width = window.innerWidth;
+    height = window.innerHeight;
+    canvas.width = width;
+    canvas.height = height;
+    offscreen.width = width;
+    offscreen.height = height;
+  };
+
+  resize();
+  window.addEventListener('resize', resize);
+
+  return {
+    ctx,
+    offscreen,
+    offCtx,
+    getSize: () => ({ width, height }),
+    cleanup: () => window.removeEventListener('resize', resize),
+  };
+}
+
+// ── Blob System ──────────────────────────────────────────
+function createBlobSystem(width: number, height: number, baseHue = 0): BlobState[] {
+  return Array.from({ length: BLOB_COUNT }).map((_, i) => {
+    const x = rand(0, width);
+    const y = rand(0, height);
+
+    const hue = baseHue + i * 18 + Math.sin(i * 1.3) * 20;
+
+    return {
+      x,
+      y,
+      targetX: rand(0, width),
+      targetY: rand(0, height),
+      size: 100 + Math.sin(i) * 40,
+      hue: hue, // ✅ 非线性颜色
+      phase: rand(0, Math.PI * 2),
+      phaseSpeed: rand(CONFIG.phaseSpeed.min, CONFIG.phaseSpeed.max),
+      t: 0,
+      duration: rand(CONFIG.moveDuration.min, CONFIG.moveDuration.max),
+    };
+  });
+}
+
+// ── Draw Blob（平滑版） ───────────────────────────────────
 function drawBlob(
   ctx: CanvasRenderingContext2D,
   cx: number,
@@ -42,173 +95,172 @@ function drawBlob(
   radius: number,
   phase: number,
 ) {
-  const POINTS = 8;
-  ctx.beginPath();
-  for (let j = 0; j <= POINTS; j++) {
-    const angle = (j / POINTS) * Math.PI * 2;
+  const points = 16;
+  const step = (Math.PI * 2) / points;
+  const pts: { x: number; y: number }[] = [];
+
+  for (let i = 0; i < points; i++) {
+    const angle = i * step;
     const wobble =
       1 +
-      0.30 * Math.sin(phase + j * 2.4) +
-      0.15 * Math.cos(phase * 1.3 + j * 3.7);
-    const x = cx + Math.cos(angle) * radius * wobble;
-    const y = cy + Math.sin(angle) * radius * wobble;
-    j === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+      0.25 * Math.sin(phase + i * 2.1) +
+      0.1 * Math.cos(phase * 1.2 + i * 3.2);
+    const r = radius * wobble;
+
+    pts.push({
+      x: cx + Math.cos(angle) * r,
+      y: cy + Math.sin(angle) * r,
+    });
   }
+
+  ctx.beginPath();
+
+  for (let i = 0; i < pts.length; i++) {
+    const p = pts[i];
+    const next = pts[(i + 1) % pts.length];
+    const mx = (p.x + next.x) / 2;
+    const my = (p.y + next.y) / 2;
+
+    if (i === 0) ctx.moveTo(mx, my);
+    else ctx.quadraticCurveTo(p.x, p.y, mx, my);
+  }
+
   ctx.closePath();
 }
 
-function createBlobState(
-  config: BlobConfig,
-  canvasW: number,
-  canvasH: number,
-): BlobState {
-  return {
-    ...config,
-    x:          rand(0, canvasW),
-    y:          rand(0, canvasH),
-    targetX:    rand(0, canvasW),
-    targetY:    rand(0, canvasH),
-    phase:      rand(0, Math.PI * 2),
-    phaseSpeed: rand(CONFIG.phaseSpeed.min, CONFIG.phaseSpeed.max),
-    t:          0,
-    duration:   rand(CONFIG.moveDuration.min, CONFIG.moveDuration.max),
+// ── Animation Loop ───────────────────────────────────────
+function startAnimationLoop(
+  ctx: CanvasRenderingContext2D,
+  offCtx: CanvasRenderingContext2D,
+  getSize: () => { width: number; height: number },
+  blobs: BlobState[],
+) {
+  let rafId: number;
+  let last = performance.now();
+
+  const tick = (now: number) => {
+    const dt = Math.min((now - last) / 1000, 0.05);
+    last = now;
+
+    const { width, height } = getSize();
+
+    ctx.clearRect(0, 0, width, height);
+    offCtx.clearRect(0, 0, width, height);
+
+    for (const b of blobs) {
+      // ── Update ──
+      b.phase += b.phaseSpeed;
+      b.t += dt / b.duration;
+
+      if (b.t >= 1) {
+        b.x = b.targetX;
+        b.y = b.targetY;
+        b.targetX = rand(0, width);
+        b.targetY = rand(0, height);
+        b.t = 0;
+        b.duration = rand(CONFIG.moveDuration.min, CONFIG.moveDuration.max);
+      }
+
+      const ease = smoothstep(b.t);
+      const cx = b.x + (b.targetX - b.x) * ease;
+      const cy = b.y + (b.targetY - b.y) * ease;
+      const r = b.size * 1.1;
+
+      // ── Gradient ──
+      const grad = offCtx.createRadialGradient(
+        cx,
+        cy,
+        r * 0.2,
+        cx,
+        cy,
+        r,
+      );
+
+      grad.addColorStop(0, `hsla(${b.hue}, 100%, 68%, 0.9)`);
+      grad.addColorStop(0.6, `hsla(${b.hue + 20}, 100%, 55%, 0.35)`);
+      grad.addColorStop(1, `hsla(${b.hue + 30}, 100%, 50%, 0)`);
+
+      // ── Draw ──
+      offCtx.save();
+      offCtx.filter = `blur(${CONFIG.blur}px)`;
+      offCtx.fillStyle = grad;
+
+      drawBlob(offCtx, cx, cy, r, b.phase);
+      offCtx.fill();
+      offCtx.restore();
+    }
+
+    // ── Composite（关键：发光叠加）──
+    ctx.globalCompositeOperation = 'lighter';
+    ctx.drawImage(offCtx.canvas, 0, 0);
+    ctx.globalCompositeOperation = 'source-over';
+
+    rafId = requestAnimationFrame(tick);
   };
+
+  rafId = requestAnimationFrame(tick);
+
+  return () => cancelAnimationFrame(rafId);
+}
+
+function useDarkMode() {
+  const [isDark, setIsDark] = useState(() =>
+    document.documentElement.classList.contains('dark')
+  );
+
+  useEffect(() => {
+    const observer = new MutationObserver(() => {
+      setIsDark(
+        document.documentElement.classList.contains('dark')
+      );
+    });
+
+    observer.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ['class'],
+    });
+
+    return () => observer.disconnect();
+  }, []);
+
+  return isDark;
 }
 
 // ── Component ──────────────────────────────────────────────────────────────
 export default function Morphing() {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
-  const [mounted, setMounted] = useState(false);
+  const isDark = useDarkMode();
+  
+  useEffect(() => {
+    let baseHue = 20
 
-  useLayoutEffect(() => {
-    setMounted(true);
-  }, []);
-
-  const blobConfigs = useMemo<BlobConfig[]>(
-    () =>
-      Array.from({ length: BLOB_COUNT }, (_, i) => ({
-        size: 100 + Math.sin(i) * 50,
-        hue:  i * 36,
-      })),
-    [],
-  );
-
-  // Track dark mode via ref so the animation loop always reads the latest value
-  const isDarkRef = useRef(
-    document.documentElement.classList.contains('dark'),
-  );
-
-  useLayoutEffect(() => {
-    const observer = new MutationObserver(() => {
-      isDarkRef.current = document.documentElement.classList.contains('dark');
-    });
-    observer.observe(document.documentElement, {
-      attributes:      true,
-      attributeFilter: ['class'],
-    });
-    return () => observer.disconnect();
-  }, []);
-
-  useLayoutEffect(() => {
-    if (!mounted) return;
+    if (isDark) {
+      baseHue = 260
+    }
     const canvas = canvasRef.current;
     if (!canvas) return;
-    const ctx = canvas.getContext('2d');
-    if (!ctx) return;
 
-    // Resize
-    const resize = () => {
-      canvas.width  = window.innerWidth;
-      canvas.height = window.innerHeight;
-    };
-    resize();
-    window.addEventListener('resize', resize);
+    // 1️⃣ init canvas
+    const { ctx, offCtx, getSize, cleanup } = initCanvas(canvas);
 
-    // Offscreen canvas for blur compositing
-    const offscreen = document.createElement('canvas');
-    const offCtx    = offscreen.getContext('2d')!;
+    const { width, height } = getSize();
 
-    // Init blobs
-    const blobs: BlobState[] = blobConfigs.map((cfg) =>
-      createBlobState(cfg, canvas.width, canvas.height),
-    );
+    // 2️⃣ init blob system
+    const blobs = createBlobSystem(width, height, baseHue);
 
-    // Animation loop
-    let rafId: number;
-    let last = performance.now();
-
-    const tick = (now: number) => {
-      const dt = Math.min((now - last) / 1000, 0.05);
-      last = now;
-
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-      // Sync offscreen size
-      if (
-        offscreen.width  !== canvas.width ||
-        offscreen.height !== canvas.height
-      ) {
-        offscreen.width  = canvas.width;
-        offscreen.height = canvas.height;
-      }
-      offCtx.clearRect(0, 0, offscreen.width, offscreen.height);
-
-      for (const b of blobs) {
-        b.phase += b.phaseSpeed;
-        b.t     += dt / b.duration;
-
-        if (b.t >= 1) {
-          b.x        = b.targetX;
-          b.y        = b.targetY;
-          b.targetX  = rand(0, canvas.width);
-          b.targetY  = rand(0, canvas.height);
-          b.t        = 0;
-          b.duration = rand(CONFIG.moveDuration.min, CONFIG.moveDuration.max);
-        }
-
-        const ease = smoothstep(b.t);
-        const cx   = b.x + (b.targetX - b.x) * ease;
-        const cy   = b.y + (b.targetY - b.y) * ease;
-        const r    = b.size * 1.2;
-
-        const hue  = (b.hue + (isDarkRef.current ? CONFIG.darkHueShift : 0)) % 360;
-        const lum  = CONFIG.lightness;
-        const grad = offCtx.createRadialGradient(
-          cx - r * 0.2, cy - r * 0.2, 0,
-          cx, cy, r,
-        );
-        grad.addColorStop(0,   `hsla(${hue},      100%, ${lum.center}%, ${CONFIG.opacity.center})`);
-        grad.addColorStop(0.6, `hsla(${hue + 40}, 100%, ${lum.mid}%,    ${CONFIG.opacity.mid})`);
-        grad.addColorStop(1,   `hsla(${hue + 60}, 100%, 40%, 0)`);
-
-        offCtx.save();
-        offCtx.filter    = `blur(${CONFIG.blur}px)`;
-        offCtx.fillStyle = grad;
-        drawBlob(offCtx, cx, cy, r, b.phase);
-        offCtx.fill();
-        offCtx.restore();
-      }
-
-      ctx.globalCompositeOperation = 'source-over';
-      ctx.drawImage(offscreen, 0, 0);
-
-      rafId = requestAnimationFrame(tick);
-    };
-
-    rafId = requestAnimationFrame(tick);
+    // 3️⃣ start loop
+    const stop = startAnimationLoop(ctx, offCtx, getSize, blobs);
 
     return () => {
-      cancelAnimationFrame(rafId);
-      window.removeEventListener('resize', resize);
+      stop();
+      cleanup();
     };
-  }, [mounted, blobConfigs]);
-
-  if (!mounted) return null;
+  }, [isDark]);
 
   return (
     <canvas
       ref={canvasRef}
-      className="fixed inset-0 w-full h-full -z-1 pointer-events-none bg-sky-400/20 dark:bg-sky-400/10"
+      className="fixed inset-0 w-full h-full -z-1 pointer-events-none bg-gray-900/30 dark:bg-sky-400/10"
     />
   );
 }

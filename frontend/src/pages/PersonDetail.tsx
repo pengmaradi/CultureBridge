@@ -29,13 +29,10 @@ export default function PersonDetail() {
         console.error('Failed to load image for:', error);
       }
     };
-    
+
     loadImages();
 
   }, [id]);
-
-  
-
 
   if (!person) return <Loading />;
 
