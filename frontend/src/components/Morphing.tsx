@@ -205,13 +205,13 @@ function startAnimationLoop(
 
 function useDarkMode() {
   const [isDark, setIsDark] = useState(() =>
-    document.documentElement.classList.contains('dark')
+    document.documentElement.classList.contains('dark'),
   );
 
   useEffect(() => {
     const observer = new MutationObserver(() => {
       setIsDark(
-        document.documentElement.classList.contains('dark')
+        document.documentElement.classList.contains('dark'),
       );
     });
 
@@ -232,10 +232,10 @@ export default function Morphing() {
   const isDark = useDarkMode();
   
   useEffect(() => {
-    let baseHue = 20
+    let baseHue = 20;
 
     if (isDark) {
-      baseHue = 260
+      baseHue = 260;
     }
     const canvas = canvasRef.current;
     if (!canvas) return;
