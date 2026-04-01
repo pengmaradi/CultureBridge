@@ -1,0 +1,66 @@
+from rest_framework.views import APIView
+from rest_framework.response import Response
+from rest_framework.permissions import IsAuthenticated
+from rest_framework import status
+from .matcher import find_matches, create_pair
+from .models import UserPair
+from .serializers import UserPairSerializer, MatchCandidateSerializer
+
+
+class MatchListView(APIView):
+    """返回当前用户的匹配候选列表"""
+    permission_classes = [IsAuthenticated]
+
+    def get(self, request):
+        matches = find_matches(request.user, top_k=5)
+        data = [{
+            "username": m["user"].username,
+            "city": m["profile"].city,
+            "native_language": m["profile"].native_language,
+            "learning_language": m["profile"].learning_language,
+            "interests": m["profile"].interests,
+            "similarity": m["similarity"],
+        } for m in matches]
+        return Response(data)
+
+
+class PairListView(APIView):
+    """返回当前用户的所有配对"""
+    permission_classes = [IsAuthenticated]
+
+    def get(self, request):
+        pairs = UserPair.objects.filter(
+            user_a=request.user, status="active"
+        ) | UserPair.objects.filter(
+            user_b=request.user, status="active"
+        )
+        data = [{
+            "id": p.id,
+            "partner": p.get_partner(request.user).username,
+            "level": p.level,
+            "status": p.status,
+            "score": p.score,
+        } for p in pairs.order_by("-created_at")]
+        return Response(data)
+
+
+class AcceptMatchView(APIView):
+    """接受一个匹配，创建配对"""
+    permission_classes = [IsAuthenticated]
+
+    def post(self, request):
+        username = request.data.get("username")
+        if not username:
+            return Response({"error": "username required"}, status=400)
+        try:
+            from django.contrib.auth.models import User
+            partner = User.objects.get(username=username)
+            pair, created = create_pair(request.user, partner)
+            return Response({
+                "pair_id": pair.id,
+                "partner": partner.username,
+                "created": created,
+                "level": pair.level,
+            }, status=201 if created else 200)
+        except User.DoesNotExist:
+            return Response({"error": "User not found"}, status=404)

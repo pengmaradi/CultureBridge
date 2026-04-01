@@ -27,7 +27,7 @@ dist
 public
 tmp
 
-backend
+
 .venv/
 .env
 *.pyc

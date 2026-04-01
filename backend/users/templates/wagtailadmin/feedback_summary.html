@@ -1,0 +1,13 @@
+{% load i18n %}
+
+<li class="summary-item">
+    <a href="/admin/snippets/feedback/feedback/" title="{% translate 'View Detailed Feedbacks' %}">
+        <div class="summary-item__label">{% translate 'Community Mood' %}</div>
+        <div class="summary-item__value" style="color: {{ mood_color }}; font-size: 2.2rem; font-weight: bold;">
+            {{ avg_mood }} <span style="font-size: 1rem; color: #94a3b8; font-weight: normal;">/ 5.0</span>
+        </div>
+        <div class="summary-item__stats">
+            {% trans 'from' %} {{ total_feedbacks }} {% translate 'user responses' %}
+        </div>
+    </a>
+</li>

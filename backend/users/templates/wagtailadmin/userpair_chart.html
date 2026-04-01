@@ -1,0 +1,11 @@
+{% extends "wagtailadmin/base.html" %}
+{% load i18n %}
+{% block content %}
+    <div class="nice-padding">
+        <h1>{% translate 'UserPair Dashboard' %}</h1>
+
+        <div style="background: white; padding: 20px; border-radius: 8px;">
+            <img src="{{ chart_url }}" style="max-width: 100%;">
+        </div>
+    </div>
+{% endblock %}

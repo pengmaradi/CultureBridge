@@ -1,0 +1,65 @@
+{% load i18n %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ subject }}</title>
+  <style>
+    /* 基础复位 */
+    body { margin: 0; padding: 0; min-width: 100%; background-color: #f4f7fa; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+    .content { width: 100%; max-width: 600px; margin: 0 auto; background-color: #ffffff; }
+    .header { padding: 40px 20px; text-align: center; background-color: #2563eb; }
+    .body-content { padding: 40px 30px; line-height: 1.6; color: #334155; }
+    .task-card { background-color: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 24px; margin: 24px 0; }
+    .badge { display: inline-block; padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: 600; text-transform: uppercase; background-color: #dbeafe; color: #1e40af; margin-bottom: 12px; }
+    .button { display: inline-block; padding: 14px 28px; background-color: #2563eb; color: #ffffff !important; text-decoration: none; border-radius: 8px; font-weight: 600; font-size: 16px; }
+    .footer { padding: 30px; text-align: center; font-size: 12px; color: #94a3b8; }
+
+    @media screen and (max-width: 600px) {
+      .body-content { padding: 30px 20px; }
+    }
+  </style>
+</head>
+<body>
+  <table border="0" cellpadding="0" cellspacing="0" width="100%">
+    <tr>
+      <td align="center" style="padding: 20px 0;">
+        <table class="content" border="0" cellpadding="0" cellspacing="0">
+          <tr>
+            <td class="header">
+              <h1 style="color: #ffffff; margin: 0; font-size: 24px; letter-spacing: -0.5px;">KulturBrücke</h1>
+            </td>
+          </tr>
+
+          <tr>
+            <td class="body-content">
+              <h2 style="margin-top: 0; color: #0f172a;">{% translate 'Hallo' %} {{ user.username }},</h2>
+              <p>{% translate 'Great news' %}! 
+                  {% translate 'We have found a new cultural exchange task for you' %}  and <strong>{{ partner_name }}</strong>. 
+                  {% translate 'Ready to build another bridge?' %}</p>
+
+              <div class="task-card">
+                <span class="badge">{% translate 'Level' %} {{ task.level }} • {{ task.task_type|title }}</span>
+                <h3 style="margin: 0 0 12px 0; font-size: 20px; color: #1e293b;">{{ task.title }}</h3>
+                <p style="margin: 0; font-size: 15px; color: #475569;">{{ task.description|linebreaksbr }}</p>
+              </div>
+
+              <div style="text-align: center; margin-top: 32px;">
+                <a href="{{ project_url }}tasks/{{ task.id }}" class="button">{% translate 'Start Task Now' %}</a>
+              </div>
+            </td>
+          </tr>
+
+          <tr>
+            <td class="footer">
+              <p style="margin: 0 0 10px 0;">{% translate 'You are receiving this as a registered member of KulturBrücke Switzerland.' %}</p>
+              <p style="margin: 0;">&copy; {% now "Y" %} KulturBrücke. {% translate 'Built with ❤️ in Switzerland.' %}</p>
+            </td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+  </table>
+</body>
+</html>

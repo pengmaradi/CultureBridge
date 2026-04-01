@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block body_class %}template-homepage{% endblock %}
+
+
+{% block content %}
+
+FieldPanel("page_title"), {{ self.page_title }}<br>
+FieldPanel("date"),{{ self.date }}<br>
+FieldPanel("intro"),{{ self.intro|safe }}<br>
+
+{% endblock content %}
