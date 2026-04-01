@@ -1,0 +1,8 @@
+#!/bin/bash
+## Description: Run Python script with virtual env
+## Usage: run-python <script>
+## Example: ddev run-python app/try.py
+
+cd /var/www/html
+source .venv/bin/activate
+python "$@"

@@ -1,0 +1,46 @@
+name: ffhs-django-react
+type: generic
+docroot: backend
+webserver_type: generic
+additional_fqdns:
+  - cultural-bridge.io
+  - cultural-bridge.dev
+  - cultural-bridge.ch
+database:
+    type: postgres
+    version: "17"
+
+web_environment:
+  - DATABASE_URL=postgresql://db:db@db:5432/db
+  - DJANGO_SETTINGS_MODULE=app.settings.dev
+  - REDIS_URL=redis://redis:6379
+  - OLLAMA_BASE_URL=http://host.docker.internal:11434
+  - PYTHONDONTWRITEBYTECODE=1
+  - PYTHONUNBUFFERED=1
+
+web_extra_daemons:
+  - name: django
+    command: "/var/www/html/backend/.venv/bin/python manage.py runserver 0.0.0.0:8000"
+    directory: /var/www/html/backend
+  - name: celery
+    command: "bash -c 'export DJANGO_SETTINGS_MODULE=app.settings.dev && export REDIS_URL=redis://redis:6379 && export OLLAMA_BASE_URL=http://host.docker.internal:11434 && /var/www/html/backend/.venv/bin/celery -A app worker -E --loglevel=info --autoscale=10,2 -n worker@cultural-bridge'"
+    directory: /var/www/html/backend
+  - name: flower
+    command: "/var/www/html/backend/.venv/bin/python -m celery -A app flower --port=5555"
+    directory: /var/www/html/backend
+
+hooks:
+  post-start:
+    - exec-host: bash init-pgvector.sh
+    - exec: "[ ! -d /var/www/html/backend/.venv ] && python3 -m venv /var/www/html/backend/.venv || exit 0"
+    - exec: "/var/www/html/backend/.venv/bin/pip install -r /var/www/html/backend/requirements.txt"
+    - exec: "/var/www/html/backend/.venv/bin/python /var/www/html/backend/manage.py migrate"
+    - exec: "supervisorctl start webextradaemons:celery || true"
+    - exec: "supervisorctl start webextradaemons:django || true"
+    - exec-host: ddev st -j > .ddev/ddev-status.json
+  post-stop:
+    - exec-host: rm -f .ddev/ddev-status.json
+
+use_dns_when_possible: true
+corepack_enable: false
+disable_upload_dirs_warning: true
