@@ -1,31 +1,12 @@
 {
   "translation": {
-    "planet": {
-        "name": "Name",
-        "diameter": "Durchmesser in km",
-        "gravity": "Gravitation",
-        "terrain": "Terrain",
-        "population": "Bevölkerung",
-        "inhabitants": "Bewohner",
-        "birthYear": "Geburtsjahr",
-        "height": "Grösse",
-        "gender": "Geschlecht",
-        "homePlanet": "Heimatplanet",
-        "man": "Männlich",
-        "woman": "Weiblich",
-        "divers": "Divers",
-        "addPlanet": "Planet hinzufügen",
-        "addNewPlanet": "Neuen Planeten hinzufügen",
-        "addInhabitant": "Bewohner hinzufügen",
-        "firstInhabitant": "Erster Bewohner (optional)",
-        "save": "Speichern",
-        "cancel": "Abbrechen"
-    },
     "nav": {
       "matches": "Matches",
       "logout":  "Logout"
     },
     "auth": {
+      "profile": "Profil",
+      "community": "community",
       "culture": "Culture",
       "brige": "Bridge",
       "logoText":          "CultureBridge",
@@ -33,6 +14,7 @@
       "register":          "Register",
       "username":          "Username",
       "email":             "Email",
+      "usernameOrEmail": "Username or Email",
       "password":          "Password",
       "confirmPassword":   "Confirm password",
       "noAccount":         "No account?",
@@ -123,7 +105,8 @@
         "bord": "Community board",
         "exchanges": "Completed exchanges from the KulturBrücke community",
         "notask": "No completed tasks yet.",
-        "toolbar": "Customize Toolbar…"
+        "toolbar": "Customize Toolbar…",
+        "task": "My tasks"
     }
   }
 }

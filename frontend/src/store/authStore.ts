@@ -2,19 +2,23 @@ import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 
 interface AuthState {
-  token: string | null
+  token:    string | null
   username: string | null
-  setAuth: (token: string, username: string) => void
-  logout: () => void
+  language: string | null
+  setAuth:  (token: string, username: string) => void
+  setLanguage: (lang: string) => void
+  logout:   () => void
 }
 
 export const useAuthStore = create<AuthState>()(
   persist(
     (set) => ({
-      token: null,
+      token:    null,
       username: null,
-      setAuth: (token, username) => set({ token, username }),
-      logout: () => set({ token: null, username: null }),
+      language:    null,
+      setAuth:     (token, username) => set({ token, username }),
+      setLanguage: (lang) => set({ language: lang }),
+      logout:   () => set({ token: null, username: null }),
     }),
     { name: 'auth' },
   ),

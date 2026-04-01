@@ -12,15 +12,15 @@ export default function LanguageSwitcher() {
   const current  = i18n.language?.slice(0, 2);
 
   return (
-    <div className="flex items-center gap-1">
+    <div className="language">
       {LANGUAGES.map(lang => (
         <button
           key={lang.code}
           onClick={() => i18n.changeLanguage(lang.code)}
-          className={`text-xs px-2 py-1 rounded-md transition-colors ${
+          className={` ${
             current === lang.code
-              ? 'bg-blue-600 text-white'
-              : 'text-gray-400 hover:text-gray-200'
+              ? 'active'
+              : 'normal'
           }`}
         >
           {lang.label}

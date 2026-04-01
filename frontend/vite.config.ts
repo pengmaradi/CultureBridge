@@ -8,15 +8,12 @@ import { resolve } from 'node:path';
 // 项目根目录
 const PROJECT_ROOT = __dirname;
 
-console.log('*'.repeat(100));
-console.log('start run npm: ', PROJECT_ROOT);
-console.log('*'.repeat(100));
+console.log('*'.repeat(80));
+console.log('start frontend: ', PROJECT_ROOT);
+console.log('*'.repeat(80));
 
 const ENTRY = {
   app: resolve(PROJECT_ROOT, 'src/main.tsx'),
-  // input: resolve(PROJECT_ROOT, 'index.html'),
-  // print: resolve(PROJECT_ROOT, 'assets/styles/print.pcss'),
-  // debug: resolve(PROJECT_ROOT, 'assets/styles/debug.pcss'),
 };
 
 const OUTPUT = resolve(PROJECT_ROOT, 'public/');
@@ -29,22 +26,21 @@ export default defineConfig(({ mode }) => {
       // 'import.meta.env.VITE_NEWS_API_KEY': JSON.stringify(env.VITE_NEWS_API_KEY),
     },
 
-    base: '/',
     server: {
       host: '0.0.0.0',
-      //port: 8989,
+      port: 5173,
       open: true,
       cors: true,
       poxy: {
         '/api': {
-          target: 'https://dj-one.test',
+          target: 'https://cultural-bridge.io',
           changeOrigin: true,
           secure: false,
         },
       },
     },
 
-    publicDir: false,
+    // publicDir: false,
 
     build: {
       manifest: true,

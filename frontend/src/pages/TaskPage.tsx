@@ -1,0 +1,56 @@
+import { useEffect, useState } from 'react';
+import { useParams, Link } from 'react-router-dom';
+import { getMyTasks } from '@/api/tasks';
+
+export default function TaskPage() {
+  const { taskId } = useParams();
+  const [task, setTask] = useState<{ 
+    task_id: number, 
+    level: number, 
+    task_type: string, 
+    partner: string, 
+    title: string, 
+    description: string 
+  } | null>(null);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    getMyTasks()
+      .then(res => {
+        const found = res.data.find((t: { task_id: number }) => t.task_id === Number(taskId));
+        setTask(found);
+      })
+      .finally(() => setLoading(false));
+  }, [taskId]);
+
+  if (loading) return <div className="text-gray-400 py-10 text-center">Loading...</div>;
+  if (!task)   return <div className="text-gray-400 py-10 text-center">Task not found.</div>;
+
+  return (
+    <div className="max-w-2xl mx-auto px-4 py-8">
+      <Link to="/" className="text-sm text-sky-600 hover:underline mb-6 block">
+        ← Back to dashboard
+      </Link>
+
+      <div className="rounded-2xl border border-gray-200 p-6">
+        <div className="flex items-center gap-2 mb-4">
+          <span className="text-xs font-medium bg-blue-100 text-blue-700 px-2 py-0.5 rounded-full">
+            Level {task.level}
+          </span>
+          <span className="text-xs text-gray-400 capitalize">{task.task_type}</span>
+          <span className="text-xs text-gray-400">· with {task.partner}</span>
+        </div>
+
+        <h1 className="text-xl font-semibold text-gray-900 dark:text-gray-100 mb-3">{task.title}</h1>
+        <p className="text-gray-600 dark:text-gray-400 leading-relaxed mb-6">{task.description}</p>
+
+        <Link
+          to={`/tasks/${taskId}/feedback`}
+          className="text-center bg-blue-600/80 text-white rounded-xl p-3 text-sm font-medium hover:bg-blue-700/80 transition-colors"
+        >
+          Task completed — submit feedback
+        </Link>
+      </div>
+    </div>
+  );
+}

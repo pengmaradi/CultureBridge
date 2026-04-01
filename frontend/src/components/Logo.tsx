@@ -1,7 +1,6 @@
 // src/components/Logo.tsx
 
-// import { GiStoneBridge } from "react-icons/gi";
-import { BiSolidPlanet } from 'react-icons/bi';
+import { GiStoneBridge } from 'react-icons/gi';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { gsap } from 'gsap';
@@ -127,15 +126,15 @@ const Logo = ({
       className="flex gap-2 items-center justify-center text-xl font-semibold"
     >
       <span ref={cultureRef} className={'culture ' + textColor}>
-        {t('_auth.culture', { defaultValue: 'Planeten' })}
+        {t('auth.culture')}
       </span>
 
       <span ref={iconRef}>
-        <BiSolidPlanet size={size} fill={color}/>
+        <GiStoneBridge size={size} fill={color} />
       </span>
 
       <span ref={bridgeRef} className={'bridge ' + textColor}>
-        {t('_auth.brige', { defaultValue: 'II' })}
+        {t('auth.brige')}
       </span>
 
       <span className="sr-only">{t('auth.logoText')}</span>

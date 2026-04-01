@@ -18,17 +18,25 @@
           @apply flex flex-col md:flex-row items-center gap-4 justify-around md:container md:mx-auto mt-5;
         }
       }
-
+      
       main {
         &.main {
           @apply container mx-auto flex-grow mt-20;
         }
       }
-
+      
       footer {
         &.footer {
           @apply container mx-auto my-10;
         }
+      }
+    }
+
+    .morphing-container {
+      @apply fixed inset-0 top-0 -z-1 overflow-hidden pointer-events-none;
+
+      .morphing-blob {
+        @apply absolute will-change-transform;
       }
     }
   }

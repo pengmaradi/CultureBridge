@@ -1,8 +1,10 @@
 import axios from 'axios';
 import { useAuthStore } from '@/store/authStore';
 
+const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'https://cultural-bridge.io';
+
 const client = axios.create({
-  baseURL: '/api/v2',
+  baseURL: API_BASE_URL + '/api/v2',
   headers: { 'Content-Type': 'application/json' },
   withCredentials: true,
 });

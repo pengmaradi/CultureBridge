@@ -1,12 +1,15 @@
 import Darkmode from './Darkmode';
 import Logo from './Logo';
-// import LanguageSwitcher from './LanguageSwitcher'
+import LanguageSwitcher from './LanguageSwitcher';
 import { useAuthStore } from '@/store/authStore';
-import { useNavigate, Link } from 'react-router-dom';
+import { useNavigate, NavLink } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import { FaUserCog } from 'react-icons/fa';
+import { RiLogoutCircleRLine, RiUserCommunityLine } from 'react-icons/ri';
+import { PiGameController } from 'react-icons/pi';
 
 export default function Header() {
-  const { token,username, logout } = useAuthStore();
+  const { token, username, logout } = useAuthStore();
   const navigate = useNavigate();
   const { t } = useTranslation();
 
@@ -16,38 +19,36 @@ export default function Header() {
   };
   return (
     <>
-      <Darkmode />
-      <Logo textColor={'text-gray-900/70 text-shadow-xl text-shadow-gray-600 dark:text-sky-500/90'} />
-      {/*<LanguageSwitcher />*/}
+      <Darkmode/>
+      <Logo textColor={'text-gray-900/70 text-shadow-xl text-shadow-gray-600 dark:text-sky-500/90'}/>
+      <LanguageSwitcher/>
       {token && (
         <div className="flex items-center gap-4">
-          <Link to="/matches" className="text-sm text-gray-500 dark:text-gray-400 hover:text-gray-800 dark:hover:text-gray-300">
-            {t('nav.matches')}
-          </Link>
-          <Link to="/community" className="text-sm text-gray-500 dark:text-gray-400 hover:text-gray-800 dark:hover:text-gray-300">
-                  Community
-          </Link>
-          <Link to="/profile" className="text-sm text-gray-500 dark:text-gray-400 hover:text-gray-800 dark:hover:text-gray-300">
-            {username}
-          </Link>
+          <NavLink
+            to="/matches"
+            className={({ isActive }) => `navLink ${
+              isActive ? 'active' : 'normal' }`
+            }
+          ><PiGameController size={20} />{t('nav.matches')}
+          </NavLink>
+          <NavLink
+            to="/community"
+            className={({ isActive }) => `navLink ${
+              isActive ? 'active' : 'normal' }`}
+          ><RiUserCommunityLine size={20} />{t('auth.community')}
+          </NavLink>
+          <NavLink to="/profile"
+            className={({ isActive }) => `navLink ${
+              isActive ? 'active' : 'normal' }`}
+          >
+            <FaUserCog size="20" />{username}
+            <span className="sr-only">{t('auth.profile')}</span>
+          </NavLink>
           <button
             onClick={handleLogout}
-            className="text-sm text-gray-500 dark:text-gray-400 hover:text-gray-800 dark:hover:text-gray-300"
-          >
-            {t('nav.logout')}
+            className="navLink"
+          ><RiLogoutCircleRLine size="20" />{t('nav.logout')}
           </button>
-        </div>
-      )}
-
-      {!token && (
-        <div className="flex items-center gap-4">
-
-          <Link to="/login" className="text-sm text-gray-500 dark:text-gray-400 hover:text-gray-800 dark:hover:text-gray-300">
-                    login
-          </Link>
-          <Link to="/about" className="text-sm text-gray-500 dark:text-gray-400 hover:text-gray-800 dark:hover:text-gray-300">
-                    about
-          </Link>
         </div>
       )}
 
