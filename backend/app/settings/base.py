@@ -273,19 +273,26 @@ CACHES = {
     }
 }
 
+VITE_DEV_PORT = config("VITE_DEV_PORT", default="8080")
+VITE_PREV_PORT = config("VITE_PREV_PORT", default="8080")
+
 # CORS — 允许 Vite 开发服务器
 CORS_ALLOWED_ORIGINS = [
-    "http://localhost:5173",
-    "https://localhost:5173",
-    "https://cultural-bridge.ch",
-    "https://cultural-bridge.io",
+    f"http://localhost:{VITE_DEV_PORT}",
+    f"http://localhost:{VITE_PREV_PORT}",
+    f"http://127.0.0.1:{VITE_DEV_PORT}",
+    f"http://127.0.0.1:{VITE_PREV_PORT}",
+    f"https://cultural-bridge.ch",
+    f"https://cultural-bridge.io",
 ]
 # CSRF Settings
 CSRF_TRUSTED_ORIGINS = [
-    "https://cultural-bridge.ch",
-    "https://cultural-bridge.io",
-    "http://localhost:5173",
-    "http://127.0.0.1:5173",
+    f"http://localhost:{VITE_DEV_PORT}",
+    f"http://localhost:{VITE_PREV_PORT}",
+    f"http://127.0.0.1:{VITE_DEV_PORT}",
+    f"http://127.0.0.1:{VITE_PREV_PORT}",
+    f"https://cultural-bridge.ch",
+    f"https://cultural-bridge.io",
 ]
 
 CORS_ALLOW_CREDENTIALS = True

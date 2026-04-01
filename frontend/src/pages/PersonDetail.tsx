@@ -15,7 +15,7 @@ type Person = {
 export default function PersonDetail() {
   const { id } = useParams();
   const [person, setPerson] = useState<Person | null>(null);
-  const [peopleImages, setPeopleImages] = useState<Record<string, string>>({});
+  const [peopleImages, setPeopleImages] = useState<string>('');
 
   useEffect(() => {
     if (!id) return;
