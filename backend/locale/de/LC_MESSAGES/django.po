@@ -1,0 +1,125 @@
+
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-03-20 11:41+0100\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: de\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: tasks/emails.py:75
+msgid "email_new_task_subject"
+msgstr "[KulturBrücke] Neue Aufgabe mit %(partner)s!"
+
+#: tasks/templates/emails/match_success.html:34
+msgid "It's a Match!"
+msgstr "Es ist ein Match!"
+
+#: tasks/templates/emails/match_success.html:36
+msgid "Compatibility Score"
+msgstr "Kompatibilitätswert"
+
+#: tasks/templates/emails/match_success.html:40
+#: tasks/templates/emails/new_task.html:37
+msgid "Hallo"
+msgstr "Hallo"
+
+#: tasks/templates/emails/match_success.html:41
+msgid "Our AI has analyzed your profiles and interests."
+msgstr "Unsere KI hat Ihre Profile und Interessen analysiert."
+
+#: tasks/templates/emails/match_success.html:41
+msgid "We think you and"
+msgstr "Wir denken, dass Sie und"
+
+#: tasks/templates/emails/match_success.html:42
+msgid "will have a fantastic cultural exchange!"
+msgstr "wird einen fantastischen Kulturaustausch geben!"
+
+#: tasks/templates/emails/match_success.html:45
+msgid "YOUR NEW PARTNER"
+msgstr "IHR NEUER PARTNER"
+
+#: tasks/templates/emails/match_success.html:49
+msgid ""
+"A bridge is being built. Your first shared task is already waiting for you "
+"in your dashboard."
+msgstr ""
+"Eine Brücke wird gebaut. Ihre erste gemeinsame Aufgabe wartet bereits in "
+"Ihrem Dashboard auf Sie."
+
+#: tasks/templates/emails/match_success.html:51
+msgid "Say Hi to"
+msgstr "Sag Hallo zu"
+
+#: tasks/templates/emails/match_success.html:55
+msgid "KulturBrücke Switzerland"
+msgstr "KulturBrücke Schweiz"
+
+#: tasks/templates/emails/match_success.html:55
+msgid "Connecting cultures through language."
+msgstr "Die Verbindung von Kulturen durch Sprache."
+
+#: tasks/templates/emails/match_success.html:56
+msgid "If you didn't expect this email, you can"
+msgstr "Falls Sie diese E-Mail nicht erwartet haben, können Sie"
+
+#: tasks/templates/emails/match_success.html:57
+msgid "update your notifications"
+msgstr "Benachrichtigungen aktualisieren"
+
+#: tasks/templates/emails/new_task.html:38
+msgid "Great news"
+msgstr "Grossartige Neuigkeiten!"
+
+#: tasks/templates/emails/new_task.html:39
+msgid "We have found a new cultural exchange task for you"
+msgstr ""
+"Wir haben eine neue Aufgabe für den kulturellen Austausch für Sie gefunden"
+
+#: tasks/templates/emails/new_task.html:40
+msgid "Ready to build another bridge?"
+msgstr "Bereit, eine weitere Brücke zu bauen?"
+
+#: tasks/templates/emails/new_task.html:43
+msgid "Level"
+msgstr "Level"
+
+#: tasks/templates/emails/new_task.html:49
+msgid "Start Task Now"
+msgstr "Jetzt Aufgabe starten"
+
+#: tasks/templates/emails/new_task.html:56
+msgid ""
+"You are receiving this as a registered member of KulturBrücke Switzerland."
+msgstr "Sie erhalten dies als registriertes Mitglied von KulturBrücke Schweiz."
+
+#: tasks/templates/emails/new_task.html:57
+msgid "Built with ❤️ in Switzerland."
+msgstr "Mit ❤️ in der Schweiz erstellt."
+
+#: users/templates/wagtailadmin/feedback_summary.html:4
+msgid "View Detailed Feedbacks"
+msgstr "Detaillierte Rückmeldungen anzeigen"
+
+#: users/templates/wagtailadmin/feedback_summary.html:5
+msgid "Community Mood"
+msgstr "Stimmung der Community"
+
+#: users/templates/wagtailadmin/feedback_summary.html:10
+msgid "from"
+msgstr "von"
+
+#: users/templates/wagtailadmin/feedback_summary.html:10
+msgid "user responses"
+msgstr "Nutzerantworten"
+
+#: users/templates/wagtailadmin/userpair_chart.html:5
+msgid "UserPair Dashboard"
+msgstr "UserPair Übersicht"

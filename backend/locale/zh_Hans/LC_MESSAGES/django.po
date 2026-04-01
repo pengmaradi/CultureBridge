@@ -1,0 +1,121 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-03-20 15:06+0100\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: zh_Hans\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: tasks/emails.py:75
+msgid "email_new_task_subject"
+msgstr "[KulturBrücke] 您与 %(partner)s 的新任务！"
+
+#: tasks/templates/emails/match_success.html:34
+msgid "It's a Match!"
+msgstr "匹配成功！"
+
+#: tasks/templates/emails/match_success.html:36
+msgid "Compatibility Score"
+msgstr "匹配评分"
+
+#: tasks/templates/emails/match_success.html:40
+#: tasks/templates/emails/new_task.html:37
+msgid "Hallo"
+msgstr "您好"
+
+#: tasks/templates/emails/match_success.html:41
+msgid "Our AI has analyzed your profiles and interests."
+msgstr "我们的 AI 已分析您的个人资料和兴趣。"
+
+#: tasks/templates/emails/match_success.html:41
+msgid "We think you and"
+msgstr "我们认为您和"
+
+#: tasks/templates/emails/match_success.html:42
+msgid "will have a fantastic cultural exchange!"
+msgstr "将会有一次精彩的文化交流！"
+
+#: tasks/templates/emails/match_success.html:45
+msgid "YOUR NEW PARTNER"
+msgstr "您的新伙伴"
+
+#: tasks/templates/emails/match_success.html:49
+msgid ""
+"A bridge is being built. Your first shared task is already waiting for you "
+"in your dashboard."
+msgstr "一座桥梁正在建立。您的第一个共同任务已在您的仪表板中等待。"
+
+#: tasks/templates/emails/match_success.html:51
+msgid "Say Hi to"
+msgstr "向…打个招呼"
+
+#: tasks/templates/emails/match_success.html:55
+msgid "KulturBrücke Switzerland"
+msgstr "KulturBrücke 瑞士"
+
+#: tasks/templates/emails/match_success.html:55
+msgid "Connecting cultures through language."
+msgstr "通过语言连接不同文化。"
+
+#: tasks/templates/emails/match_success.html:56
+msgid "If you didn't expect this email, you can"
+msgstr "如果您未预期收到此邮件，您可以"
+
+#: tasks/templates/emails/match_success.html:57
+msgid "update your notifications"
+msgstr "更新您的通知设置"
+
+#: tasks/templates/emails/new_task.html:38
+msgid "Great news"
+msgstr "好消息"
+
+#: tasks/templates/emails/new_task.html:39
+msgid "We have found a new cultural exchange task for you"
+msgstr "我们为您找到了一项新的文化交流任务"
+
+#: tasks/templates/emails/new_task.html:40
+msgid "Ready to build another bridge?"
+msgstr "准备好再建一座桥了吗？"
+
+#: tasks/templates/emails/new_task.html:43
+msgid "Level"
+msgstr "等级"
+
+#: tasks/templates/emails/new_task.html:49
+msgid "Start Task Now"
+msgstr "立即开始任务"
+
+#: tasks/templates/emails/new_task.html:56
+msgid ""
+"You are receiving this as a registered member of KulturBrücke Switzerland."
+msgstr "您收到此信息是因为您是 KulturBrücke 瑞士的注册成员。"
+
+#: tasks/templates/emails/new_task.html:57
+msgid "Built with ❤️ in Switzerland."
+msgstr "用 ❤️ 于瑞士打造"
+
+#: users/templates/wagtailadmin/feedback_summary.html:4
+msgid "View Detailed Feedbacks"
+msgstr "查看详细反馈"
+
+#: users/templates/wagtailadmin/feedback_summary.html:5
+msgid "Community Mood"
+msgstr "社区氛围"
+
+#: users/templates/wagtailadmin/feedback_summary.html:10
+msgid "from"
+msgstr "来自"
+
+#: users/templates/wagtailadmin/feedback_summary.html:10
+msgid "user responses"
+msgstr "用户反馈"
+
+#: users/templates/wagtailadmin/userpair_chart.html:5
+msgid "UserPair Dashboard"
+msgstr "用户配对仪表板"
