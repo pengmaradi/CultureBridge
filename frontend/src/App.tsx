@@ -25,21 +25,21 @@ export default function App() {
 
   return (
     <BrowserRouter>
-      {/* 全局 header - 所有页面都显示 */}
+      {/* gobal header */}
       <header className="header">
         <Header/>
       </header>
 
-      {/* 主要内容区域 */}
+      {/* Main content area */}
       <main className="main">
         <Routes>
-          {/* 不受保护的路由 */}
+          {/* Unprotected routes */}
           <Route path="/register" element={<RegisterPage/>}/>
           <Route path="/login" element={<LoginPage/>}/>
           <Route path="/forgot-password" element={<ForgotPasswordPage/>}/>
           <Route path="/reset-password/:uid/:token" element={<ResetPasswordPage/>}/>
 
-          {/* 受保护的路由 */}
+          {/* Protected Routes */}
           <Route path="/" element={
             <PrivateRoute><DashboardPage/></PrivateRoute>
           }/>
@@ -59,12 +59,12 @@ export default function App() {
             <PrivateRoute><CommunityPage/></PrivateRoute>
           }/>
 
-          {/* 404 重定向 */}
+          {/* 404 Redirect */}
           <Route path="*" element={<Navigate to="/" replace/>}/>
         </Routes>
       </main>
 
-      {/* 全局 footer - 所有页面都显示 */}
+      {/* gobal footer */}
       <footer className="footer">
         <Footer/>
       </footer>
