@@ -23,7 +23,8 @@ EMAIL_USE_TLS = config("EMAIL_USE_TLS", default=False, cast=bool)
 EMAIL_HOST_USER = config("EMAIL_HOST_USER", default="")
 EMAIL_HOST_PASSWORD = config("EMAIL_HOST_PASSWORD", default="")
 DEFAULT_FROM_EMAIL = config("DEFAULT_FROM_EMAIL", default="KulturBrücke <noreply@cultural-bridge.io>")
-PROJECT_URL = config("PROJECT_URL", default="http://127.0.0.1:5173/")
+PROJECT_URL = config("PROJECT_URL", default="https://cultural-bridge.io")
+PROJECT_BACKEND_URL = config("PROJECT_BACKEND_URL", default="https://cultural-bridge.com")
 PROJECT_DOMAIN = config("PROJECT_DOMAIN", default="localhost")
 
 SIMPLE_JWT = {
@@ -252,7 +253,7 @@ CELERY_RESULT_BACKEND = f"{REDIS_URL}/1"
 
 # Base URL to use when referring to full URLs within the Wagtail admin backend -
 
-WAGTAILADMIN_BASE_URL = "https://cultural-bridge.io"
+WAGTAILADMIN_BASE_URL = PROJECT_BACKEND_URL
 
 # ======================
 # Ollama — Mac 本机
@@ -282,8 +283,8 @@ CORS_ALLOWED_ORIGINS = [
     f"http://localhost:{VITE_PREV_PORT}",
     f"http://127.0.0.1:{VITE_DEV_PORT}",
     f"http://127.0.0.1:{VITE_PREV_PORT}",
-    f"https://cultural-bridge.ch",
-    f"https://cultural-bridge.io",
+    PROJECT_BACKEND_URL,
+    PROJECT_URL,
 ]
 # CSRF Settings
 CSRF_TRUSTED_ORIGINS = [
@@ -291,8 +292,8 @@ CSRF_TRUSTED_ORIGINS = [
     f"http://localhost:{VITE_PREV_PORT}",
     f"http://127.0.0.1:{VITE_DEV_PORT}",
     f"http://127.0.0.1:{VITE_PREV_PORT}",
-    f"https://cultural-bridge.ch",
-    f"https://cultural-bridge.io",
+    PROJECT_BACKEND_URL,
+    PROJECT_URL,
 ]
 
 CORS_ALLOW_CREDENTIALS = True

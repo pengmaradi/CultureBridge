@@ -3,8 +3,6 @@ type: generic
 docroot: backend
 webserver_type: generic
 additional_fqdns:
-  - cultural-bridge.io
-  - cultural-bridge.dev
   - cultural-bridge.ch
 database:
     type: postgres

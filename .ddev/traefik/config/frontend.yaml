@@ -1,0 +1,32 @@
+# setup the routers
+
+http:
+  routers:
+    ddev-ffhs-django-react-frontend-https:
+      entrypoints:
+        - http-443
+      rule: "Host(`cultural-bridge.io`)"
+      service: "ddev-ffhs-django-react-frontend-3000"
+      ruleSyntax: v3
+      tls: true
+      priority: 100  # 高于 ddev-generated 的默认优先级
+
+    ddev-ffhs-django-react-frontend-http:
+      entrypoints:
+        - http-80
+      rule: "Host(`cultural-bridge.io`)"
+      service: "ddev-ffhs-django-react-frontend-3000"
+      ruleSyntax: v3
+      tls: false
+      priority: 100
+
+  services:
+    ddev-ffhs-django-react-frontend-3000:
+      loadbalancer:
+        servers:
+          - url: http://ddev-ffhs-django-react-frontend:3000
+
+tls:
+  certificates:
+    - certFile: /mnt/ddev-global-cache/traefik/certs/ffhs-django-react.crt
+      keyFile: /mnt/ddev-global-cache/traefik/certs/ffhs-django-react.key

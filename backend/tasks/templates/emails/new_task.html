@@ -35,8 +35,8 @@
           <tr>
             <td class="body-content">
               <h2 style="margin-top: 0; color: #0f172a;">{% translate 'Hallo' %} {{ user.username }},</h2>
-              <p>{% translate 'Great news' %}! 
-                  {% translate 'We have found a new cultural exchange task for you' %}  and <strong>{{ partner_name }}</strong>. 
+              <p>{% translate 'Great news' %}!
+                  {% translate 'We have found a new cultural exchange task for you' %}  and <strong>{{ partner_name }}</strong>.
                   {% translate 'Ready to build another bridge?' %}</p>
 
               <div class="task-card">
@@ -46,7 +46,7 @@
               </div>
 
               <div style="text-align: center; margin-top: 32px;">
-                <a href="{{ project_url }}tasks/{{ task.id }}" class="button">{% translate 'Start Task Now' %}</a>
+                <a href="{{ project_url }}/tasks/{{ task.id }}" class="button">{% translate 'Start Task Now' %}</a>
               </div>
             </td>
           </tr>

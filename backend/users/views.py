@@ -121,7 +121,7 @@ class PasswordResetRequestView(APIView):
         uid = urlsafe_base64_encode(force_bytes(user.pk))
         token = default_token_generator.make_token(user)
 
-        reset_url = f"{settings.PROJECT_URL}reset-password/{uid}/{token}"
+        reset_url = f"{settings.PROJECT_URL}/reset-password/{uid}/{token}"
 
         send_mail(
             subject=f"[{settings.PROJECT_DOMAIN}] Reset your password",

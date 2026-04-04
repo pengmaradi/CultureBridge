@@ -18,33 +18,30 @@ const OUTPUT = resolve(PROJECT_ROOT, 'public/');
 export default defineConfig(({ mode }) => {
   const envDir = resolve(__dirname, '../backend');
   const env = loadEnv(mode, envDir, '');
-  console.log('*'.repeat(80));
-  console.log('start frontend: ', PROJECT_ROOT);
-  console.log(env.VITE_PUBLIC_HOST, env.VITE_API_BASE_URL, env.VITE_DEV_PORT, env.VITE_PREV_PORT);
-  console.log('*'.repeat(80));
+
   return {
     define: {
-      // 'import.meta.env.VITE_NEWS_API_KEY': JSON.stringify(env.VITE_NEWS_API_KEY),
+      'import.meta.env.PROJECT_BACKEND_URL': JSON.stringify(env.PROJECT_BACKEND_URL),
     },
 
     server: {
       host: env.VITE_HOST,
       port: parseInt(env.VITE_DEV_PORT),
-      open: true,
+      allowedHosts: [env.PROJECT_DOMAIN],
       cors: true,
       poxy: {
         '/api': {
-          target: env.VITE_API_BASE_URL,
+          target: env.PROJECT_BACKEND_URL,
           changeOrigin: true,
           secure: false,
         },
       },
     },
-    preview: {
-      port: parseInt(env.VITE_PREV_PORT),
-      host: true,
-      strictPort: true,
-    },
+    // preview: {
+    //   port: parseInt(env.VITE_PREV_PORT),
+    //   host: true,
+    //   strictPort: true,
+    // },
 
     // publicDir: false,
 
