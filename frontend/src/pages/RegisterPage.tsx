@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { useAuthStore } from '@/store/authStore';
 import { register } from '@/api/auth';
+import { useTranslation } from 'react-i18next';
 
 const LANGUAGES = [
   { value: 'de', label: 'Deutsch' },
@@ -27,6 +28,7 @@ type RegisterResponse = {
 }
 
 export default function RegisterPage() {
+  const { t } = useTranslation();
   const [form, setForm] = useState({
     username: '', email: '', password: '', password2: '',
     native_language: '', learning_language: '',
@@ -39,7 +41,6 @@ export default function RegisterPage() {
 
   const update = (field: string, value: string) =>
     setForm(f => ({ ...f, [field]: value }));
-
 
     type ApiErrorData = Record<string, string[] | string>
 
@@ -86,27 +87,32 @@ export default function RegisterPage() {
       }
     };
 
-    const field = (label: string, key: string, type = 'text', placeholder = '') => (
-      <div>
-        <label className="block text-sm font-medium mb-1">{label}</label>
-        <input
-          type={type}
-          value={form[key as keyof typeof form]}
-          onChange={e => update(key, e.target.value)}
-          placeholder={placeholder}
-          className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
-        />
-        {error[key] && <p className="text-red-500 text-xs mt-1">{error[key]}</p>}
-      </div>
-    );
+    const field = (label: string, key: string, type = 'text', placeholder = '') => {
+
+      return (
+        <div>
+          <label className="block text-sm font-medium mb-1" htmlFor={key}>{label}</label>
+          <input
+            id={key}
+            type={type}
+            autoComplete={type === 'password' ? 'new-password' : key}
+            value={form[key as keyof typeof form]}
+            onChange={e => update(key, e.target.value)}
+            placeholder={placeholder}
+            className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+          />
+          {error[key] && <p className="text-red-500 text-xs mt-1">{error[key]}</p>}
+        </div>
+      );
+    }
 
     return (
       <>
         <title>KulturBrücke - Register</title>
         <div className="flex items-center justify-center px-4 py-8">
           <div className="w-full max-w-lg rounded-2xl shadow-sm border border-gray-200 p-8">
-            <h1 className="text-2xl font-semibold text-gray-900 dark:text-gray-100 mb-1">Join KulturBrücke</h1>
-            <p className="text-sm dark:text-gray-400 mb-6">Connect through culture and language</p>
+            <h1 className="text-2xl font-semibold text-gray-900 dark:text-gray-100 mb-1">{t('auth.logoText')} {t('auth.register')}</h1>
+            <p className="text-sm dark:text-gray-400 mb-6">{t('auth.joinSubtitle')}</p>
 
             {error.general && (
               <div className="bg-red-50 text-red-600 text-sm rounded-lg px-4 py-3 mb-4">
@@ -115,15 +121,15 @@ export default function RegisterPage() {
             )}
 
             <form onSubmit={handleSubmit} className="space-y-4">
-              {field('Username', 'username')}
-              {field('Email', 'email', 'email')}
-              {field('Password', 'password', 'password')}
-              {field('Confirm password', 'password2', 'password')}
+              {field(t('auth.username'), 'username')}
+              {field(t('auth.email'), 'email', 'email')}
+              {field(t('password'), 'password', 'password')}
+              {field(t('auth.confirmPassword'), 'password2', 'password')}
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
                   <label className="block text-sm font-medium  mb-1">
-                                    Native language
+                    {t('matches.nativeLanguage')}
                   </label>
                   <select title="Select your native language"
                     value={form.native_language}
@@ -139,7 +145,8 @@ export default function RegisterPage() {
                 </div>
                 <div>
                   <label className="block text-sm font-medium mb-1">
-                                    Learning<span className="text-gray-400 font-normal">(optional)</span>
+                    {t('matches.learning')}
+                    <span className="text-gray-400 font-normal">{t('feedback.optional')}</span>
                   </label>
                   <select title="Select your native language"
                     value={form.learning_language}
@@ -155,9 +162,9 @@ export default function RegisterPage() {
               </div>
 
               <div className="grid grid-cols-2 gap-3">
-                {field('City', 'city', 'text', 'Zürich')}
+                {field(t('profile.city'), 'city', 'text', 'Zürich')}
                 <div>
-                  <label className="block text-sm font-medium  mb-1">Canton</label>
+                  <label className="block text-sm font-medium  mb-1">{t('profile.canton')}</label>
                   <select title="Select your canton"
                     value={form.canton}
                     onChange={e => update('canton', e.target.value)}
@@ -169,22 +176,22 @@ export default function RegisterPage() {
                 </div>
               </div>
 
-              {field('Interests', 'interests', 'text', 'cooking, hiking, music')}
-              {field('Skills I offer', 'skills', 'text', 'Deutsch unterrichten')}
-              {field('What I want to learn', 'needs', 'text', 'Français lernen')}
+              {field(t('profile.interests'), 'interests', 'text', 'cooking, hiking, music')}
+              {field(t('profile.skills'), 'skills', 'text', 'Deutsch unterrichten')}
+              {field(t('profile.needs'), 'needs', 'text', 'Français lernen')}
 
               <button
                 type="submit"
                 disabled={loading}
                 className="w-full bg-blue-600/90 text-white rounded-lg py-2 text-sm font-medium hover:bg-blue-700/80 disabled:opacity-50 transition-colors mt-2"
               >
-                {loading ? 'Creating account...' : 'Create account'}
+                {loading ? t('auth.creating') : t('auth.register')}
               </button>
             </form>
 
             <p className="mt-4 text-center text-sm">
-                        Already have an account?{' '}
-              <Link to="/login" className="text-sky-600 hover:underline">Sign in</Link>
+              {t('auth.hasAccount')}{' '}
+              <Link to="/login" className="text-sky-600 hover:underline">{t('auth.login')}</Link>
             </p>
           </div>
         </div>
