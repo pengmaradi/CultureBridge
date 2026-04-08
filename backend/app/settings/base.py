@@ -24,7 +24,8 @@ EMAIL_HOST_USER = config("EMAIL_HOST_USER", default="")
 EMAIL_HOST_PASSWORD = config("EMAIL_HOST_PASSWORD", default="")
 DEFAULT_FROM_EMAIL = config("DEFAULT_FROM_EMAIL", default="KulturBrücke <noreply@cultural-bridge.io>")
 PROJECT_URL = config("PROJECT_URL", default="https://cultural-bridge.io")
-PROJECT_BACKEND_URL = config("PROJECT_BACKEND_URL", default="https://cultural-bridge.com")
+PROJECT_BACKEND_URL = config("PROJECT_BACKEND_URL", default="https://cultural-bridge.ch")
+SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
 PROJECT_DOMAIN = config("PROJECT_DOMAIN", default="localhost")
 
 SIMPLE_JWT = {
