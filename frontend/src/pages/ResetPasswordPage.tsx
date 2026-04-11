@@ -1,16 +1,16 @@
 import { useState } from 'react';
 import { useParams, useNavigate, Link } from 'react-router-dom';
 import { confirmPasswordReset } from '@/api/auth';
-import axios from 'axios';
+import { isApiError } from '@/utils/errors.ts';
 
 export default function ResetPasswordPage() {
   const { uid, token } = useParams();
   const navigate = useNavigate();
 
-  const [password,  setPassword]  = useState('');
+  const [password, setPassword] = useState('');
   const [password2, setPassword2] = useState('');
-  const [loading,   setLoading]   = useState(false);
-  const [error,     setError]     = useState('');
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState('');
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -24,12 +24,14 @@ export default function ResetPasswordPage() {
       await confirmPasswordReset({ uid: uid!, token: token!, password, password2 });
       navigate('/login', { state: { message: 'Password reset successful. Please log in.' } });
     } catch (err: unknown) {
-      if (axios.isAxiosError(err)) {
-        setError(err.response?.data?.error || 'Reset failed. Link may have expired.');
+      if (isApiError(err)) {
+        setError((err.response.data?.error as string) ||
+          (err.response.data?.detail as string) ||
+          'Reset failed. Link may have expired.');
       } else if (err instanceof Error) {
         setError(err.message);
       } else {
-        setError('Upload failed');
+        setError('Reset failed. Please try again.');
       }
     } finally {
       setLoading(false);
@@ -38,7 +40,8 @@ export default function ResetPasswordPage() {
 
   return (
     <div className="bg-gray-50/30 dark:bg-gray-900/30 py-10 flex items-center justify-center px-4">
-      <div className="w-full max-w-sm bg-white/30 dark:bg-gray-800/30 rounded-2xl shadow-sm border border-gray-200 dark:border-gray-700 p-8">
+      <div
+        className="w-full max-w-sm bg-white/30 dark:bg-gray-800/30 rounded-2xl shadow-sm border border-gray-200 dark:border-gray-700 p-8">
         <h1 className="text-2xl font-semibold text-gray-900 dark:text-white mb-1">
           Reset password
         </h1>

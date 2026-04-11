@@ -1,10 +1,10 @@
 import { useState, useRef } from 'react';
 import { uploadPhoto, uploadYoutube } from '@/api/community';
-import axios from 'axios';
+import { isApiError } from '@/utils/errors.ts';
 
 interface Props {
-    postId: number
-    onUpload: () => void
+  postId: number
+  onUpload: () => void
 }
 
 export default function MediaUploader({ postId, onUpload }: Props) {
@@ -53,8 +53,11 @@ export default function MediaUploader({ postId, onUpload }: Props) {
       if (fileRef.current) fileRef.current.value = '';
       onUpload();
     } catch (err: unknown) {
-      if (axios.isAxiosError(err)) {
-        setError(err.response?.data?.error || 'Upload failed');
+      if (isApiError(err)) {
+        setError(
+          (err.response.data?.error as string) ||
+          (err.response.data?.detail as string) ||
+          'Upload failed');
       } else if (err instanceof Error) {
         setError(err.message);
       } else {
@@ -68,7 +71,7 @@ export default function MediaUploader({ postId, onUpload }: Props) {
   return (
     <div className="border border-gray-200 dark:border-gray-700 rounded-xl p-4 mt-3">
       <p className="text-xs font-medium text-gray-500 dark:text-gray-400 mb-3">
-                Share a photo or video
+        Share a photo or video
       </p>
 
       {/* Tab */}
@@ -104,7 +107,7 @@ export default function MediaUploader({ postId, onUpload }: Props) {
                 }}
                 className="absolute top-2 right-2 bg-black/50 text-white rounded-full w-6 h-6 flex items-center justify-center text-xs hover:bg-black/70"
               >
-                                ×
+                ×
               </button>
             </div>
           ) : (

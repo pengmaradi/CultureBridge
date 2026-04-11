@@ -104,7 +104,7 @@ export default function RegisterPage() {
           {error[key] && <p className="text-red-500 text-xs mt-1">{error[key]}</p>}
         </div>
       );
-    }
+    };
 
     return (
       <>

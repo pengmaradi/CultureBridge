@@ -43,8 +43,9 @@ export default function ProfilePage() {
   useEffect(() => {
     getProfile()
       .then(res => {
-        setProfile(res.data);
-        setForm(res.data);
+        const data = res.data as Profile;
+        setProfile(data);
+        setForm(data);
       })
       .finally(() => setLoading(false));
   }, []);
@@ -55,16 +56,16 @@ export default function ProfilePage() {
     setSuccess(false);
     try {
       const res = await updateProfile({
-        bio:               form.bio,
-        city:              form.city,
-        canton:            form.canton,
-        interests:         form.interests,
-        skills:            form.skills,
-        needs:             form.needs,
-        native_language:   form.native_language,
+        bio: form.bio,
+        city: form.city,
+        canton: form.canton,
+        interests: form.interests,
+        skills: form.skills,
+        needs: form.needs,
+        native_language: form.native_language,
         learning_language: form.learning_language,
       });
-      setProfile(res.data);
+      setProfile(res.data as Profile);
       setEditing(false);
       setSuccess(true);
       setTimeout(() => setSuccess(false), 3000);
