@@ -32,7 +32,7 @@ export function useAutoLanguage() {
     // 从 profile 获取用户语言
     getProfile()
       .then(res => {
-        const native = res.data.native_language;
+        const native = (res as { data: { native_language: string } }).data.native_language;
         const lang   = LANGUAGE_MAP[native] || 'en';
         setLanguage(lang);
         i18n.changeLanguage(lang);

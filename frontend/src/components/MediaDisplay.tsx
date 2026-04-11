@@ -59,8 +59,7 @@ export default function MediaDisplay({ media, onDelete, onReport }: Props) {
                 <button
                   onClick={() => onDelete(item.id)}
                   className="text-xs text-red-400 hover:text-red-600 transition-colors"
-                >
-                                    Delete
+                >Delete
                 </button>
               )}
             </div>

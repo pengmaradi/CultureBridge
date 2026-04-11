@@ -36,9 +36,6 @@ hooks:
     - exec: "/var/www/html/backend/.venv/bin/python /var/www/html/backend/manage.py migrate"
     - exec: "supervisorctl start webextradaemons:celery || true"
     - exec: "supervisorctl start webextradaemons:django || true"
-    - exec-host: ddev st -j > .ddev/ddev-status.json
-  post-stop:
-    - exec-host: rm -f .ddev/ddev-status.json
 
 use_dns_when_possible: true
 corepack_enable: false

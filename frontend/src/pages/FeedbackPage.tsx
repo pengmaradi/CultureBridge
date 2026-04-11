@@ -28,10 +28,12 @@ export default function FeedbackPage() {
     setError('');
     try {
       const res = await submitFeedback(Number(taskId), {
-        mood, next_type: nextType, comment,
+        mood,
+        next_type: nextType,
+        comment,
       });
       setDone(true);
-      if (res.data.both_submitted) {
+      if ((res.data  as {both_submitted: boolean})?.both_submitted) {
         setTimeout(() => navigate('/'), 2000);
       }
     } catch (err: unknown) {
@@ -155,6 +157,6 @@ export default function FeedbackPage() {
         </div>
       </div>
     </>
-    
+
   );
 }
