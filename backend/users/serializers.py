@@ -11,8 +11,18 @@ class RegisterSerializer(serializers.ModelSerializer):
     password = serializers.CharField(write_only=True, validators=[validate_password])
     password2 = serializers.CharField(write_only=True)
 
-    native_language = serializers.ChoiceField(choices=UserProfile.LANGUAGE_CHOICES)
-    learning_language = serializers.ChoiceField(required=False, default='', allow_blank=True, choices=UserProfile.LANGUAGE_CHOICES)
+    native_language = serializers.ChoiceField(
+        required=False,
+        allow_blank=True,
+        default='',
+        choices=UserProfile.LANGUAGE_CHOICES,
+    )
+    learning_language = serializers.ChoiceField(
+        required=False,
+        default='',
+        allow_blank=True,
+        choices=UserProfile.LANGUAGE_CHOICES
+    )
     city = serializers.CharField(required=False, allow_blank=True)
     canton = serializers.ChoiceField(choices=UserProfile.CANTON_CHOICES, required=False, allow_blank=True)
     interests = serializers.CharField(required=False, allow_blank=True)
