@@ -1,9 +1,10 @@
 name: ffhs-django-react
 type: generic
 docroot: backend
-webserver_type: generic
+webserver_type: nginx-fpm
 additional_fqdns:
   - cultural-bridge.ch
+  #- cultural-bridge.io
 database:
     type: postgres
     version: "17"
