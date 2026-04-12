@@ -71,6 +71,25 @@ flowchart LR
 
 ---
 
+## ⚡ Installation
+
+1. Create your environment file `cp backend/.env.example backend/.env`, This .env file is used by both the DDEV containers and the frontend.
+2. Configure environment variables: When `NODE_ENV=production`, the frontend will build static files into the public folder.
+3. Start the project `ddev start`
+4. Create an admin user
+
+```
+ddev ssh
+cd backend
+.venv/bin/python manage.py createsuperuser
+```
+
+5. Access the application
+ * [backend(Wagtail CMS)](https://cultural-bridge.ch/admin/)
+ * [frontend](https://cultural-bridge.io/) (You can ignore SSL certificate warnings in local development.)
+
+---
+
 ## 🏗️ Architecture
 
 ### System Overview: [backend](backend/diagram.md), [frontend](frontend/diagram.md)
@@ -167,24 +186,6 @@ erDiagram
 
 ---
 
-## ⚡ Quick Start
-
-```bash
-git clone [your-repo-url]
-cd kulturbrueck
-ddev start
-```
-
-Frontend:
-
-```bash
-cd frontend
-npm install
-npm run dev
-```
-
----
-
 ## 🔐 API Example
 
 ```bash
@@ -219,9 +220,10 @@ curl http://host.docker.internal:11434/api/generate -d '{
 
 ---
 
-## 🧪 Testing
+## 🧪 Testing in frontend container
 
 ```bash
+docker exec -it ddev-ffhs-django-react-frontend bash
 npm test
 ```
 
