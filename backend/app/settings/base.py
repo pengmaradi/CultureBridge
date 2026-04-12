@@ -15,14 +15,17 @@ from celery.schedules import crontab
 
 
 # Email
-
 EMAIL_BACKEND = config("EMAIL_BACKEND", default="django.core.mail.backends.smtp.EmailBackend")
 EMAIL_HOST = config("EMAIL_HOST", default="localhost")
 EMAIL_PORT = config("EMAIL_PORT", default=1025, cast=int)
 EMAIL_USE_TLS = config("EMAIL_USE_TLS", default=False, cast=bool)
+
 EMAIL_HOST_USER = config("EMAIL_HOST_USER", default="")
 EMAIL_HOST_PASSWORD = config("EMAIL_HOST_PASSWORD", default="")
 DEFAULT_FROM_EMAIL = config("DEFAULT_FROM_EMAIL", default="KulturBrücke <noreply@cultural-bridge.io>")
+
+SECRET_KEY = config("SECRET_KEY", default="django-insecure-1a1z83gh^qjw*d=5_fetet%n-knjlqu9&7#hj61=v@lmr@2#=u")
+
 PROJECT_URL = config("PROJECT_URL", default="https://cultural-bridge.io")
 PROJECT_BACKEND_URL = config("PROJECT_BACKEND_URL", default="https://cultural-bridge.ch")
 SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
