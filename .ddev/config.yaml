@@ -9,14 +9,6 @@ database:
     type: postgres
     version: "17"
 
-web_environment:
-  - DATABASE_URL=postgresql://db:db@db:5432/db
-  - DJANGO_SETTINGS_MODULE=app.settings.dev
-  - REDIS_URL=redis://redis:6379
-  - OLLAMA_BASE_URL=http://host.docker.internal:11434
-  - PYTHONDONTWRITEBYTECODE=1
-  - PYTHONUNBUFFERED=1
-
 web_extra_daemons:
   - name: django
     command: "/var/www/html/backend/.venv/bin/python manage.py runserver 0.0.0.0:8000"
