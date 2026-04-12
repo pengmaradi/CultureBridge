@@ -1,5 +1,17 @@
 import client from './client';
 
+interface RegisterData {
+  access: string;
+}
+
+interface SocialLoginResponse {
+  access: string;
+  user: {
+    username: string;
+    // Add other user fields if needed
+  };
+}
+
 export const register = (data: {
     username: string
     email: string
@@ -12,7 +24,7 @@ export const register = (data: {
     interests?: string
     skills?: string
     needs?: string
-}) => client.post('/users/register/', data);
+}) => client.post<RegisterData>('/users/register/', data);
 
 export const login = (username: string, password: string) =>
   client.post('/users/login/', { username, password });
@@ -42,6 +54,6 @@ export const confirmPasswordReset = (data: {
 }) => client.post('/users/password-reset/confirm/', data);
 
 export const socialLogin = (provider: string, code: string, redirectUri: string) =>
-  client.post(`/users/auth/${provider}/`, { code, redirect_uri: redirectUri });
+  client.post<SocialLoginResponse>(`/users/auth/${provider}/`, { code, redirect_uri: redirectUri });
 
 

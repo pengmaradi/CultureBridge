@@ -27,9 +27,6 @@ export const uploadPhoto = (postId: number, file: File, caption: string) => {
   form.append('image', file);
   form.append('caption', caption);
   return client.upload(`/community/${postId}/media/`, form);
-  // return client.post(`/community/${postId}/media/`, form, {
-  //   headers: { 'Content-Type': 'multipart/form-data' },
-  // });
 };
 
 export const uploadYoutube = (postId: number, url: string, caption: string) =>

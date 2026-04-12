@@ -1,6 +1,17 @@
 import client from './client';
 
-export const getMyTasks = () => client.get('/tasks/');
+export interface Task {
+    task_id: number
+    pair_id: number
+    partner: string
+    title: string
+    description: string
+    task_type: string
+    level: number
+    has_feedback: boolean
+}
+
+export const getMyTasks = () => client.get<Task[]>('/tasks/');
 
 export const submitFeedback = (taskId: number, data: {
   mood: number

@@ -4,13 +4,13 @@ import { getMyTasks } from '@/api/tasks';
 
 export default function TaskPage() {
   const { taskId } = useParams();
-  const [task, setTask] = useState<{ 
-    task_id: number, 
-    level: number, 
-    task_type: string, 
-    partner: string, 
-    title: string, 
-    description: string 
+  const [task, setTask] = useState<{
+    task_id: number,
+    level: number,
+    task_type: string,
+    partner: string,
+    title: string,
+    description: string
   } | null>(null);
   const [loading, setLoading] = useState(true);
 
@@ -18,7 +18,7 @@ export default function TaskPage() {
     getMyTasks()
       .then(res => {
         const found = res.data.find((t: { task_id: number }) => t.task_id === Number(taskId));
-        setTask(found);
+        setTask(found || null);
       })
       .finally(() => setLoading(false));
   }, [taskId]);

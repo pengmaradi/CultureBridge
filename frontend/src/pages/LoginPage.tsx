@@ -27,11 +27,13 @@ export default function LoginPage() {
     setError('');
     try {
       const res = await login(username, password);
-      const returnedUsername = res.data.username || username;
-      setAuth(res.data.access, returnedUsername);
+      const data = res.data as { access: string; username: string };
+      const returnedUsername = data.username || username;
+      setAuth(data.access, returnedUsername);
 
       const profile = await getProfile();
-      const native = profile.data.native_language;
+      const profileData = profile.data as { native_language: string };
+      const native = profileData.native_language;
       const lang = LANG_MAP[native] || 'en';
       setLanguage(lang);
       i18n.changeLanguage(lang);
@@ -60,12 +62,13 @@ export default function LoginPage() {
 
           <form onSubmit={handleSubmit} className="space-y-4">
             <div>
-              <label className="block text-sm font-medium mb-1">
+              <label className="block text-sm font-medium mb-1" htmlFor="username">
                 {t('auth.username')}
               </label>
               <input
                 type="text"
                 autoComplete="username"
+                id="username"
                 name="username"
                 value={username}
                 onChange={e => setUsername(e.target.value)}
@@ -75,11 +78,12 @@ export default function LoginPage() {
               />
             </div>
             <div>
-              <label className="block text-sm font-medium mb-1">
+              <label className="block text-sm font-medium mb-1" htmlFor="password">
                 {t('auth.password')}
               </label>
               <input
                 autoComplete="current-password"
+                id="password"
                 name="password"
                 type="password"
                 value={password}

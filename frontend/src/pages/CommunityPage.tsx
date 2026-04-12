@@ -91,7 +91,7 @@ export default function CommunityPage() {
   const fetchPosts = useCallback(() => {
     setLoading(true);
     getPosts({ search, mine: mineOnly, level })
-      .then(r => setPosts(r.data))
+      .then(r => setPosts(r.data as Post[]))
       .finally(() => setLoading(false));
   }, [search, mineOnly, level]);
 
@@ -125,7 +125,7 @@ export default function CommunityPage() {
   const fetchPostsSilently = useCallback(() => {
     // 不设置 loading，静默刷新
     getPosts({ search, mine: mineOnly, level })
-      .then(r => setPosts(r.data));
+      .then(r => setPosts(r.data as Post[]));
   }, [search, mineOnly, level]);
 
   if (loading) return (

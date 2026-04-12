@@ -1,16 +1,5 @@
 import { useEffect, useRef, useState, useCallback } from 'react';
-import { getMyTasks } from '@/api/tasks';
-
-interface Task {
-    task_id: number
-    pair_id: number
-    partner: string
-    title: string
-    description: string
-    task_type: string
-    level: number
-    has_feedback: boolean
-}
+import { getMyTasks, type Task } from '@/api/tasks';
 
 export function useTaskPolling(intervalMs = 30000) {
   const [tasks, setTasks] = useState<Task[]>([]);
@@ -22,7 +11,7 @@ export function useTaskPolling(intervalMs = 30000) {
   const fetchTasks = useCallback(async () => {
     try {
       const res = await getMyTasks();
-      const data = res.data as Task[];
+      const data: Task[] = res.data;
       setTasks(data);
 
       // 检测新任务

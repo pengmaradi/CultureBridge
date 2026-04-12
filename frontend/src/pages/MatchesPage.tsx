@@ -36,8 +36,8 @@ export default function MatchesPage() {
   useEffect(() => {
     Promise.all([getCandidates(), getPairs()])
       .then(([c, p]) => {
-        setCandidates(c.data);
-        setPairs(p.data);
+        setCandidates(c.data as Candidate[]);
+        setPairs(p.data as Pair[]);
       })
       .finally(() => setLoading(false));
   }, []);
@@ -48,8 +48,8 @@ export default function MatchesPage() {
       await acceptMatch(username);
       setSuccess(`Matched with ${username}!`);
       const [c, p] = await Promise.all([getCandidates(), getPairs()]);
-      setCandidates(c.data);
-      setPairs(p.data);
+      setCandidates(c.data as Candidate[]);
+      setPairs(p.data as Pair[]);
       setTimeout(() => setSuccess(''), 3000);
     } catch (err: unknown) {
       console.error(err);
