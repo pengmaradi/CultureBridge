@@ -1,7 +1,7 @@
 ### API
 
 ```bash
-curl -s -X POST https://cultural-bridge.io/api/v2/users/register/ \
+curl -s -X POST https://cultural-bridge.ch/api/v2/users/register/ \
       -H "Content-Type: application/json" \
       -d '{
         "username": "lena",
@@ -34,7 +34,7 @@ ddev exec "psql -U db -d db -c \
 get a user token
 
 ```
-TOKEN=$(curl -s -X POST https://cultural-bridge.io/api/v2/users/login/ \
+TOKEN=$(curl -s -X POST https://cultural-bridge.ch/api/v2/users/login/ \
   -H "Content-Type: application/json" \
   -d '{"username":"anne","password":"Test1234!"}' \
 | jq -r .access)
@@ -46,7 +46,7 @@ echo $TOKEN
 reset password
 
 ```
-curl -s -X POST https://cultural-bridge.io/api/v2/users/password-reset/ \
+curl -s -X POST https://cultural-bridge.ch/api/v2/users/password-reset/ \
 -H "Content-Type: application/json" \
 -d '{"email":"jonas@test.io"}' | python3 -m json.tool
 ```

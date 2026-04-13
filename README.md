@@ -189,7 +189,7 @@ erDiagram
 ## 🔐 API Example
 
 ```bash
-curl -X POST https://cultural-bridge.io/api/v2/users/register/ \
+curl -X POST https://cultural-bridge.ch/api/v2/users/register/ \
 -H "Content-Type: application/json" \
 -d '{
   "username": "user1",
