@@ -1,18 +1,28 @@
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { useParams, useNavigate, Link } from 'react-router-dom';
 import { submitFeedback } from '@/api/tasks';
-import { MOODS } from '@/utils/options';
+
 
 export default function FeedbackPage() {
+  const { t } = useTranslation();
   const { taskId } = useParams();
   const navigate   = useNavigate();
 
-  const [mood,     setMood]     = useState<number>(0);
+  const [mood, setMood] = useState<number>(0);
   const [nextType, setNextType] = useState('same');
-  const [comment,  setComment]  = useState('');
-  const [loading,  setLoading]  = useState(false);
-  const [done,     setDone]     = useState(false);
-  const [error,    setError]    = useState('');
+  const [comment, setComment] = useState('');
+  const [loading, setLoading] = useState(false);
+  const [done, setDone] = useState(false);
+  const [error, setError] = useState('');
+
+  const MOODS = [
+    { value: 1, label: '😞', desc: t('feedback.moodLabels.1') },
+    { value: 2, label: '😕', desc: t('feedback.moodLabels.2') },
+    { value: 3, label: '😐', desc: t('feedback.moodLabels.3') },
+    { value: 4, label: '😊', desc: t('feedback.moodLabels.4') },
+    { value: 5, label: '😄', desc: t('feedback.moodLabels.5') },
+  ];
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -44,9 +54,9 @@ export default function FeedbackPage() {
   if (done) return (
     <div className="text-center py-16">
       <div className="text-4xl mb-4">✅</div>
-      <h2 className="text-lg font-semibold mb-2">Feedback submitted!</h2>
+      <h2 className="text-lg font-semibold mb-2">{t('feedback.submitted')}</h2>
       <p className="text-sm">
-        Waiting for your partner. AI will generate the next task when both submit.
+        {t('feedback.subtitle')}
       </p>
     </div>
   );
@@ -62,7 +72,7 @@ export default function FeedbackPage() {
         <div className="rounded-2xl border border-gray-200 p-6">
           <h1 className="text-xl font-semibold mb-1">How did it go?</h1>
           <p className="text-sm mb-6">
-          Your feedback helps AI generate the next task.
+            {t('feedback.subtitle')}
           </p>
 
           {error && (
@@ -75,7 +85,7 @@ export default function FeedbackPage() {
             {/* Mood */}
             <div>
               <label className="block text-sm font-medium mb-3">
-              How was the experience?
+                {t('feedback.mood')}
               </label>
               <div className="flex gap-3 justify-between">
                 {MOODS.map(m => (
@@ -99,13 +109,13 @@ export default function FeedbackPage() {
             {/* Next type */}
             <div>
               <label className="block text-sm font-medium mb-2">
-              What would you like next?
+                {t('feedback.nextType')}
               </label>
               <div className="grid grid-cols-3 gap-2">
                 {[
-                  { value: 'online',  label: 'Online' },
-                  { value: 'offline', label: 'Meet up' },
-                  { value: 'same',    label: 'Same type' },
+                  { value: 'online',  label: t('feedback.online') },
+                  { value: 'offline', label: t('feedback.offline') },
+                  { value: 'same',    label: t('feedback.same') },
                 ].map(opt => (
                   <button
                     key={opt.value}
@@ -126,13 +136,13 @@ export default function FeedbackPage() {
             {/* Comment */}
             <div>
               <label className="block text-sm font-medium mb-1">
-              Comment <span className="font-normal">(optional)</span>
+                {t('feedback.comment')} <span className="font-normal">{t('feedback.optional')}</span>
               </label>
               <textarea
                 value={comment}
                 onChange={e => setComment(e.target.value)}
                 rows={3}
-                placeholder="Share how it went..."
+                placeholder={t('feedback.placeholder')}
                 className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 resize-none"
               />
             </div>
@@ -143,7 +153,7 @@ export default function FeedbackPage() {
                 disabled={loading || !mood}
                 className="p-4 bg-blue-600/80 text-white rounded-xl py-3 text-sm font-medium hover:bg-blue-700/80 disabled:opacity-50 transition-colors"
               >
-                {loading ? 'Submitting...' : 'Submit feedback'}
+                {loading ? t('feedback.submitting') : t('feedback.submit')}
               </button>
             </div>
           </form>

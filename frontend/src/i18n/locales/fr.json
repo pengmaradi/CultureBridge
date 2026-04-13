@@ -106,7 +106,8 @@
             "exchanges": "Échanges terminés de la communauté KulturBrücke",
             "notask": "Aucune tâche n'est encore terminée.",
             "toolbar": "Customize Toolbar…",
-            "task": "Mes tâches"
+            "task": "Mes tâches",
+            "report": "Rapport envoyé. Merci !"
         }
     }
 }

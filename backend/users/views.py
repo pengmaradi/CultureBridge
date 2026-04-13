@@ -13,8 +13,8 @@ from django.contrib.auth import authenticate
 from .serializers import RegisterSerializer, UserProfileSerializer
 from .tasks import compute_user_embedding
 from app.content_filter import filter_profile_fields
-
 from django.conf import settings
+from django.template.loader import render_to_string
 
 class RegisterView(APIView):
     permission_classes = [AllowAny]
@@ -123,34 +123,44 @@ class PasswordResetRequestView(APIView):
 
         reset_url = f"{settings.PROJECT_URL}/reset-password/{uid}/{token}"
 
+        context = {
+            "reset_url": reset_url,
+            "project_name": settings.PROJECT_DOMAIN,
+        }
+
+        html_message = render_to_string("emails/password_reset.html", context)
+        plain_message = render_to_string("emails/password_reset.txt", context)
+
         send_mail(
             subject=f"[{settings.PROJECT_DOMAIN}] Reset your password",
-            message=f"Click to reset your password: {reset_url}",
+            # message=f"Click to reset your password: {reset_url}",
+            message=plain_message,
             from_email=settings.DEFAULT_FROM_EMAIL,
             recipient_list=[email],
-            html_message=f"""
-<!DOCTYPE html>
-<html>
-<head><meta charset="utf-8"></head>
-<body style="font-family:-apple-system,sans-serif;background:#f5f5f5;padding:20px;">
-  <div style="background:white;border-radius:16px;padding:32px;max-width:480px;margin:0 auto;">
-    <div style="color:#2563eb;font-size:20px;font-weight:600;margin-bottom:24px;">KulturBrücke</div>
-    <h2 style="color:#111;margin:0 0 8px;">Reset your password</h2>
-    <p style="color:#6b7280;margin-bottom:24px;">
-      Click the button below to reset your password. This link expires in 24 hours.
-    </p>
-    <a href="{reset_url}"
-       style="display:inline-block;background:#2563eb;color:white;text-decoration:none;
-              padding:12px 24px;border-radius:10px;font-size:14px;font-weight:500;">
-      Reset password →
-    </a>
-    <p style="color:#9ca3af;font-size:12px;margin-top:24px;">
-      If you didn't request this, you can safely ignore this email.
-    </p>
-  </div>
-</body>
-</html>
-            """,
+            html_message=html_message,
+#             html_message=f"""
+# <!DOCTYPE html>
+# <html>
+# <head><meta charset="utf-8"></head>
+# <body style="font-family:-apple-system,sans-serif;background:#f5f5f5;padding:20px;">
+#   <div style="background:white;border-radius:16px;padding:32px;max-width:480px;margin:0 auto;">
+#     <div style="color:#2563eb;font-size:20px;font-weight:600;margin-bottom:24px;">KulturBrücke</div>
+#     <h2 style="color:#111;margin:0 0 8px;">Reset your password</h2>
+#     <p style="color:#6b7280;margin-bottom:24px;">
+#       Click the button below to reset your password. This link expires in 24 hours.
+#     </p>
+#     <a href="{reset_url}"
+#        style="display:inline-block;background:#2563eb;color:white;text-decoration:none;
+#               padding:12px 24px;border-radius:10px;font-size:14px;font-weight:500;">
+#       Reset password →
+#     </a>
+#     <p style="color:#9ca3af;font-size:12px;margin-top:24px;">
+#       If you didn't request this, you can safely ignore this email.
+#     </p>
+#   </div>
+# </body>
+# </html>
+#             """,
             fail_silently=False,
         )
 

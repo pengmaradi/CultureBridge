@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-03-20 15:06+0100\n"
+"POT-Creation-Date: 2026-04-13 21:14+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -11,6 +11,38 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: home/templates/home/welcome_page.html:29
+msgid "View the release notes"
+msgstr ""
+
+#: home/templates/home/welcome_page.html:42
+msgid "Welcome to your new Wagtail site!"
+msgstr ""
+
+#: home/templates/home/welcome_page.html:54
+msgid "Wagtail Documentation"
+msgstr ""
+
+#: home/templates/home/welcome_page.html:55
+msgid "Topics, references, & how-tos"
+msgstr ""
+
+#: home/templates/home/welcome_page.html:64
+msgid "Tutorial"
+msgstr ""
+
+#: home/templates/home/welcome_page.html:65
+msgid "Build your first Wagtail site"
+msgstr ""
+
+#: home/templates/home/welcome_page.html:75
+msgid "Admin Interface"
+msgstr ""
+
+#: home/templates/home/welcome_page.html:76
+msgid "Create your superuser first!"
+msgstr ""
 
 #: tasks/emails.py:75
 msgid "email_new_task_subject"
@@ -101,6 +133,21 @@ msgstr "Vous recevez ceci en tant que membre inscrit de KulturBrücke Suisse."
 #: tasks/templates/emails/new_task.html:57
 msgid "Built with ❤️ in Switzerland."
 msgstr "Créé avec ❤️ en Suisse."
+
+#: users/templates/emails/password_reset.html:10
+msgid "Reset your password"
+msgstr ""
+
+#: users/templates/emails/password_reset.html:12
+msgid ""
+"Click the button below to reset your password. This link expires in 24 hours."
+msgstr ""
+
+#: users/templates/emails/password_reset.html:20
+#, fuzzy
+#| msgid "If you didn't expect this email, you can"
+msgid "If you didn't request this, you can safely ignore this email."
+msgstr "Si vous n’attendiez pas cet e-mail, vous pouvez"
 
 #: users/templates/wagtailadmin/feedback_summary.html:4
 msgid "View Detailed Feedbacks"

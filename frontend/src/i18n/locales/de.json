@@ -106,7 +106,8 @@
             "exchanges": "Abgeschlossene Austausche aus der KulturBrücke-Community",
             "notask": "Noch keine Aufgaben abgeschlossen.",
             "toolbar": "Customize Toolbar…",
-            "task": "Meine Aufgaben"
+            "task": "Meine Aufgaben",
+            "report": "Bericht eingereicht. Vielen Dank!"
         }
     }
 }

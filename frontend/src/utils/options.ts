@@ -25,11 +25,3 @@ export const CANTONS = [
   'GR', 'JU', 'LU', 'NE', 'NW', 'OW', 'SG', 'SH', 'SO',
   'SZ', 'TG', 'TI', 'UR', 'VD', 'VS', 'ZG', 'ZH',
 ].sort();
-
-export const MOODS = [
-  { value: 1, label: '😞', desc: 'Very difficult' },
-  { value: 2, label: '😕', desc: 'Difficult' },
-  { value: 3, label: '😐', desc: 'OK' },
-  { value: 4, label: '😊', desc: 'Good' },
-  { value: 5, label: '😄', desc: 'Excellent' },
-];

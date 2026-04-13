@@ -106,7 +106,8 @@
             "exchanges": "Scambi completati dalla comunità di KulturBrücke",
             "notask": "Nessun compito ancora completato.",
             "toolbar": "Customize Toolbar…",
-            "task": "I miei compiti"
+            "task": "I miei compiti",
+            "report": "Segnalazione inviata. Grazie!"
         }
     }
 }

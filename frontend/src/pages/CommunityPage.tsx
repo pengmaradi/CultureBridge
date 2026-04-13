@@ -7,11 +7,12 @@ import { useTranslation } from 'react-i18next';
 import { reportContent } from '@/api/community';
 import { MdOutlineReportProblem } from 'react-icons/md';
 import { LuMessageCircleReply } from 'react-icons/lu';
+import { FaPhotoVideo } from 'react-icons/fa';
 import { TiDelete } from 'react-icons/ti';
 import { FcClearFilters } from 'react-icons/fc';
 import { FaUserTie } from 'react-icons/fa';
 import type { Post } from '@/utils/types';
-
+import i18n from '@/i18n';
 
 const LEVEL_COLORS = [
   '', 'bg-blue-100 text-blue-700', 'bg-teal-100 text-teal-700',
@@ -254,7 +255,7 @@ function PostCard({ post, username, onLike, onComment }: {
       <div className="p-5">
         <div className="flex items-center gap-2 mb-3">
           <span className={`text-xs font-medium px-2 py-0.5 rounded-full ${LEVEL_COLORS[post.level]}`}>
-                        Level {post.level}
+            {i18n.t('task.level', { n:  post.level })}
           </span>
           <span className="text-xs text-gray-400 capitalize">{post.task_type}</span>
           <span className="text-xs text-gray-300 dark:text-gray-600 ml-auto">
@@ -278,7 +279,7 @@ function PostCard({ post, username, onLike, onComment }: {
           }}
           onReport={async (id) => {
             await reportContent({ media_id: id, report_type: 'inappropriate' });
-            alert('Report submitted. Thank you!');
+            alert( i18n.t('community.report') );
           }}
         />
       </div>
@@ -313,7 +314,7 @@ function PostCard({ post, username, onLike, onComment }: {
             className="flex items-center gap-1.5 text-sm text-gray-400 hover:text-green-500 transition-colors ml-auto"
           >
             <span>📎</span>
-            <span className="text-xs">Add media</span>
+            <span className="text-xs"><FaPhotoVideo size={20} /></span>
           </button>
         )}
       </div>
@@ -376,7 +377,7 @@ function PostCard({ post, username, onLike, onComment }: {
                               comment_id: comment.id,
                               report_type: 'inappropriate',
                             });
-                            alert('Report submitted. Thank you!');
+                            alert(i18n.t('community.report'));
                           }}
                           className="transition-colors text-xs flex-shrink-0 my-2"
                           title="Report"

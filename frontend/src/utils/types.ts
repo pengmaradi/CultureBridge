@@ -122,3 +122,15 @@ export interface MediaProps {
     onDelete?: (id: number) => void
     onReport?: (id: number) => void
 }
+
+/**
+ * AuthState
+ */
+export interface AuthState {
+  token: string | null
+  username: string | null
+  language: string | null
+  setAuth: (token: string, username: string) => void
+  setLanguage: (lang: string) => void
+  logout: () => void
+}

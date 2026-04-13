@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { getMyTasks } from '@/api/tasks';
+import { useTranslation } from 'react-i18next';
 
 export default function TaskPage() {
   const { taskId } = useParams();
@@ -13,6 +14,7 @@ export default function TaskPage() {
     description: string
   } | null>(null);
   const [loading, setLoading] = useState(true);
+  const { t } = useTranslation();
 
   useEffect(() => {
     getMyTasks()
@@ -29,16 +31,16 @@ export default function TaskPage() {
   return (
     <div className="max-w-2xl mx-auto px-4 py-8">
       <Link to="/" className="text-sm text-sky-600 hover:underline mb-6 block">
-        ← Back to dashboard
+        ← Dashboard
       </Link>
 
       <div className="rounded-2xl border border-gray-200 p-6">
         <div className="flex items-center gap-2 mb-4">
           <span className="text-xs font-medium bg-blue-100 text-blue-700 px-2 py-0.5 rounded-full">
-            Level {task.level}
+            {t('task.level', { n:  task.level })}
           </span>
           <span className="text-xs text-gray-400 capitalize">{task.task_type}</span>
-          <span className="text-xs text-gray-400">· with {task.partner}</span>
+          <span className="text-xs text-gray-400">· {t('task.with', { name:  task.partner })}</span>
         </div>
 
         <h1 className="text-xl font-semibold text-gray-900 dark:text-gray-100 mb-3">{task.title}</h1>
@@ -48,7 +50,7 @@ export default function TaskPage() {
           to={`/tasks/${taskId}/feedback`}
           className="text-center bg-blue-600/80 text-white rounded-xl p-3 text-sm font-medium hover:bg-blue-700/80 transition-colors"
         >
-          Task completed — submit feedback
+          {t('task.completed')}
         </Link>
       </div>
     </div>

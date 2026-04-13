@@ -68,7 +68,7 @@ export default function MatchesPage() {
       {pairs.length > 0 && (
         <div className="mb-8">
           <h2 className="text-xs font-medium uppercase tracking-wide mb-3">
-            Active exchanges
+            {t('matches.activeExchanges')}
           </h2>
           <div className="space-y-3">
             {pairs.map(pair => (
@@ -86,12 +86,12 @@ export default function MatchesPage() {
                       {pair.partner}
                     </p>
                     <p className="text-xs text-gray-400">
-                      Similarity {Math.round(pair.score * 100)}%
+                      {t('matches.similarity', { pct: Math.round(pair.score * 100) })}
                     </p>
                   </div>
                 </div>
                 <span className={`text-xs font-medium px-2 py-1 rounded-full ${levelColors[pair.level]}`}>
-                  Level {pair.level}
+                  {t('task.level', { n:  pair.level })}
                 </span>
               </div>
             ))}
@@ -166,7 +166,7 @@ export default function MatchesPage() {
                   disabled={accepting === c.username}
                   className="w-full bg-blue-600 text-white rounded-xl py-2.5 text-sm font-medium hover:bg-blue-700 disabled:opacity-50 transition-colors"
                 >
-                  {accepting === c.username ? 'Connecting...' : 'Start exchange'}
+                  {accepting === c.username ? t('matches.connecting') : t('matches.startExchange')}
                 </button>
               </div>
             ))}

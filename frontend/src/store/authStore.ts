@@ -1,14 +1,6 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
-
-interface AuthState {
-  token:    string | null
-  username: string | null
-  language: string | null
-  setAuth:  (token: string, username: string) => void
-  setLanguage: (lang: string) => void
-  logout:   () => void
-}
+import { type AuthState } from '@/utils/types';
 
 export const useAuthStore = create<AuthState>()(
   persist(
