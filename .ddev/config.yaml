@@ -26,6 +26,7 @@ hooks:
     - exec: "[ ! -d /var/www/html/backend/.venv ] && python3 -m venv /var/www/html/backend/.venv || exit 0"
     - exec: "/var/www/html/backend/.venv/bin/pip install -r /var/www/html/backend/requirements.txt"
     - exec: "/var/www/html/backend/.venv/bin/python /var/www/html/backend/manage.py migrate"
+    - exec: "/var/www/html/backend/.venv/bin/python /var/www/html/backend/manage.py compilemessages"
     - exec: "supervisorctl start webextradaemons:celery || true"
     - exec: "supervisorctl start webextradaemons:django || true"
 
