@@ -60,7 +60,7 @@ export default function App() {
           }/>
 
           {/* 404 Redirect */}
-          <Route path="*" element={<Navigate to="/" replace/>}/>
+          <Route path="*" element={<Navigate to="/" replace />}/>
         </Routes>
       </main>
 

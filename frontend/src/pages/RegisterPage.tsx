@@ -3,23 +3,9 @@ import { useNavigate, Link } from 'react-router-dom';
 import { useAuthStore } from '@/store/authStore';
 import { register } from '@/api/auth';
 import { useTranslation } from 'react-i18next';
+import { LANGUAGES, CANTONS } from '@/utils/options';
 
-const LANGUAGES = [
-  { value: 'de', label: 'Deutsch' },
-  { value: 'fr', label: 'Français' },
-  { value: 'it', label: 'Italiano' },
-  { value: 'en', label: 'English' },
-  { value: 'zh', label: '中文' },
-  { value: 'es', label: 'Español' },
-  { value: 'pt', label: 'Português' },
-  { value: 'ar', label: 'العربية' },
-];
-
-const CANTONS = [
-  'ZH', 'BE', 'LU', 'UR', 'SZ', 'OW', 'NW', 'GL', 'ZG',
-  'FR', 'SO', 'BS', 'BL', 'SH', 'AR', 'AI', 'SG', 'GR',
-  'AG', 'TG', 'TI', 'VD', 'VS', 'NE', 'GE', 'JU',
-];
+const LANGUAGE_OPTIONS = Object.entries(LANGUAGES);
 
 type RegisterResponse = {
   data: {
@@ -138,8 +124,8 @@ export default function RegisterPage() {
                     required
                   >
                     <option value="">Select...</option>
-                    {LANGUAGES.map(l => (
-                      <option key={l.value} value={l.value}>{l.label}</option>
+                    {LANGUAGE_OPTIONS.map(([v,l]) => (
+                      <option key={v} value={v}>{l}</option>
                     ))}
                   </select>
                 </div>
@@ -154,8 +140,8 @@ export default function RegisterPage() {
                     className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
                   >
                     <option value="">Select... (optional)</option>
-                    {LANGUAGES.map(l => (
-                      <option key={l.value} value={l.value}>{l.label}</option>
+                    {LANGUAGE_OPTIONS.map(([v,l]) => (
+                      <option key={v} value={v}>{l}</option>
                     ))}
                   </select>
                 </div>
@@ -179,7 +165,12 @@ export default function RegisterPage() {
               {field(t('profile.interests'), 'interests', 'text', 'cooking, hiking, music')}
               {field(t('profile.skills'), 'skills', 'text', 'Deutsch unterrichten')}
               {field(t('profile.needs'), 'needs', 'text', 'Français lernen')}
-
+              <textarea
+                id="bio"
+                className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm"
+                onChange={e => update('bio', e.target.value)}
+                name={'bio'}
+                placeholder={'bio'} />
               <button
                 type="submit"
                 disabled={loading}

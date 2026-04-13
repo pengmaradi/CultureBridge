@@ -13,12 +13,12 @@ interface AuthState {
 export const useAuthStore = create<AuthState>()(
   persist(
     (set) => ({
-      token:    null,
+      token: null,
       username: null,
-      language:    null,
-      setAuth:     (token, username) => set({ token, username }),
+      language: null,
+      setAuth: (token, username) => set({ token, username }),
       setLanguage: (lang) => set({ language: lang }),
-      logout:   () => set({ token: null, username: null }),
+      logout: () => set({ token: null, username: null }),
     }),
     { name: 'auth' },
   ),

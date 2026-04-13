@@ -1,36 +1,15 @@
 import { useEffect, useState } from 'react';
 import { getCandidates, getPairs, acceptMatch } from '@/api/matching';
 import { useTranslation } from 'react-i18next';
-
-const LANGUAGES: Record<string, string> = {
-  de: 'Deutsch', fr: 'Français', it: 'Italiano',
-  en: 'English', zh: '中文', es: 'Español',
-  pt: 'Português', ar: 'العربية',
-};
-
-interface Candidate {
-  username:          string
-  city:              string
-  native_language:   string
-  learning_language: string
-  interests:         string
-  similarity:        number
-}
-
-interface Pair {
-  id:      number
-  partner: string
-  level:   number
-  status:  string
-  score:   number
-}
+import { LANGUAGES } from '@/utils/options';
+import type { Candidate, Pair } from '@/utils/types';
 
 export default function MatchesPage() {
   const [candidates, setCandidates] = useState<Candidate[]>([]);
-  const [pairs,      setPairs]      = useState<Pair[]>([]);
-  const [loading,    setLoading]    = useState(true);
-  const [accepting,  setAccepting]  = useState<string | null>(null);
-  const [success,    setSuccess]    = useState('');
+  const [pairs, setPairs] = useState<Pair[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [accepting, setAccepting] = useState<string | null>(null);
+  const [success, setSuccess] = useState('');
   const { t } = useTranslation();
 
   useEffect(() => {
@@ -59,7 +38,7 @@ export default function MatchesPage() {
   };
 
   const similarityColor = (s: number) => {
-    if (s >= 0.9)  return 'bg-teal-100 text-teal-700';
+    if (s >= 0.9) return 'bg-teal-100 text-teal-700';
     if (s >= 0.75) return 'bg-blue-100 text-blue-700';
     return 'bg-gray-100 text-gray-600';
   };
@@ -98,7 +77,8 @@ export default function MatchesPage() {
                 className="bg-white/80 dark:bg-gray-800/80 rounded-2xl border border-gray-200 dark:border-gray-700 p-4 flex items-center justify-between"
               >
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-full bg-blue-100 dark:bg-blue-900 flex items-center justify-center text-blue-700 dark:text-blue-300 font-semibold text-sm">
+                  <div
+                    className="w-10 h-10 rounded-full bg-blue-100 dark:bg-blue-900 flex items-center justify-center text-blue-700 dark:text-blue-300 font-semibold text-sm">
                     {pair.partner[0].toUpperCase()}
                   </div>
                   <div>
@@ -126,7 +106,8 @@ export default function MatchesPage() {
         </h2>
 
         {candidates.length === 0 ? (
-          <div className="text-center py-16 bg-white/80 dark:bg-gray-800/80 rounded-2xl border border-gray-200 dark:border-gray-700">
+          <div
+            className="text-center py-16 bg-white/80 dark:bg-gray-800/80 rounded-2xl border border-gray-200 dark:border-gray-700">
             <p className="text-gray-400 text-sm">
               {t('matches.noCandidates')}
             </p>
@@ -140,7 +121,8 @@ export default function MatchesPage() {
               >
                 <div className="flex items-start justify-between mb-3">
                   <div className="flex items-center gap-3">
-                    <div className="w-11 h-11 rounded-full bg-purple-100 dark:bg-purple-900 flex items-center justify-center text-purple-700 dark:text-purple-300 font-semibold">
+                    <div
+                      className="w-11 h-11 rounded-full bg-purple-100 dark:bg-purple-900 flex items-center justify-center text-purple-700 dark:text-purple-300 font-semibold">
                       {c.username[0].toUpperCase()}
                     </div>
                     <div>
@@ -157,10 +139,12 @@ export default function MatchesPage() {
 
                 {/* Languages */}
                 <div className="flex gap-2 mb-3">
-                  <span className="text-xs bg-blue-50 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300 px-2 py-1 rounded-full">
+                  <span
+                    className="text-xs bg-blue-50 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300 px-2 py-1 rounded-full">
                     {LANGUAGES[c.native_language] || c.native_language} native
                   </span>
-                  <span className="text-xs bg-teal-50 dark:bg-teal-900/30 text-teal-700 dark:text-teal-300 px-2 py-1 rounded-full">
+                  <span
+                    className="text-xs bg-teal-50 dark:bg-teal-900/30 text-teal-700 dark:text-teal-300 px-2 py-1 rounded-full">
                     learning {LANGUAGES[c.learning_language] || c.learning_language}
                   </span>
                 </div>

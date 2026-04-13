@@ -3,11 +3,8 @@ import { useNavigate, Link } from 'react-router-dom';
 import { useAuthStore } from '@/store/authStore';
 import { login, getProfile } from '@/api/auth';
 import { useTranslation } from 'react-i18next';
+import { LANG_MAP } from '@/utils/options';
 
-
-const LANG_MAP: Record<string, string> = {
-  de: 'de', fr: 'fr', it: 'it', en: 'en', zh: 'en', ar: 'en',
-};
 
 export default function LoginPage() {
 

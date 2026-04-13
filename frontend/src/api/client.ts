@@ -73,16 +73,16 @@ async function request<T = unknown>(
 }
 
 const client = {
-  get:    <T = unknown>(path: string) =>
+  get: <T = unknown>(path: string) =>
     request<T>('GET', path),
 
-  post:   <T = unknown>(path: string, body?: unknown) =>
+  post: <T = unknown>(path: string, body?: unknown) =>
     request<T>('POST', path, body),
 
-  patch:  <T = unknown>(path: string, body?: unknown) =>
+  patch: <T = unknown>(path: string, body?: unknown) =>
     request<T>('PATCH', path, body),
 
-  put:    <T = unknown>(path: string, body?: unknown) =>
+  put: <T = unknown>(path: string, body?: unknown) =>
     request<T>('PUT', path, body),
 
   delete: <T = unknown>(path: string) =>

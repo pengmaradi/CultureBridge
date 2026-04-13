@@ -3,10 +3,10 @@ import { Link } from 'react-router-dom';
 import { requestPasswordReset } from '@/api/auth';
 
 export default function ForgotPasswordPage() {
-  const [email,   setEmail]   = useState('');
+  const [email, setEmail] = useState('');
   const [loading, setLoading] = useState(false);
-  const [done,    setDone]    = useState(false);
-  const [error,   setError]   = useState('');
+  const [done, setDone] = useState(false);
+  const [error, setError] = useState('');
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();

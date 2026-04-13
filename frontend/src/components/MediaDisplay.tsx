@@ -1,24 +1,8 @@
 import { MdOutlineReportProblem } from 'react-icons/md';
+import type { MediaProps } from '@/utils/types';
 
-interface MediaItem {
-    id: number
-    media_type: string
-    image_url: string | null
-    embed_url: string | null
-    youtube_url: string | null
-    caption: string
-    author: string
-    is_mine: boolean
-}
 
-interface Props {
-    media: MediaItem[]
-    canDelete?: boolean
-    onDelete?: (id: number) => void
-    onReport?: (id: number) => void
-}
-
-export default function MediaDisplay({ media, onDelete, onReport }: Props) {
+export default function MediaDisplay({ media, onDelete, onReport }: MediaProps) {
   if (media.length === 0) return null;
 
   return (

@@ -1,14 +1,7 @@
 import { useState } from 'react';
 import { useParams, useNavigate, Link } from 'react-router-dom';
 import { submitFeedback } from '@/api/tasks';
-
-const MOODS = [
-  { value: 1, label: '😞', desc: 'Very difficult' },
-  { value: 2, label: '😕', desc: 'Difficult' },
-  { value: 3, label: '😐', desc: 'OK' },
-  { value: 4, label: '😊', desc: 'Good' },
-  { value: 5, label: '😄', desc: 'Excellent' },
-];
+import { MOODS } from '@/utils/options';
 
 export default function FeedbackPage() {
   const { taskId } = useParams();

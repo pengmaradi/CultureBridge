@@ -1,44 +1,18 @@
 import { useEffect, useState } from 'react';
 import { getProfile, updateProfile } from '@/api/auth';
-
-const LANGUAGES: Record<string, string> = {
-  de: 'Deutsch', fr: 'Français', it: 'Italiano',
-  en: 'English', zh: '中文', es: 'Español',
-  pt: 'Português', ar: 'العربية',
-};
+import { LANGUAGES, CANTONS } from '@/utils/options';
+import type { Profile } from '@/utils/types';
 
 const LANGUAGE_OPTIONS = Object.entries(LANGUAGES);
 
-const CANTON_OPTIONS = [
-  'ZH','BE','LU','UR','SZ','OW','NW','GL','ZG',
-  'FR','SO','BS','BL','SH','AR','AI','SG','GR',
-  'AG','TG','TI','VD','VS','NE','GE','JU',
-];
-
-interface Profile {
-  id: number
-  username: string
-  email: string
-  native_language: string
-  learning_language: string
-  city: string
-  canton: string
-  interests: string
-  skills: string
-  needs: string
-  bio: string
-  is_active: boolean
-  created_at: string
-}
-
 export default function ProfilePage() {
-  const [profile, setProfile]   = useState<Profile | null>(null);
-  const [editing, setEditing]   = useState(false);
-  const [form,    setForm]      = useState<Partial<Profile>>({});
-  const [loading, setLoading]   = useState(true);
-  const [saving,  setSaving]    = useState(false);
-  const [success, setSuccess]   = useState(false);
-  const [error,   setError]     = useState('');
+  const [profile, setProfile] = useState<Profile | null>(null);
+  const [editing, setEditing] = useState(false);
+  const [form, setForm] = useState<Partial<Profile>>({});
+  const [loading, setLoading] = useState(true);
+  const [saving, setSaving] = useState(false);
+  const [success, setSuccess] = useState(false);
+  const [error, setError] = useState('');
 
   useEffect(() => {
     getProfile()
@@ -102,7 +76,8 @@ export default function ProfilePage() {
       <div className="bg-white/20 dark:bg-gray-800/80 rounded-2xl border border-gray-200/20 p-6 mb-4">
         <div className="flex items-start justify-between">
           <div>
-            <div className="w-14 h-14 rounded-full bg-blue-100 flex items-center justify-center text-blue-700 text-xl font-semibold mb-3">
+            <div
+              className="w-14 h-14 rounded-full bg-blue-100 flex items-center justify-center text-blue-700 text-xl font-semibold mb-3">
               {profile.username[0].toUpperCase()}
             </div>
             <h1 className="text-xl font-semibold">{profile.username}</h1>
@@ -208,7 +183,7 @@ export default function ProfilePage() {
                 className="w-full border border-gray-500 dark:border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
               >
                 <option value="">—</option>
-                {CANTON_OPTIONS.map(c => <option key={c} value={c}>{c}</option>)}
+                {CANTONS.map(c => <option key={c} value={c}>{c}</option>)}
               </select>
             ) : (
               <p className="text-sm ">{profile.canton || '—'}</p>
@@ -296,7 +271,10 @@ export default function ProfilePage() {
         {editing && (
           <div className="flex gap-2 mt-4">
             <button type="button"
-              onClick={() => { setEditing(false); setForm(profile); }}
+              onClick={() => {
+                setEditing(false);
+                setForm(profile);
+              }}
               className="flex-1 text-sm bg-gray-300/80 rounded-lg py-2 hover:bg-gray-200/80 transition-colors"
             >
               Cancel

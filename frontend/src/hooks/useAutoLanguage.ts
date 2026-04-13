@@ -2,23 +2,14 @@ import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useAuthStore } from '@/store/authStore';
 import { getProfile } from '@/api/auth';
+import { LANG_MAP } from '@/utils/options';
 
-const LANGUAGE_MAP: Record<string, string> = {
-  de: 'de',
-  fr: 'fr',
-  it: 'it',
-  en: 'en',
-  zh: 'en',
-  ar: 'en',
-  es: 'en',
-  pt: 'en',
-};
 
 export function useAutoLanguage() {
-  const { i18n }      = useTranslation();
-  const token         = useAuthStore(s => s.token);
-  const language      = useAuthStore(s => s.language);
-  const setLanguage   = useAuthStore(s => s.setLanguage);
+  const { i18n } = useTranslation();
+  const token = useAuthStore(s => s.token);
+  const language = useAuthStore(s => s.language);
+  const setLanguage = useAuthStore(s => s.setLanguage);
 
   useEffect(() => {
     if (!token) return;
@@ -33,7 +24,7 @@ export function useAutoLanguage() {
     getProfile()
       .then(res => {
         const native = (res as { data: { native_language: string } }).data.native_language;
-        const lang   = LANGUAGE_MAP[native] || 'en';
+        const lang   = LANG_MAP[native] || 'en';
         setLanguage(lang);
         i18n.changeLanguage(lang);
       })

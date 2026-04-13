@@ -13,7 +13,7 @@ vi.mock('react-i18next', () => ({
         'auth.username': 'Username',
         'auth.password': 'Password',
         'auth.usernameOrEmail': 'Username or email',
-        'auth.noAccount': "Don't have an account?",
+        'auth.noAccount': 'Don\'t have an account?',
         'auth.register': 'Register',
       };
       return translations[key] || key;

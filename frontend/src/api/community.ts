@@ -1,9 +1,9 @@
 import client from './client';
 
 export const getPosts = (params?: {
-    search?: string
-    mine?: boolean
-    level?: number
+  search?: string
+  mine?: boolean
+  level?: number
 }) => {
   const query = new URLSearchParams();
   if (params?.search) query.set('search', params.search);
@@ -38,8 +38,8 @@ export const deleteMedia = (mediaId: number) =>
   client.delete(`/community/media/${mediaId}/`);
 
 export const reportContent = (data: {
-    comment_id?: number
-    media_id?: number
-    report_type?: string
-    description?: string
+  comment_id?: number
+  media_id?: number
+  report_type?: string
+  description?: string
 }) => client.post('/community/report/', data);

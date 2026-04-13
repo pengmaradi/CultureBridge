@@ -1,29 +1,26 @@
 import { useTranslation } from 'react-i18next';
+import { LANGUAGES } from '@/utils/options';
 
-const LANGUAGES = [
-  { code: 'de', label: 'DE' },
-  { code: 'fr', label: 'FR' },
-  { code: 'it', label: 'IT' },
-  { code: 'en', label: 'EN' },
-];
+// show only de, fr, it, en
+const LANGUAGE_OPTIONS = Object.entries(LANGUAGES).slice(0, 4);
 
 export default function LanguageSwitcher() {
   const { i18n } = useTranslation();
-  const current  = i18n.language?.slice(0, 2);
 
   return (
     <div className="language">
-      {LANGUAGES.map(lang => (
+      {LANGUAGE_OPTIONS.map(([code, name]) => (
+
         <button
-          key={lang.code}
-          onClick={() => i18n.changeLanguage(lang.code)}
-          className={` ${
-            current === lang.code
+          key={code}
+          onClick={() => i18n.changeLanguage(code)}
+          className={`${
+            i18n.language === code
               ? 'active'
               : 'normal'
           }`}
         >
-          {lang.label}
+          {name}
         </button>
       ))}
     </div>

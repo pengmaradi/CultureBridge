@@ -10,6 +10,8 @@ import { LuMessageCircleReply } from 'react-icons/lu';
 import { TiDelete } from 'react-icons/ti';
 import { FcClearFilters } from 'react-icons/fc';
 import { FaUserTie } from 'react-icons/fa';
+import type { Post } from '@/utils/types';
+
 
 const LEVEL_COLORS = [
   '', 'bg-blue-100 text-blue-700', 'bg-teal-100 text-teal-700',
@@ -17,48 +19,6 @@ const LEVEL_COLORS = [
   'bg-purple-100 text-purple-700',
 ];
 
-interface Reply {
-    id: number;
-    author: string;
-    content: string;
-    created_at: string;
-    is_mine: boolean
-}
-
-interface Comment {
-    id: number;
-    author: string;
-    content: string
-    created_at: string;
-    replies: Reply[];
-    is_mine: boolean
-}
-
-interface MediaItem {
-    id: number;
-    media_type: string
-    image_url: string | null;
-    embed_url: string | null
-    youtube_url: string | null;
-    caption: string
-    author: string;
-    is_mine: boolean
-}
-
-interface Post {
-    id: number;
-    title: string;
-    description: string
-    task_type: string;
-    level: number
-    likes_count: number;
-    liked: boolean
-    comments_count: number;
-    comments: Comment[]
-    media: MediaItem[]
-    created_at: string
-    is_participant: boolean
-}
 
 export default function CommunityPage() {
   const [posts, setPosts] = useState<Post[]>([]);
@@ -102,8 +62,7 @@ export default function CommunityPage() {
 
 
   const handleLike = async (postId: number) => {
-    /*await likePost(postId)
-        fetchPosts()*/
+
     setPosts(prev => prev.map(p =>
       p.id === postId
         ? { ...p, liked: !p.liked, likes_count: p.liked ? p.likes_count - 1 : p.likes_count + 1 }
@@ -190,8 +149,7 @@ export default function CommunityPage() {
                   ? 'bg-teal-600 text-white'
                   : 'bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-600'
               }`}
-            >
-                            Level {l}
+            >Level {l}
             </button>
           ))}
 

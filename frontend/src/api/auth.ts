@@ -24,6 +24,7 @@ export const register = (data: {
     interests?: string
     skills?: string
     needs?: string
+    bio?: string
 }) => client.post<RegisterData>('/users/register/', data);
 
 export const login = (username: string, password: string) =>

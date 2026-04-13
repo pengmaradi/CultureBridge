@@ -1,112 +1,112 @@
 {
-  "translation": {
-    "nav": {
-      "matches": "Spiele",
-      "logout":  "Abmelden"
-    },
-    "auth": {
-      "profile": "Profil",
-      "community": "Gemeinschaft",
-      "culture": "Kultur",
-      "brige": "Brücke",
-      "logoText": "KulturBrücke",
-      "login":             "Anmelden",
-      "register":          "Registrieren",
-      "username":          "Benutzername",
-      "email":             "E-Mail",
-      "usernameOrEmail": "Benutzername oder E-Mail",
-      "password":          "Passwort",
-      "confirmPassword":   "Passwort bestätigen",
-      "noAccount":         "Noch kein Konto?",
-      "hasAccount":        "Bereits registriert?",
-      "signingIn":         "Wird angemeldet...",
-      "creating":          "Konto wird erstellt...",
-      "invalidCredentials":"Ungültige Anmeldedaten.",
-      "welcomeBack":       "Willkommen zurück",
-      "signInTo":          "Bei KulturBrücke anmelden",
-      "joinTitle":         "KulturBrücke beitreten",
-      "joinSubtitle":      "Verbinde dich durch Kultur und Sprache"
-    },
-    "dashboard": {
-      "greeting":    "Hallo, {{name}} 👋",
-      "subtitle":    "Deine aktiven Kulturaustausch-Aufgaben",
-      "noTasks":     "Noch keine Aufgaben.",
-      "aiPreparing": "Dein KI-Match wird vorbereitet!",
-      "autoRefresh": "Automatische Aktualisierung alle 30 Sekunden",
-      "viewTask":    "Aufgabe ansehen",
-      "feedback":    "Feedback geben"
-    },
-    "task": {
-      "level":    "Level {{n}}",
-      "online":   "Online",
-      "offline":  "Offline",
-      "with":     "mit {{name}}",
-      "completed":"Aufgabe erledigt — Feedback geben"
-    },
-    "feedback": {
-      "title":       "Wie war es?",
-      "subtitle":    "Dein Feedback hilft der KI, die nächste Aufgabe zu erstellen.",
-      "mood":        "Wie war das Erlebnis?",
-      "nextType":    "Was möchtest du als nächstes?",
-      "online":      "Online",
-      "offline":     "Treffen",
-      "same":        "Gleicher Typ",
-      "comment":     "Kommentar",
-      "optional":    "(optional)",
-      "placeholder": "Erzähl, wie es war...",
-      "submit":      "Feedback absenden",
-      "submitting":  "Wird gesendet...",
-      "submitted":   "Feedback gesendet!",
-      "waiting":     "Warte auf deinen Partner. Die KI erstellt die nächste Aufgabe.",
-      "moodLabels": {
-        "1": "Sehr schwierig",
-        "2": "Schwierig",
-        "3": "OK",
-        "4": "Gut",
-        "5": "Ausgezeichnet"
-      }
-    },
-    "matches": {
-      "activeExchanges":  "Aktive Austausche",
-      "aiSuggested":      "KI-Empfehlungen",
-      "similarity":       "Übereinstimmung {{pct}}%",
-      "noCandidates":     "Derzeit keine neuen Kandidaten.",
-      "startExchange":    "Austausch starten",
-      "connecting":       "Verbinden...",
-      "nativeLanguage":   "Muttersprache",
-      "learning":         "Lernsprache"
-    },
-    "profile": {
-      "memberSince":    "Mitglied seit {{date}}",
-      "edit":           "Profil bearbeiten",
-      "save":           "Änderungen speichern",
-      "cancel":         "Abbrechen",
-      "saving":         "Wird gespeichert...",
-      "saved":          "Profil erfolgreich aktualisiert!",
-      "languages":      "Sprachen",
-      "native":         "Muttersprache",
-      "learning":       "Lernsprache",
-      "location":       "Standort",
-      "city":           "Stadt",
-      "canton":         "Kanton",
-      "interests":      "Interessen & Fähigkeiten",
-      "interestsLabel": "Interessen",
-      "skills":         "Meine Fähigkeiten",
-      "needs":          "Was ich lernen möchte",
-      "bio":            "Über mich",
-      "bioPlaceholder": "Erzähl deinem Austauschpartner etwas über dich..."
-    },
-    "notification": {
-      "newTask":   "Neue Aufgabe mit {{name}}!",
-      "viewTask":  "Aufgabe ansehen",
-      "dismiss":   "Schließen"
-    },
-    "community": {
-        "bord": "Bürgerforum",
-        "exchanges": "Abgeschlossene Austausche aus der KulturBrücke-Community",
-        "notask": "Noch keine Aufgaben abgeschlossen.",
-        "toolbar": "Customize Toolbar…",
-        "task": "Meine Aufgaben"
+    "translation": {
+        "nav": {
+            "matches": "Spiele",
+            "logout": "Abmelden"
+        },
+        "auth": {
+            "profile": "Profil",
+            "community": "Gemeinschaft",
+            "culture": "Kultur",
+            "brige": "Brücke",
+            "logoText": "KulturBrücke",
+            "login": "Anmelden",
+            "register": "Registrieren",
+            "username": "Benutzername",
+            "email": "E-Mail",
+            "usernameOrEmail": "Benutzername oder E-Mail",
+            "password": "Passwort",
+            "confirmPassword": "Passwort bestätigen",
+            "noAccount": "Noch kein Konto?",
+            "hasAccount": "Bereits registriert?",
+            "signingIn": "Wird angemeldet...",
+            "creating": "Konto wird erstellt...",
+            "invalidCredentials": "Ungültige Anmeldedaten.",
+            "welcomeBack": "Willkommen zurück",
+            "signInTo": "Bei KulturBrücke anmelden",
+            "joinTitle": "KulturBrücke beitreten",
+            "joinSubtitle": "Verbinde dich durch Kultur und Sprache"
+        },
+        "dashboard": {
+            "greeting": "Hallo, {{name}} 👋",
+            "subtitle": "Deine aktiven Kulturaustausch-Aufgaben",
+            "noTasks": "Noch keine Aufgaben.",
+            "aiPreparing": "Dein KI-Match wird vorbereitet!",
+            "autoRefresh": "Automatische Aktualisierung alle 30 Sekunden",
+            "viewTask": "Aufgabe ansehen",
+            "feedback": "Feedback geben"
+        },
+        "task": {
+            "level": "Level {{n}}",
+            "online": "Online",
+            "offline": "Offline",
+            "with": "mit {{name}}",
+            "completed": "Aufgabe erledigt — Feedback geben"
+        },
+        "feedback": {
+            "title": "Wie war es?",
+            "subtitle": "Dein Feedback hilft der KI, die nächste Aufgabe zu erstellen.",
+            "mood": "Wie war das Erlebnis?",
+            "nextType": "Was möchtest du als nächstes?",
+            "online": "Online",
+            "offline": "Treffen",
+            "same": "Gleicher Typ",
+            "comment": "Kommentar",
+            "optional": "(optional)",
+            "placeholder": "Erzähl, wie es war...",
+            "submit": "Feedback absenden",
+            "submitting": "Wird gesendet...",
+            "submitted": "Feedback gesendet!",
+            "waiting": "Warte auf deinen Partner. Die KI erstellt die nächste Aufgabe.",
+            "moodLabels": {
+                "1": "Sehr schwierig",
+                "2": "Schwierig",
+                "3": "OK",
+                "4": "Gut",
+                "5": "Ausgezeichnet"
+            }
+        },
+        "matches": {
+            "activeExchanges": "Aktive Austausche",
+            "aiSuggested": "KI-Empfehlungen",
+            "similarity": "Übereinstimmung {{pct}}%",
+            "noCandidates": "Derzeit keine neuen Kandidaten.",
+            "startExchange": "Austausch starten",
+            "connecting": "Verbinden...",
+            "nativeLanguage": "Muttersprache",
+            "learning": "Lernsprache"
+        },
+        "profile": {
+            "memberSince": "Mitglied seit {{date}}",
+            "edit": "Profil bearbeiten",
+            "save": "Änderungen speichern",
+            "cancel": "Abbrechen",
+            "saving": "Wird gespeichert...",
+            "saved": "Profil erfolgreich aktualisiert!",
+            "languages": "Sprachen",
+            "native": "Muttersprache",
+            "learning": "Lernsprache",
+            "location": "Standort",
+            "city": "Stadt",
+            "canton": "Kanton",
+            "interests": "Interessen & Fähigkeiten",
+            "interestsLabel": "Interessen",
+            "skills": "Meine Fähigkeiten",
+            "needs": "Was ich lernen möchte",
+            "bio": "Über mich",
+            "bioPlaceholder": "Erzähl deinem Austauschpartner etwas über dich..."
+        },
+        "notification": {
+            "newTask": "Neue Aufgabe mit {{name}}!",
+            "viewTask": "Aufgabe ansehen",
+            "dismiss": "Schließen"
+        },
+        "community": {
+            "bord": "Bürgerforum",
+            "exchanges": "Abgeschlossene Austausche aus der KulturBrücke-Community",
+            "notask": "Noch keine Aufgaben abgeschlossen.",
+            "toolbar": "Customize Toolbar…",
+            "task": "Meine Aufgaben"
+        }
     }
-  }
 }
