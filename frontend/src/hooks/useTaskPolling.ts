@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, useCallback } from 'react';
-import { getMyTasks, type Task } from '@/api/tasks';
+import { getMyTasks } from '@/api/tasks';
+import { type Task } from '@/utils/types';
 
 export function useTaskPolling(intervalMs = 30000) {
   const [tasks, setTasks] = useState<Task[]>([]);
