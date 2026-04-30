@@ -3,6 +3,6 @@
 ## Usage: run-python <script>
 ## Example: ddev run-python app/try.py
 
-cd /var/www/html
+cd /var/www/html/backend
 source .venv/bin/activate
 python "$@"

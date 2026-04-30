@@ -1,13 +1,17 @@
 name: ffhs-django-react
-type: generic
+type: php
+php_version: "8.5"
 docroot: backend
 webserver_type: nginx-fpm
 additional_fqdns:
   - cultural-bridge.ch
-  #- cultural-bridge.io
+  - cultural-bridge.io
+
 database:
     type: postgres
     version: "17"
+
+nodejs_version: "25"
 
 web_extra_daemons:
   - name: django
@@ -19,6 +23,9 @@ web_extra_daemons:
   - name: flower
     command: "/var/www/html/backend/.venv/bin/python -m celery -A app flower --port=5555"
     directory: /var/www/html/backend
+  - name: frontend
+    command: "npm run dev -- --host 0.0.0.0 --port 3000"
+    directory: /var/www/html/frontend
 
 hooks:
   post-start:

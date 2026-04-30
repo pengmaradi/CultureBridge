@@ -29,6 +29,12 @@ export default defineConfig(({ mode }) => {
       port: parseInt(env.VITE_DEV_PORT),
       allowedHosts: [env.PROJECT_DOMAIN],
       cors: true,
+      hmr: {
+        host: env.PROJECT_DOMAIN,
+        protocol: 'wss',
+        clientPort: 443,
+        path: '/__vite_hmr',
+      },
       poxy: {
         '/api': {
           target: env.PROJECT_BACKEND_URL,
@@ -37,13 +43,6 @@ export default defineConfig(({ mode }) => {
         },
       },
     },
-    // preview: {
-    //   port: parseInt(env.VITE_PREV_PORT),
-    //   host: true,
-    //   strictPort: true,
-    // },
-
-    // publicDir: false,
 
     build: {
       manifest: true,

@@ -1,9 +1,10 @@
 services:
   web:
+    env_file:
+      - ../backend/.env
     expose:
       - 8000
-    environment:
-      - HTTP_EXPOSE=80:8000,${DDEV_MAILPIT_PORT}:8025
-      - HTTPS_EXPOSE=443:8000,${DDEV_MAILPIT_HTTPS_PORT}:8025
+      - 3000
+
     healthcheck:
       test: "true"

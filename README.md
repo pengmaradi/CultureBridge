@@ -86,7 +86,7 @@ cd backend
 
 5. Access the application
  * [backend(Wagtail CMS)](https://cultural-bridge.ch/admin/)
- * [frontend](https://cultural-bridge.io/) (You can ignore SSL certificate warnings in local development.)
+ * [frontend](https://cultural-bridge.io/) (~~You can ignore SSL certificate warnings in local development.~~)
 
 ---
 

@@ -1,7 +1,0 @@
-#!/bin/bash
-## Description: Start Django with debugpy enabled
-## Usage: debugstart
-## Example: ddev debugstart
-
-export DEBUGPY_ENABLE=1
-.venv/bin/python backend/manage.py runserver 0.0.0.0:8000 --noreload --nothreading
