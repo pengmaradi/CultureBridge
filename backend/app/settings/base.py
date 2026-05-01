@@ -220,6 +220,7 @@ INTERNAL_IPS = [
 
 DEBUG_TOOLBAR_CONFIG = {
     "SHOW_TOOLBAR_CALLBACK": lambda request: True,
+    'IS_RUNNING_TESTS': False,
 }
 
 # Default storage settings

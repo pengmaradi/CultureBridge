@@ -60,7 +60,7 @@ class TaskMediaTest(CommunityTestBase):
             )
 
         for q in ctx.captured_queries:
-            print(q["sql"])
+            print(q["sql"], "\n")
 
     def test_youtube_embed_url_watch(self):
         media = TaskMedia.objects.create(
@@ -105,6 +105,29 @@ class TaskMediaTest(CommunityTestBase):
         self.assertIn("testuser", str(media))
         self.assertIn("youtube", str(media))
 
+    def test_no_n_plus_one_taskmedia(self):
+        for i in range(5):
+            TaskMedia.objects.create(
+                post=self.post,
+                user=self.user,
+                media_type="youtube"
+            )
+
+        with self.assertNumQueries(1):
+            for media in TaskMedia.objects.select_related("user"):
+                _ = media.user.username
+
+    def test_query_efficiency(self):
+        # 准备数据
+        for i in range(5):
+            TaskMedia.objects.create(
+                post=self.post,
+                user=self.user,
+                media_type="youtube"
+            )
+
+        with self.assertNumQueries(1):
+            list(TaskMedia.objects.select_related("user"))
 
 class TaskLikeTest(CommunityTestBase):
 

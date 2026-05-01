@@ -1,7 +1,6 @@
 # 🌉 KulturBrück
 
 > Connecting people through culture, language, and shared experiences.
-
 ---
 
 ## 🌟 What is KulturBrück?
@@ -69,13 +68,15 @@ flowchart LR
 * Modern backend UI
 * Admin-controlled pages
 
+### 🔐 [backend test](backend/test.md)
+
 ---
 
 ## ⚡ Installation
 
 1. Create your environment file `cp backend/.env.example backend/.env`, This .env file is used by both the DDEV containers and the frontend.
 2. Configure environment variables: When `NODE_ENV=production`, the frontend will build static files into the public folder.
-3. Start the project `ddev start`
+3. Start the project with `ddev start`. Make sure the JS modules folder `node_modules` exists in the frontend; otherwise, run `ddev restart`.
 4. Create an admin user
 
 ```
@@ -84,9 +85,9 @@ cd backend
 .venv/bin/python manage.py createsuperuser
 ```
 
-5. Access the application
- * [backend(Wagtail CMS)](https://cultural-bridge.ch/admin/)
- * [frontend](https://cultural-bridge.io/) (~~You can ignore SSL certificate warnings in local development.~~)
+5. Access the application:
+ * [Backend cultural-bridge.ch (Wagtail CMS)](https://cultural-bridge.ch/admin/)
+ * [Frontend cultural-bridge.io](https://cultural-bridge.io/)
 
 ---
 
@@ -178,26 +179,12 @@ erDiagram
 * React
 * TypeScript
 * Vite
+* tailwindcss
 
 ### DevOps
 
 * Docker
 * DDEV
-
----
-
-## 🔐 API Example
-
-```bash
-curl -X POST https://cultural-bridge.ch/api/v2/users/register/ \
--H "Content-Type: application/json" \
--d '{
-  "username": "user1",
-  "email": "user1@example.com",
-  "password": "Test1234!"
-}'
-```
-
 ---
 
 ## 🤖 AI Integration (Ollama)
