@@ -24,7 +24,7 @@ web_extra_daemons:
     command: "/var/www/html/backend/.venv/bin/python -m celery -A app flower --port=5555"
     directory: /var/www/html/backend
   - name: frontend
-    command: "npm run dev -- --host 0.0.0.0 --port 3000"
+    command: "bash /var/www/html/frontend-start.sh"
     directory: /var/www/html/frontend
 
 hooks:
