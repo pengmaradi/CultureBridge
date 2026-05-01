@@ -1,9 +1,13 @@
 # community/tests.py
-from django.test import TestCase
+from typing import overload
+
+from django.test import TestCase, override_settings
 from django.contrib.auth.models import User
 from matching.models import UserPair
 from tasks.models import Task
 from .models import TaskPost, TaskMedia, TaskLike, Comment, ContentReport, UserBan
+from django.db import connection
+from django.test.utils import CaptureQueriesContext
 
 
 class CommunityTestBase(TestCase):
@@ -45,6 +49,19 @@ class TaskPostTest(CommunityTestBase):
 
 class TaskMediaTest(CommunityTestBase):
 
+    @override_settings(DEBUG=True)
+    def test_sql_debug(self):
+        with CaptureQueriesContext(connection) as ctx:
+            TaskMedia.objects.create(
+                post=self.post,
+                user=self.user,
+                media_type="youtube",
+                youtube_url="https://youtu.be/abc123"
+            )
+
+        for q in ctx.captured_queries:
+            print(q["sql"])
+
     def test_youtube_embed_url_watch(self):
         media = TaskMedia.objects.create(
             post=self.post,
@@ -52,7 +69,14 @@ class TaskMediaTest(CommunityTestBase):
             media_type="youtube",
             youtube_url="https://www.youtube.com/watch?v=abc123",
         )
-        self.assertEqual(media.youtube_embed_url(), "https://www.youtube.com/embed/abc123")
+        print("=" * 20)
+        print(TaskMedia.objects.count())
+        print("=" * 20)
+
+        self.assertEqual(
+            media.youtube_embed_url(),
+            "https://www.youtube.com/embed/abc123"
+        )
 
     def test_youtube_embed_url_short(self):
         media = TaskMedia.objects.create(
