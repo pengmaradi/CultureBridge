@@ -11,24 +11,27 @@
         "test": "vitest",
         "test:run": "vitest run",
         "test:ui": "vitest --ui",
+        "audit": "npm audit",
+        "audit:fix": "npm audit fix",
+        "deps:check": "npm outdated",
         "coverage": "vitest run --coverage"
     },
     "dependencies": {
-        "@gsap/react": "^2.1.2",
-        "framer-motion": "^12.36.0",
-        "gsap": "^3.14.2",
-        "i18next": "^25.8.18",
-        "i18next-browser-languagedetector": "^8.2.1",
-        "react": "^19.2.4",
-        "react-dom": "^19.2.4",
-        "react-hook-form": "^7.71.2",
-        "react-i18next": "^16.5.8",
+        "@gsap/react": "~2.1.2",
+        "framer-motion": "12.36.0",
+        "gsap": "~3.14.2",
+        "i18next": "26.0.8",
+        "i18next-browser-languagedetector": "8.2.1",
+        "react": "19.2.5",
+        "react-dom": "19.2.5",
+        "react-hook-form": "~7.71.2",
+        "react-i18next": "17.0.6",
         "react-icons": "^5.6.0",
-        "react-router": "^7.13.1",
-        "react-router-dom": "^7.13.1",
+        "react-router": "~7.13.1",
+        "react-router-dom": "~7.13.1",
         "tailwindcss": "^4.2.1",
-        "zod": "^4.3.6",
-        "zustand": "^5.0.11"
+        "zod": "4.3.6",
+        "zustand": "5.0.11"
     },
     "devDependencies": {
         "@eslint/js": "^9.39.4",
@@ -36,7 +39,7 @@
         "@testing-library/jest-dom": "^6.9.1",
         "@testing-library/react": "^16.3.2",
         "@types/node": "^24.12.0",
-        "@types/react": "^19.2.14",
+        "@types/react": "19.2.14",
         "@types/react-dom": "^19.2.3",
         "@vitejs/plugin-react": "^6.0.0",
         "@vitest/coverage-v8": "^4.0.18",
@@ -48,10 +51,10 @@
         "globals": "^17.4.0",
         "jsdom": "^29.0.1",
         "postcss-reporter": "^7.1.0",
-        "typescript": "~5.9.3",
+        "typescript": "5.9.3",
         "typescript-eslint": "^8.56.1",
-        "vite": "^8.0.0",
+        "vite": "~8.0.0",
         "vite-plugin-static-copy": "^3.3.0",
-        "vitest": "^4.0.18"
+        "vitest": "^4.1.5"
     }
 }
