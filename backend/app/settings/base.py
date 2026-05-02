@@ -11,7 +11,7 @@ import socket
 import dj_database_url
 from datetime import timedelta
 from celery.schedules import crontab
-
+import sys
 
 
 # Email
@@ -219,8 +219,8 @@ INTERNAL_IPS = [
 ]
 
 DEBUG_TOOLBAR_CONFIG = {
-    "SHOW_TOOLBAR_CALLBACK": lambda request: True,
     'IS_RUNNING_TESTS': False,
+    'SHOW_TOOLBAR_CALLBACK': lambda request: DEBUG and 'test' not in sys.argv,  # ⭐
 }
 
 # Default storage settings

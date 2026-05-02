@@ -80,6 +80,10 @@ class LoginView(APIView):
 class ProfileView(APIView):
     permission_classes = [IsAuthenticated]
 
+    def get(self, request):
+        serializer = UserProfileSerializer(request.user.profile)
+        return Response(serializer.data)
+
     def patch(self, request):
         is_clean, field = filter_profile_fields(request.data)
         if not is_clean:
@@ -87,18 +91,11 @@ class ProfileView(APIView):
                 {field: "This field contains inappropriate content."},
                 status=status.HTTP_400_BAD_REQUEST
             )
-
-    def get(self, request):
-        serializer = UserProfileSerializer(request.user.profile)
-        return Response(serializer.data)
-
-    def patch(self, request):
         serializer = UserProfileSerializer(
             request.user.profile, data=request.data, partial=True
         )
         if serializer.is_valid():
             serializer.save()
-            # 更新 embedding
             compute_user_embedding.delay(request.user.profile.id)
             return Response(serializer.data)
         return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
