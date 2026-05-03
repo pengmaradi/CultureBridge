@@ -2,11 +2,7 @@
 #!/bin/bash
 set -e
 
-# ⭐ 等待挂载完成（等脚本自己出现）
-until [ -f /var/www/html/frontend-start.sh ]; do
-  echo "Waiting for mount..."
-  sleep 2
-done
+rm -rf node_modules
 
 until [ -f package.json ]; do
   echo $PWD
