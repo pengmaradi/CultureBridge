@@ -58,15 +58,14 @@ curl -s -X POST https://cultural-bridge.ch/api/v2/users/password-reset/ \
 > A separate test database is used for automated testing,
 > which is isolated from the production and development database.
 
-`ddev exec --dir /var/www/html/backend .venv/bin/python manage.py test users.tests --verbosity=2`
-`ddev exec --dir /var/www/html/backend .venv/bin/python manage.py test users.tests --verbosity=2 --keepdb --failfast`
+* `ddev run-python manage.py test users.tests --verbosity=2`
+* `ddev run-python manage.py test users.tests --verbosity=2 --keepdb --failfast`
 
-`ddev psql -U db -d test_db`
+* `ddev psql -U db -d test_db`
 
-`ddev exec --dir /var/www/html/backend .venv/bin/python manage.py test community.tests --verbosity=2 --keepdb --failfast`
+* `ddev run-python manage.py test community.tests --verbosity=2 --keepdb --failfast`
 
-* test class
-`ddev exec --dir /var/www/html/backend .venv/bin/python manage.py test community.tests.TaskMediaTest --verbosity=2 --keepdb --failfast`
+* `ddev run-python manage.py test community.tests.TaskMediaTest --verbosity=2 --keepdb --failfast`
 
 ---
 
