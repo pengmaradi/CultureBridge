@@ -24,6 +24,33 @@ class HomePage(Page):
 
     search_fields = Page.search_fields + []
 
+    def serve(self, request):
+        from django.shortcuts import render
+        from app.secret import get_secret
+        from django.conf import settings
+        from django.contrib.auth import get_user_model
+
+        User = get_user_model()
+        # add filter
+        # is_staff, is_active, is_superuser (full admin)
+        users = User.objects.filter(is_active=True, is_superuser=False)
+
+        template = 'home/home_page.html'
+
+        context = {
+            "page_title": self.page_title,
+            "intro": self.intro,
+            "date": self.date,
+            'custom_variable': settings.PROJECT_DOMAIN,
+            "all_users": users,
+            "user_count": users.count(),
+        }
+
+        if request.method == "POST":
+            pass
+
+        return render(request, template, context)
+
     class Meta:
         verbose_name = "Home Page"
         verbose_name_plural = "Home Pages"

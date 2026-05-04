@@ -13,11 +13,11 @@
             {% endblock %}
         </title>
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+        <script src="//cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
         <style type="text/tailwindcss">
             @variant dark (&:where([data-theme=dark], [data-theme=dark] *));
             body {
-                @apply bg-gray-700;
+                @apply bg-gray-500/60 dark:bg-gray-700/60;
             }
         </style>
 

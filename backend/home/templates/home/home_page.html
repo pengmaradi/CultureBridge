@@ -1,13 +1,144 @@
 {% extends "base.html" %}
 {% load static %}
+{% load range_filter %}
 
 {% block body_class %}template-homepage{% endblock %}
+
+{% block extra_css %}
+  <link rel="stylesheet" type="text/css" href="{% static 'css/home.css' %}">
+{% endblock %}
 
 
 {% block content %}
 
-FieldPanel("page_title"), {{ self.page_title }}<br>
-FieldPanel("date"),{{ self.date }}<br>
-FieldPanel("intro"),{{ self.intro|safe }}<br>
+  <h1 class="p-2 text-sky-600 text-2xl font-medium">{{ custom_variable }}: {{ page_title }}</h1>
+  <p class="sr-only">FieldPanel("page_title")</p>
+  <p>{{ intro|safe }}</p>
+
+  <div class="container mx-auto w-full mt-10 px-4 max-w-4xl">
+
+    <h2 class="text-sky-600 text-2xl font-semibold mb-6">parkingHaus</h2>
+
+    <!-- Monitor -->
+    <div class="monitor border border-gray-200/30 rounded-xl p-4 mb-6 bg-white/30 shadow-sm">
+      <div class="grid grid-cols-4 gap-3 text-center">
+        <div class="bg-green-100 rounded-lg p-3">
+          <div class="text-xs text-gray-400 mb-1">Free</div>
+          <div class="text-2xl font-semibold text-gray-800" id="s-free">–</div>
+        </div>
+        <div class="bg-orange-100 rounded-lg p-3">
+          <div class="text-xs text-blue-400 mb-1">Occupied</div>
+          <div class="text-2xl font-semibold text-blue-700" id="s-occ">–</div>
+        </div>
+        <div class="bg-sky-100 rounded-lg p-3">
+          <div class="text-xs text-green-400 mb-1">Reserved</div>
+          <div class="text-2xl font-semibold text-green-700" id="s-res">–</div>
+        </div>
+        <div class="bg-red-100 rounded-lg p-3">
+          <div class="text-xs text-amber-400 mb-1">Maintenance</div>
+          <div class="text-2xl font-semibold text-amber-700" id="s-mnt">–</div>
+        </div>
+      </div>
+      <!-- Legend -->
+      <div class="flex gap-4 mt-3 text-xs text-gray-500">
+      <span class="flex items-center gap-1"><span
+        class="inline-block w-3 h-3 rounded bg-blue-200 border border-blue-400"></span> Occupied</span>
+        <span class="flex items-center gap-1"><span
+          class="inline-block w-3 h-3 rounded bg-green-200 border border-green-400"></span> Reserved</span>
+        <span class="flex items-center gap-1"><span
+          class="inline-block w-3 h-3 rounded bg-amber-200 border border-amber-400"></span> Maintenance</span>
+        <span class="flex items-center gap-1"><span
+          class="inline-block w-3 h-3 rounded bg-white border border-gray-300"></span> Free</span>
+      </div>
+    </div>
+
+    <!-- Grid -->
+    <div class="parkinhaus border border-gray-200/30 rounded-xl p-5 mb-6 bg-white/20 shadow-sm">
+      <p class="text-xs text-gray-400 mb-3">Click an <strong>occupied</strong> place to release it.</p>
+
+      <div id="grid" class="grid grid-cols-10 gap-2 mt-4"></div>
+
+    </div>
+
+    <!-- Controls -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+
+      <!-- Park a car -->
+      <div class="park bg-white/10 border border-gray-200 rounded-xl p-4 shadow-sm">
+        <h3 class="text-sm font-medium text-gray-600 mb-3">Park a car</h3>
+        <div class="flex gap-2">
+          <input type="text" id="in-park" placeholder="License plate"
+                 class="flex-1 px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-sky-400">
+          <button onclick="handlePark()"
+                  class="px-4 py-2 bg-sky-500 hover:bg-sky-600 active:bg-sky-700 text-white text-sm rounded-lg cursor-pointer transition-colors">
+            Park
+          </button>
+        </div>
+      </div>
+
+      <!-- Reserve a place -->
+      <div class="reserve bg-white/10 border border-gray-200 rounded-xl p-4 shadow-sm">
+        <h3 class="text-sm font-medium text-gray-600 mb-3">Reserve a place</h3>
+        <div class="flex gap-2">
+          <input type="text" id="in-res-plate" placeholder="License plate"
+                 class="flex-1 px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-green-400">
+          <input type="number" id="in-res-num" placeholder="Place #" min="1" max="100"
+                 class="w-24 px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-green-400">
+          <button onclick="handleReserve()"
+                  class="px-4 py-2 bg-green-500 hover:bg-green-600 active:bg-green-700 text-white text-sm rounded-lg cursor-pointer transition-colors">
+            Reserve
+          </button>
+        </div>
+      </div>
+
+      <!-- Set maintenance -->
+      <div class="maintenanced bg-white/10 border border-gray-200 rounded-xl p-4 shadow-sm">
+        <h3 class="text-sm font-medium text-gray-600 mb-3">Set maintenance</h3>
+        <div class="flex gap-2">
+          <input type="number" id="in-mnt" placeholder="Place number" min="1" max="100"
+                 class="flex-1 px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-amber-400">
+          <button onclick="handleMaintenance()"
+                  class="px-4 py-2 bg-amber-500 hover:bg-amber-600 active:bg-amber-700 text-white text-sm rounded-lg cursor-pointer transition-colors">
+            Set
+          </button>
+        </div>
+      </div>
+
+      <!-- Finish maintenance -->
+      <div class="bg-white/10 border border-gray-200 rounded-xl p-4 shadow-sm">
+        <h3 class="text-sm font-medium text-gray-600 mb-3">Finish maintenance</h3>
+        <div class="flex gap-2">
+          <input type="number" id="in-fin" placeholder="Place number" min="1" max="100"
+                 class="flex-1 px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-gray-400">
+          <button onclick="handleFinish()"
+                  class="px-4 py-2 bg-gray-500 hover:bg-gray-600 active:bg-gray-700 text-white text-sm rounded-lg cursor-pointer transition-colors">
+            Done
+          </button>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Log -->
+    <div class="bg-white/10 border border-gray-200 rounded-xl p-4 shadow-sm mb-10">
+      <div class="text-xs text-gray-400 mb-2">Activity log</div>
+      <div id="log"
+           class="font-mono text-xs text-gray-500 max-h-28 overflow-y-auto flex flex-col-reverse gap-0.5"></div>
+    </div>
+
+  </div>
+
+  <div class="h-screen container">
+    {% if user_count %}
+      users count: {{ user_count }}<br>
+      {% for user in all_users %}
+        {{ user.username }} - {{ user.email }}<br>
+      {% endfor %}
+    {% endif %}
+  </div>
 
 {% endblock content %}
+
+{% block extra_js %}
+  <script src="{% static 'js/pakingHause.js' %}"></script>
+{% endblock %}
