@@ -64,6 +64,7 @@ OLLAMA_GENERATE_URL = config('OLLAMA_GENERATE_URL', default='http://localhost:11
 # Application definition
 
 INSTALLED_APPS = [
+    "modelcluster",
     "ai",
     "home",
     "search",
@@ -83,7 +84,6 @@ INSTALLED_APPS = [
     "wagtail.search",
     "wagtail.admin",
     "wagtail",
-    "modelcluster",
     "taggit",
     "django_filters",
     "django.contrib.admin",
@@ -104,6 +104,7 @@ MIDDLEWARE = [
     "debug_toolbar.middleware.DebugToolbarMiddleware",
     "django.middleware.security.SecurityMiddleware",
     "django.contrib.sessions.middleware.SessionMiddleware",
+    "django.middleware.locale.LocaleMiddleware",
     "django.middleware.common.CommonMiddleware",
     "django.middleware.csrf.CsrfViewMiddleware",
     "django.contrib.auth.middleware.AuthenticationMiddleware",

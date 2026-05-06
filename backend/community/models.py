@@ -20,7 +20,7 @@ class TaskPost(models.Model):
         ordering = ["-created_at"]
 
     def __str__(self):
-        return f"Post: {self.task.title}"
+        return f"Post: {self.task}"
 
 
 class TaskMedia(models.Model):

@@ -14,22 +14,28 @@ class MyTasksView(APIView):
 
     def get(self, request):
         # 1. 一次性查出用户参与的所有活跃配对的任务
+        # queryset
         # 使用 select_related 优化数据库查询 (减少 N+1 问题)
-        tasks = Task.objects.filter(
+        tasks = (Task.objects.filter(
             pair__status="active",
             status="active"
         ).filter(
             Q(pair__user_a=request.user) | Q(pair__user_b=request.user)
-        ).select_related('pair__user_a', 'pair__user_b').distinct().order_by('-created_at')
+        ).select_related(
+            'pair__user_a', 'pair__user_b'
+        ).prefetch_related(
+            'translations'
+        ).distinct().order_by('-created_at'))
 
         # 2. 直接将整个 QuerySet 丢给序列化器
         # many=True 告诉 DRF 这是一个列表
         serializer = TaskSerializer(tasks, many=True, context={'request': request})
 
-        # 3. 此时 serializer.data 已经是一个包含所有 task_id, partner, has_feedback 的列表了
-        # 你可以打印第一个来 Debug
-        if serializer.data:
-            print(f"Debug: First task has_feedback = {serializer.data[0]['has_feedback']}")
+        # # 3. 此时 serializer.data 已经是一个包含所有 task_id, partner, has_feedback 的列表了
+        # # 你可以打印第一个来 Debug
+        # if serializer.data:
+        #     print(f"Debug: First task has_feedback = {serializer.data[0]['has_feedback']}")
+        #     print(f"request = {request}")
 
         return Response(serializer.data)
 
