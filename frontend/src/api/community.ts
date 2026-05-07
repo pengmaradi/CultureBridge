@@ -1,16 +1,18 @@
 import client from './client';
+import i18n from '@/i18n';
 
 export const getPosts = (params?: {
   search?: string
   mine?: boolean
   level?: number
 }) => {
+  const lang = i18n.language?.slice(0, 2) || 'en';
   const query = new URLSearchParams();
   if (params?.search) query.set('search', params.search);
   if (params?.mine) query.set('mine', '1');
   if (params?.level !== undefined) query.set('level', String(params.level));
-  const qs = query.toString();
-  return client.get(`/community/${qs ? '?' + qs : ''}`);
+  query.set('lang', lang);
+  return client.get(`/community/?${query.toString()}`);
 };
 
 export const likePost = (postId: number) => client.post(`/community/${postId}/like/`);

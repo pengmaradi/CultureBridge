@@ -21,7 +21,9 @@ const LEVEL_COLORS = [
 ];
 
 
+
 export default function CommunityPage() {
+  const [currentLang, setCurrentLang] = useState(i18n.language?.slice(0, 2) || 'en');
   const [posts, setPosts] = useState<Post[]>([]);
   const [loading, setLoading] = useState(true);
   const username = useAuthStore(s => s.username);
@@ -49,18 +51,23 @@ export default function CommunityPage() {
     }
   };
 
+  useEffect(() => {
+    const handler = (lang: string) => setCurrentLang(lang.slice(0, 2));
+    i18n.on('languageChanged', handler);
+    return () => i18n.off('languageChanged', handler);
+  }, []);
+
   const fetchPosts = useCallback(() => {
     setLoading(true);
     getPosts({ search, mine: mineOnly, level })
       .then(r => setPosts(r.data as Post[]))
       .finally(() => setLoading(false));
-  }, [search, mineOnly, level]);
+  }, [search, mineOnly, level, currentLang]);
 
   useEffect(() => {
     const timer = setTimeout(() => fetchPosts(), search ? 400 : 0);
     return () => clearTimeout(timer);
   }, [fetchPosts]);
-
 
   const handleLike = async (postId: number) => {
 
