@@ -1,6 +1,6 @@
 from rest_framework import serializers
 from .models import TaskPost, Comment, TaskLike, TaskMedia
-
+from django.utils import translation
 
 class TaskMediaSerializer(serializers.ModelSerializer):
     image_url = serializers.SerializerMethodField()
@@ -95,12 +95,15 @@ class CommentSerializer(serializers.ModelSerializer):
 
 
 class TaskPostSerializer(serializers.ModelSerializer):
-    title = serializers.CharField(source="task.title")
-    description = serializers.CharField(source="task.description")
+    title = serializers.SerializerMethodField()
+    description = serializers.SerializerMethodField()
+
     task_type = serializers.CharField(source="task.task_type")
     level = serializers.IntegerField(source="task.level")
+
     comments = serializers.SerializerMethodField()
     comments_count = serializers.SerializerMethodField()
+
     liked = serializers.SerializerMethodField()
     media = serializers.SerializerMethodField()
     is_participant = serializers.SerializerMethodField()
@@ -112,6 +115,45 @@ class TaskPostSerializer(serializers.ModelSerializer):
             "likes_count", "liked", "comments_count", "comments",
             "media", "created_at", "is_participant",
         ]
+
+    def _get_i18n(self, obj):
+        lang = self._get_lang()
+        cache_key = f"_i18n_cache_{lang}"
+
+        if not hasattr(obj, cache_key):
+            setattr(obj, cache_key, obj.task.get_i18n(lang))
+
+        return getattr(obj, cache_key)
+
+    def _get_lang(self):
+        request = self.context.get("request")
+
+        if request:
+            # 1. query param
+            lang = request.query_params.get("lang")
+            if lang:
+                return lang
+
+            # 2. user profile
+            user = request.user
+            if user.is_authenticated and hasattr(user, "profile"):
+                if user.profile.native_language:
+                    return user.profile.native_language
+
+            # 3. header
+            accept = request.META.get("HTTP_ACCEPT_LANGUAGE", "")
+            if accept:
+                return accept.split(",")[0].split("-")[0]
+
+        return "en"
+
+    def get_title(self, obj):
+        i18n = self._get_i18n(obj)
+        return i18n.get("title", "") if i18n else ""
+
+    def get_description(self, obj):
+        i18n = self._get_i18n(obj)
+        return i18n.get("description", "") if i18n else ""
 
     def get_is_participant(self, obj):
         request = self.context.get("request")

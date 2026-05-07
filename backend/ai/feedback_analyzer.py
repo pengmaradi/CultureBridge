@@ -27,7 +27,7 @@ def analyze_feedback(task: object, feedbacks: list) -> dict:
     )
 
     user_prompt = f"""
-    Task: "{task.title}" (Level {pair.level}/5)
+    Task: "{task}" (Level {pair.level}/5)
     Feedbacks received:
     {feedback_text}
 

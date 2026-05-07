@@ -8,7 +8,6 @@ logger = logging.getLogger(__name__)
 def generate_first_task(self, pair_id: int):
     """配对成功后生成第一个任务"""
     from matching.models import UserPair
-    from .models import Task
     from ai.task_generator import generate_task
     from .emails import send_new_task_email, send_match_email, send_new_task_email_with_ical
     from community.models import TaskPost
@@ -24,14 +23,8 @@ def generate_first_task(self, pair_id: int):
             return
 
         # AI 生成第一个任务内容
-        data = generate_task(pair)
-        task = Task.objects.create(
-            pair=pair,
-            title=data["title"],
-            description=data["description"],
-            task_type=data.get("task_type", "online"),
-            level=pair.level,
-        )
+        task = generate_task(pair)
+
         logger.info(f"Task created: {task}")
         TaskPost.objects.get_or_create(task=task)
 
@@ -44,6 +37,8 @@ def generate_first_task(self, pair_id: int):
         send_new_task_email_with_ical(pair.user_b, task, pair.user_a.username)
         # send_new_task_email(pair.user_b, task, pair.user_a.username)
 
+        logger.info(
+            f"Task {task.id} generated and saved directly by AI module.")
     except Exception as e:
         logger.error(f"generate_first_task failed for pair {pair_id}: {e}")
         raise
@@ -53,53 +48,50 @@ def generate_first_task(self, pair_id: int):
 def generate_next_task(self, pair_id: int, hint: str = ""):
     """反馈后生成下一个任务"""
     from matching.models import UserPair
-    from .models import Task
     from ai.task_generator import generate_task
     from .emails import send_new_task_email
     from community.models import TaskPost
     from django.db import transaction
 
     try:
+        pair = UserPair.objects.select_related(
+            "user_a__profile", "user_b__profile"
+        ).get(id=pair_id)
+
         with transaction.atomic():
-            # 1. 先获取 pair 对象 (必须在引用 pair 变量之前)
-            pair = UserPair.objects.select_related(
-                "user_a__profile", "user_b__profile"
-            ).get(id=pair_id)
-
-            # 2. 现在可以安全地使用 pair.level 了
-            # (如果你的 generate_task 内部已经处理了 prompt，这里甚至不需要写下面这段)
-            logger.info(f"Generating next task for Level {pair.level} with hint: {hint}")
-
-            # 3. 清理/完成旧任务
-            active_tasks = pair.tasks.filter(status="active")
-            for old_task in active_tasks:
-                TaskPost.objects.get_or_create(task=old_task)
-            active_tasks.update(status="completed")
-
-            # 4. 调用 AI 生成新任务数据
-            # 建议将 prompt 构建逻辑封装在 generate_task 内部
-            data = generate_task(pair, hint=hint)
-
-            # 5. 创建并保存新任务
-            task = Task.objects.create(
-                pair=pair,
-                title=data["title"],
-                description=data["description"],
-                task_type=data.get("task_type", "online"),
-                level=pair.level,
-                status="active"
-            )
-
-            # 6. 为社区广场创建条目
+            # 1. update old tast status as completed
+            pair.tasks.filter(status="active").update(status="completed")
+            # 2. call AI
+            task = generate_task(pair, hint=hint)
+            # 3. create community post
             TaskPost.objects.get_or_create(task=task)
 
-            # 7. 发送通知邮件
-            send_new_task_email(pair.user_a, task, pair.user_b.username)
-            send_new_task_email(pair.user_b, task, pair.user_a.username)
+        # 5. send email
+        send_new_task_email(pair.user_a, task, pair.user_b.username)
+        send_new_task_email(pair.user_b, task, pair.user_a.username)
 
     except UserPair.DoesNotExist:
         logger.error(f"Pair {pair_id} not found.")
     except Exception as e:
-        logger.error(f"generate_next_task failed: {e}")
+        logger.error(f"generate next task failed: {e}")
         # 使用 self.retry 必须确保函数定义里有 self 参数
         raise self.retry(exc=e, countdown=60)
+
+@app.task
+def ensure_all_pairs_have_tasks():
+    """定时检查所有 active 配对，补全缺失的任务"""
+    from matching.models import UserPair
+    import logging
+    logger = logging.getLogger(__name__)
+
+    pairs = UserPair.objects.filter(status='active')
+    count = 0
+    for pair in pairs:
+        active = pair.tasks.filter(status='active').count()
+        if active == 0:
+            logger.info(f"Auto-generating task for pair {pair.id}: {pair}")
+            generate_first_task.delay(pair.id)
+            count += 1
+
+    logger.info(f"ensure_all_pairs_have_tasks: generated {count} tasks")
+    return count

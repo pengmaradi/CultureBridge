@@ -1,11 +1,13 @@
 from django.db.models import Avg, Count  # 用于聚合查询统计
+from django.db import models
 from wagtail import hooks
 from wagtail.admin.site_summary import SummaryItem
 from wagtail.snippets.models import register_snippet
 from wagtail.snippets.views.snippets import SnippetViewSet, SnippetViewSetGroup
 from wagtail.admin.panels import (
-    FieldPanel, FieldRowPanel, MultiFieldPanel
+    FieldPanel, FieldRowPanel, MultiFieldPanel, InlinePanel
 )
+from modelcluster.fields import ParentalKey
 from .models import UserProfile
 from matching.models import UserPair
 from tasks.models import Task
@@ -16,6 +18,7 @@ from .admin import userpair_chart_page, userpair_chart_image
 from community.models import (
     ContentReport, UserBan, Comment, TaskMedia,
 )
+from tasks.models import Task
 
 
 class UserBanViewSet(SnippetViewSet):
@@ -94,9 +97,9 @@ class TaskViewSet(SnippetViewSet):
     model = Task
     icon = "list-ul"
     menu_label = "Tasks"
-    list_display = ["title", "pair", "task_type", "level", "status", "created_at"]
+    list_display = ["__str__", "pair", "task_type", "level", "status", "created_at"]
     list_filter = ["status", "task_type", "level"]
-    search_fields = ["title", "description"]
+    search_fields = ["translations__title"]
     ordering = ["-created_at"]
     panels = [
         MultiFieldPanel([
@@ -106,10 +109,9 @@ class TaskViewSet(SnippetViewSet):
                 FieldPanel("level"),
                 FieldPanel("status"),
             ]),
-            FieldPanel("title"),
-            FieldPanel("description"),
             FieldPanel("due_date"),
         ], heading="Task info"),
+        InlinePanel("translations", label="Translations", min_num=1),
     ]
 
 

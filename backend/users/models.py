@@ -40,8 +40,8 @@ class UserProfile(models.Model):
     canton = models.CharField(max_length=2, choices=CANTON_CHOICES, blank=True)
 
     # 语言
-    native_language = models.CharField(max_length=10, choices=LANGUAGE_CHOICES)
-    learning_language = models.CharField(max_length=10, choices=LANGUAGE_CHOICES, blank=True, default='')
+    native_language = models.CharField(max_length=10, choices=LANGUAGE_CHOICES, default="de")
+    learning_language = models.CharField(max_length=10, choices=LANGUAGE_CHOICES, blank=True, default="")
 
     # 兴趣关键词（逗号分隔存储）
     interests = models.TextField(blank=True, help_text="逗号分隔，如：cooking,hiking,music")

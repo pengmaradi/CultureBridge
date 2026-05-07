@@ -83,7 +83,7 @@ class FeedbackStatusView(APIView):
 
         return Response({
             "task_id": task.id,
-            "task_title": task.title,
+            "task_title": task.get_title(),
             "my_feedback": my_feedback.mood if my_feedback else None,
             "total_feedbacks": feedbacks.count(),
             "both_submitted": feedbacks.count() >= 2,

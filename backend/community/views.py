@@ -4,11 +4,12 @@ from rest_framework.permissions import IsAuthenticated
 from rest_framework import status
 from rest_framework.parsers import MultiPartParser, FormParser, JSONParser
 from django.db import transaction
+from django.db.models import Q, Prefetch
 from .models import TaskPost, Comment, TaskLike, TaskMedia
 from .serializers import TaskPostSerializer, CommentSerializer, TaskMediaSerializer
 from django.views.decorators.csrf import csrf_exempt
 from django.utils.decorators import method_decorator
-from django.db import models
+# from django.db import models
 from app.content_filter import filter_comment
 
 
@@ -17,24 +18,40 @@ class TaskPostListView(APIView):
     permission_classes = [IsAuthenticated]
 
     def get(self, request):
-        posts = TaskPost.objects.select_related("task").prefetch_related(
-            "comments__replies", "likes", "media"
+        # posts = TaskPost.objects.all()
+
+        lang = request.query_params.get("lang") or "en"
+
+        posts = (
+            TaskPost.objects
+            .select_related(
+                "task",
+                "task__pair__user_a",
+                "task__pair__user_b",
+            )
+            .prefetch_related(
+                "task__translations",
+                "comments__replies",
+                "likes",
+                "media"
+            )
+            # .filter(task__status="completed")
         )
 
         # 搜索
         search = request.query_params.get("search", "").strip()
         if search:
             posts = posts.filter(
-                models.Q(task__title__icontains=search) |
-                models.Q(task__description__icontains=search)
-            )
+                Q(task__translations__title__icontains=search) |
+                Q(task__translations__description__icontains=search)
+            ).distinct()
 
         # 只看自己的任务
         mine = request.query_params.get("mine", "")
         if mine == "1":
             posts = posts.filter(
-                models.Q(task__pair__user_a=request.user) |
-                models.Q(task__pair__user_b=request.user)
+                Q(task__pair__user_a=request.user) |
+                Q(task__pair__user_b=request.user)
             )
 
         # 按 level 过滤
@@ -43,7 +60,9 @@ class TaskPostListView(APIView):
             posts = posts.filter(task__level=int(level))
 
         serializer = TaskPostSerializer(
-            posts, many=True, context={"request": request}
+            posts,
+            many=True,
+            context={"request": request, "lang": lang}
         )
         return Response(serializer.data)
 
