@@ -101,6 +101,16 @@
             "viewTask": "Voir la tâche",
             "dismiss": "Fermer"
         },
+        "reset": {
+            "wrong": "Quelque chose s'est mal passé. Veuillez réessayer.",
+            "checkMail": "Vérifiez votre email",
+            "receive": "Si cet email est enregistré, vous recevrez un lien de réinitialisation sous peu.",
+            "forget": "Mot de passe oublié?",
+            "enterEamil": "Entrez votre email et nous vous enverrons un lien de réinitialisation.",
+            "sending": "Envoi en cours...",
+            "send": "Envoyer le lien de réinitialisation",
+            "backToLogin": "Retour à la connexion"
+        },
         "community": {
             "bord": "Conseil communautaire",
             "exchanges": "Échanges terminés de la communauté KulturBrücke",

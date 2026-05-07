@@ -101,6 +101,16 @@
             "viewTask": "View task",
             "dismiss": "Dismiss"
         },
+        "reset": {
+            "wrong": "Something went wrong. Please try again.",
+            "checkMail": "Check your email",
+            "receive": "If this email is registered, you'll receive a reset link shortly.",
+            "forget": "Forgot password?",
+            "enterEamil": "Enter your email and we'll send you a reset link.",
+            "sending": "Sending...",
+            "send": "Send reset link",
+            "backToLogin": "Back to login"
+        },
         "community": {
             "bord": "Community board",
             "exchanges": "Completed exchanges from the KulturBrücke community",

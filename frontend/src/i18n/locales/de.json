@@ -101,6 +101,16 @@
             "viewTask": "Aufgabe ansehen",
             "dismiss": "Schließen"
         },
+        "reset": {
+            "wrong": "Etwas ist schief gelaufen. Bitte versuchen Sie es erneut.",
+            "checkMail": "Überprüfen Sie Ihre E-Mail",
+            "receive": "Wenn diese E-Mail registriert ist, erhalten Sie in Kürze einen Link zum Zurücksetzen.",
+            "forget": "Passwort vergessen?",
+            "enterEamil": "Geben Sie Ihre E-Mail ein, und wir senden Ihnen einen Link zum Zurücksetzen.",
+            "sending": "Wird gesendet...",
+            "send": "Link zum Zurücksetzen senden",
+            "backToLogin": "Zurück zum Login"
+        },
         "community": {
             "bord": "Bürgerforum",
             "exchanges": "Abgeschlossene Austausche aus der KulturBrücke-Community",

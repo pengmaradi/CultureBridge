@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { getProfile, updateProfile } from '@/api/auth';
 import { LANGUAGES, CANTONS } from '@/utils/options';
 import type { Profile } from '@/utils/types';
+import { useTranslation } from 'react-i18next';
 
 const LANGUAGE_OPTIONS = Object.entries(LANGUAGES);
 
@@ -13,6 +14,7 @@ export default function ProfilePage() {
   const [saving, setSaving] = useState(false);
   const [success, setSuccess] = useState(false);
   const [error, setError] = useState('');
+  const { t } = useTranslation();
 
   useEffect(() => {
     getProfile()
@@ -63,7 +65,7 @@ export default function ProfilePage() {
 
       {success && (
         <div className="bg-green-50 text-green-700 text-sm rounded-lg px-4 py-3 mb-4">
-          Profile updated successfully!
+          {t('profile.saved')}
         </div>
       )}
       {error && (
@@ -83,7 +85,7 @@ export default function ProfilePage() {
             <h1 className="text-xl font-semibold">{profile.username}</h1>
             <p className="text-sm ">{profile.email}</p>
             <p className="text-xs  mt-1">
-              Member since {new Date(profile.created_at).toLocaleDateString('en-CH')}
+              {t('profile.memberSince', { date: new Date(profile.created_at).toLocaleDateString('en-CH') })}
             </p>
           </div>
           <button
@@ -92,10 +94,10 @@ export default function ProfilePage() {
             className={`text-sm px-4 py-2 rounded-lg font-medium transition-colors text-sky-500 ${
               editing
                 ? 'bg-blue-600'
-                : 'bg-gray-200/70  hover:bg-gray-300/90'
+                : 'bg-gray-200/30  hover:bg-gray-300/50'
             } disabled:opacity-50`}
           >
-            {saving ? 'Saving...' : editing ? 'Save changes' : 'Edit profile'}
+            {saving ? t('profile.saving') : editing ? t('profile.save') : t('profile.edit') }
           </button>
         </div>
       </div>
@@ -103,13 +105,13 @@ export default function ProfilePage() {
       {/* Languages */}
       <div className="bg-white/20 dark:bg-gray-800/80 rounded-2xl border border-gray-200/20 p-6 mb-4">
         <h2 className="text-sm font-medium  uppercase tracking-wide mb-4">
-          Languages
+          {t('profile.languages')}
         </h2>
         <div className="grid grid-cols-2 gap-4">
           <div>
-            <label className="block text-xs  mb-1">Native language</label>
+            <label className="block text-xs  mb-1">{t('profile.native')}</label>
             {editing ? (
-              <select title="Select your native language"
+              <select title="{t('profile.native')}"
                 value={form.native_language}
                 onChange={e => setForm(f => ({ ...f, native_language: e.target.value }))}
                 className="w-full border border-gray-500 dark:border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
@@ -124,13 +126,13 @@ export default function ProfilePage() {
                   {LANGUAGES[profile.native_language] || profile.native_language}
                 </span>
                 <span className="text-xs bg-blue-100 text-blue-700 px-2 py-0.5 rounded-full">
-                  Native
+                  {t('profile.native')}
                 </span>
               </div>
             )}
           </div>
           <div>
-            <label className="block text-xs  mb-1">Learning</label>
+            <label className="block text-xs  mb-1">{t('profile.learning')}</label>
             {editing ? (
               <select title="Select your learning language"
                 value={form.learning_language}
@@ -147,7 +149,7 @@ export default function ProfilePage() {
                   {LANGUAGES[profile.learning_language] || profile.learning_language}
                 </span>
                 <span className="text-xs bg-teal-100 text-teal-700 px-2 py-0.5 rounded-full">
-                  Learning <span className="text-gray-400">(optional)</span>
+                  {t('profile.lerning')} <span className="text-gray-400">(optional)</span>
                 </span>
               </div>
             )}
@@ -158,11 +160,11 @@ export default function ProfilePage() {
       {/* Location */}
       <div className="bg-white/20 dark:bg-gray-800/80 rounded-2xl border border-gray-200/20 p-6 mb-4">
         <h2 className="text-sm font-medium  uppercase tracking-wide mb-4">
-          Location
+          {t('profile.location')}
         </h2>
         <div className="grid grid-cols-2 gap-4">
           <div>
-            <label className="block text-xs  mb-1">City</label>
+            <label className="block text-xs  mb-1">{t('profile.city')}</label>
             {editing ? (
               <input title="Enter your city"
                 type="text"
@@ -175,7 +177,7 @@ export default function ProfilePage() {
             )}
           </div>
           <div>
-            <label className="block text-xs  mb-1">Canton</label>
+            <label className="block text-xs  mb-1">{t('profile.canton')}</label>
             {editing ? (
               <select title="Select your canton"
                 value={form.canton}
@@ -195,11 +197,11 @@ export default function ProfilePage() {
       {/* Interests */}
       <div className="bg-white/20 dark:bg-gray-800/80 rounded-2xl border border-gray-200/20 p-6 mb-4">
         <h2 className="text-sm font-medium  uppercase tracking-wide mb-4">
-          Interests & Skills
+          {t('profile.interests')}
         </h2>
         <div className="space-y-4">
           <div>
-            <label className="block text-xs  mb-1">Interests</label>
+            <label className="block text-xs  mb-1">{t('profile.interestLabel')}</label>
             {editing ? (
               <input
                 type="text"
@@ -222,7 +224,7 @@ export default function ProfilePage() {
             )}
           </div>
           <div>
-            <label className="block text-xs  mb-1">Skills I offer</label>
+            <label className="block text-xs  mb-1">{t('profile.skills')}</label>
             {editing ? (
               <input title="Enter your skills"
                 type="text"
@@ -235,7 +237,7 @@ export default function ProfilePage() {
             )}
           </div>
           <div>
-            <label className="block text-xs  mb-1">What I want to learn</label>
+            <label className="block text-xs  mb-1">{t('profile.needs')}</label>
             {editing ? (
               <input title="Enter what you want to learn"
                 type="text"
@@ -253,19 +255,20 @@ export default function ProfilePage() {
       {/* Bio */}
       <div className="bg-white/20 dark:bg-gray-800/80 rounded-2xl border border-gray-200/20 p-6">
         <h2 className="text-sm font-medium  uppercase tracking-wide mb-4">
-          About me
+          {t('profile.bio')}
         </h2>
         {editing ? (
           <textarea
+            name="bio"
             value={form.bio}
             onChange={e => setForm(f => ({ ...f, bio: e.target.value }))}
             rows={4}
-            placeholder="Tell your exchange partner a little about yourself..."
+            placeholder={t('profile.bioPlaceholder')}
             className="w-full border border-gray-500 dark:border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 resize-none"
           />
         ) : (
           <p className="text-sm  leading-relaxed">
-            {profile.bio || <span className="">No bio yet.</span>}
+            {profile.bio || '—'}
           </p>
         )}
         {editing && (
@@ -277,14 +280,14 @@ export default function ProfilePage() {
               }}
               className="flex-1 text-sm bg-gray-300/80 rounded-lg py-2 hover:bg-gray-200/80 transition-colors"
             >
-              Cancel
+              {t('profile.cancel')}
             </button>
             <button type="submit"
               onClick={handleSave}
               disabled={saving}
               className="flex-1 text-sm bg-blue-600/90 text-white rounded-lg py-2 hover:bg-blue-700/80 disabled:opacity-50 transition-colors"
             >
-              {saving ? 'Saving...' : 'Save changes'}
+              {saving ? t('profile.saving') : t('profile.save')}
             </button>
           </div>
         )}
