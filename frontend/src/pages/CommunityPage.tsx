@@ -285,8 +285,11 @@ function PostCard({ post, username, onLike, onComment }: {
             onComment();
           }}
           onReport={async (id) => {
-            await reportContent({ media_id: id, report_type: 'inappropriate' });
-            alert( i18n.t('community.report') );
+            const description = prompt(i18n.t('community.report_reason')) ?? '';
+            if (description.length) {
+              await reportContent({ media_id: id, report_type: 'inappropriate', description });
+              alert( i18n.t('community.report') );
+            }
           }}
         />
       </div>
@@ -380,11 +383,16 @@ function PostCard({ post, username, onLike, onComment }: {
                       {!comment.is_mine && (
                         <button
                           onClick={async () => {
-                            await reportContent({
-                              comment_id: comment.id,
-                              report_type: 'inappropriate',
-                            });
-                            alert(i18n.t('community.report'));
+                            const description = prompt(i18n.t('community.report_reason')) ?? '';
+
+                            if (description.length) {
+                              await reportContent({
+                                comment_id: comment.id,
+                                report_type: 'inappropriate',
+                                description,
+                              });
+                              alert(i18n.t('community.report'));
+                            }
                           }}
                           className="transition-colors text-xs flex-shrink-0 my-2"
                           title="Report"

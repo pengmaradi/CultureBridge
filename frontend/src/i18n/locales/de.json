@@ -117,7 +117,8 @@
             "notask": "Noch keine Aufgaben abgeschlossen.",
             "toolbar": "Customize Toolbar…",
             "task": "Meine Aufgaben",
-            "report": "Bericht eingereicht. Vielen Dank!"
+            "report": "Bericht eingereicht. Vielen Dank!",
+            "report_reason": "Grund für die Meldung:"
         }
     }
 }

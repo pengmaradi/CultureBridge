@@ -117,7 +117,8 @@
             "notask": "No completed tasks yet.",
             "toolbar": "Customize Toolbar…",
             "task": "My tasks",
-            "report": "Report submitted. Thank you!"
+            "report": "Report submitted. Thank you!",
+            "report_reason": "Report reasen:"
         }
     }
 }

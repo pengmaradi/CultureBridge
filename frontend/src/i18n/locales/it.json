@@ -117,7 +117,8 @@
             "notask": "Nessun compito ancora completato.",
             "toolbar": "Customize Toolbar…",
             "task": "I miei compiti",
-            "report": "Segnalazione inviata. Grazie!"
+            "report": "Segnalazione inviata. Grazie!",
+            "report_reason": "Base per la fusione:"
         }
     }
 }
