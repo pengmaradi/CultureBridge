@@ -11,6 +11,7 @@ from django.http import HttpResponse
 from django.db.models import Count
 from django.db.models.functions import TruncDate
 from matching.models import UserPair
+from datetime import datetime
 
 
 def userpair_chart_image(request):
@@ -62,8 +63,13 @@ def userpair_chart_image(request):
     plt.title("By Status")
 
     # ③ 时间趋势折线图
-    plt.subplot(1, 3, 3)
-    plt.plot(trend_dates, trend_counts, marker="o")
+    ax = plt.subplot(1, 3, 3)
+    # plt.plot(trend_dates, trend_counts, marker="o")
+    ax.plot(trend_dates, trend_counts, marker="o")
+    ax.set_xlim(
+        datetime(2026, 5, 1),
+        datetime(2027, 5, 1),
+    )
     plt.xticks(rotation=30)
     plt.title("Daily New Pairs")
 

@@ -25,7 +25,7 @@ class UserBanViewSet(SnippetViewSet):
     model         = UserBan
     icon          = "lock"
     menu_label    = "Bans"
-    list_display  = ["user", "banned_by", "reason", "created_at"]
+    list_display  = ("user", "banned_by", "reason", "created_at")
     list_filter   = ["banned_by"]
     search_fields = ["user__username", "reason"]
     ordering      = ["-created_at"]
@@ -40,7 +40,7 @@ class UserProfileViewSet(SnippetViewSet):
     model = UserProfile
     icon = "user"
     menu_label = "Profiles"
-    list_display = ["user", "native_language", "learning_language", "city", "is_active"]
+    list_display = ("user", "native_language", "city", )
     list_filter = ["native_language", "learning_language", "is_active"]
     search_fields = ["user__username", "city", "interests"]
     ordering = ["-created_at"]
@@ -74,7 +74,7 @@ class UserPairViewSet(SnippetViewSet):
     model = UserPair
     icon = "group"
     menu_label = "Pairs"
-    list_display = ["user_a", "user_b", "level", "score", "status", "created_at"]
+    list_display = ("user_a", "user_b", "level", "score",)
     list_filter = ["status", "level"]
     search_fields = ["user_a__username", "user_b__username"]
     ordering = ["-created_at"]
@@ -97,7 +97,7 @@ class TaskViewSet(SnippetViewSet):
     model = Task
     icon = "list-ul"
     menu_label = "Tasks"
-    list_display = ["__str__", "pair", "task_type", "level", "status", "created_at"]
+    list_display = ("__str__", )
     list_filter = ["status", "task_type", "level"]
     search_fields = ["translations__title"]
     ordering = ["-created_at"]
@@ -119,7 +119,7 @@ class FeedbackViewSet(SnippetViewSet):
     model = Feedback
     icon = "comment"
     menu_label = "Feedback"
-    list_display = ["user", "task", "mood", "next_type", "created_at"]
+    list_display = ("user", "task", "mood",)
     list_filter = ["mood", "next_type"]
     search_fields = ["user__username", "comment"]
     ordering = ["-created_at"]
@@ -142,7 +142,7 @@ class CommentViewSet(SnippetViewSet):
     model = Comment
     icon = "comment"
     menu_label = "Comments"
-    list_display = ["user", "post", "content", "created_at"]
+    list_display = ("user", "post", )
     search_fields = ["user__username", "content"]
     ordering = ["-created_at"]
     panels = [
@@ -159,7 +159,7 @@ class TaskMediaViewSet(SnippetViewSet):
     icon = "image"
     menu_label = "Media"
 
-    list_display = ["preview", "user", "post", "media_type", "caption", "created_at"]
+    list_display = ("preview", "user", "media_type",)
     list_filter = ["media_type"]
     search_fields = ["user__username", "caption"]
     ordering = ["-created_at"]
@@ -205,7 +205,7 @@ class ContentReportViewSet(SnippetViewSet):
     model         = ContentReport
     icon          = "warning"
     menu_label    = "Reports"
-    list_display  = ["reporter", "report_type", "comment", "media", "resolved", "created_at"]
+    list_display  = ("reporter", "comment", "media", "resolved")
     list_filter   = ["report_type", "resolved"]
     ordering      = ["-created_at"]
     panels        = [
