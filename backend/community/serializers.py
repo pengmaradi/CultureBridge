@@ -19,7 +19,8 @@ class TaskMediaSerializer(serializers.ModelSerializer):
         if obj.image:
             request = self.context.get("request")
             if request:
-                return request.build_absolute_uri(obj.image.url)
+                url = request.build_absolute_uri(obj.image.url)
+                return url.replace("http://", "https://", 1)
         return None
 
     def get_embed_url(self, obj):
