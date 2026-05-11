@@ -34,24 +34,24 @@ class UserProfile(models.Model):
         User, on_delete=models.CASCADE, related_name="profile"
     )
 
-    # 基本信息
+    # Basic Information
     bio = models.TextField(blank=True)
     city = models.CharField(max_length=100, blank=True)
     canton = models.CharField(max_length=2, choices=CANTON_CHOICES, blank=True)
 
-    # 语言
+    # language
     native_language = models.CharField(max_length=10, choices=LANGUAGE_CHOICES, default="de")
     learning_language = models.CharField(max_length=10, choices=LANGUAGE_CHOICES, blank=True, default="")
 
-    # 兴趣关键词（逗号分隔存储）
-    interests = models.TextField(blank=True, help_text="逗号分隔，如：cooking,hiking,music")
-    skills = models.TextField(blank=True, help_text="我能提供的技能")
-    needs = models.TextField(blank=True, help_text="我希望学到的")
+    # Interest keywords (stored separated by commas)
+    interests = models.TextField(blank=True, help_text="Comma-separared, such as：cooking,hiking,music")
+    skills = models.TextField(blank=True, help_text="Skills I can provide")
+    needs = models.TextField(blank=True, help_text="What I hope to lern")
 
-    # AI embedding（nomic-embed-text 输出 768 维）
+    # AI embedding（nomic-embed-text output 768 dimensions）
     embedding = VectorField(dimensions=768, null=True, blank=True)
 
-    # 状态
+    # state
     is_active = models.BooleanField(default=True)
     is_matched = models.BooleanField(default=False)
 
@@ -68,15 +68,15 @@ class UserProfile(models.Model):
         return [i.strip() for i in self.interests.split(",") if i.strip()]
 
     def embedding_text(self):
-        """把用户信息拼成一段文字，用于生成 embedding"""
+        """The user information is pieced together into a text string to generate the embedding."""
         parts = []
         if self.interests:
             parts.append(f"Interests: {self.interests}.")
         if self.skills:
-            # 重复两次加重权重
+            # Repeat the weighting twice
             parts.append(f"Skills I offer: {self.skills}. I can teach: {self.skills}.")
         if self.needs:
-            # 重复两次加重权重
+            # Repeat the weighting twice
             parts.append(f"I want to learn: {self.needs}. My needs: {self.needs}.")
         if self.native_language:
             parts.append(f"Native language: {self.native_language}.")

@@ -3,44 +3,71 @@ from django.db import models
 import logging
 import os
 
+"""
+AI-powered Automated Content Moderation + Automated Account Banning System
+User Report → AI Moderation → Automated Account Banning → Administrator Notification
+User Report Content
+    ↓
+process_reports()
+    ↓
+High-Risk User Statistics
+    ↓
+analyze_user_reports(user_id)
+    ↓
+Call LLM to Moderate Content
+    ↓
+AI Determines Banning Decision
+    ↓
+Account Ban + Email Notification
+"""
 logger = logging.getLogger(__name__)
 
-# 触发封禁的举报阈值
+# The reporting threshold that triggers a ban
 REPORT_THRESHOLD = 3
 OLLAMA_MODEL = os.environ.get("OLLAMA_MODEL", "llama3:latest")
 OLLAMA_BASE_URL = os.environ.get("OLLAMA_BASE_URL", "http://localhost:11434")
 
+
 @app.task
 def process_reports():
     """
-    定时检查未处理的举报
-    当同一用户被举报超过阈值时，AI 分析决定是否封禁
+    Regularly check unprocessed reports
+
+    When the number of reports against the same user exceeds a certain threshold,
+    AI analysis determines whether to ban the user.
     """
     from django.contrib.auth.models import User
     from django.db.models import Count
     from .models import ContentReport, UserBan
 
-    # 找出未处理举报数量超过阈值的用户
-    # 通过 comment__user 或 media__user 统计
+    # Identify users whose number of unprocessed reports exceeds a certain threshold.
+    # Statistics via comment__user or media__user
     from django.db.models import Q
 
-    # 被举报的评论作者
+    # The author of the reported comment
+    # Statistics on the number of comments reported
     comment_reports = (
         ContentReport.objects
         .filter(resolved=False, comment__isnull=False)
         .values("comment__user")
         .annotate(count=Count("id"))
+        # Find people who exceed the threshold
         .filter(count__gte=REPORT_THRESHOLD)
     )
 
-    # 被举报的媒体上传者
+    logger.info(f"{len(comment_reports)} media reports")
+
+    # The reported media uploader
     media_reports = (
         ContentReport.objects
         .filter(resolved=False, media__isnull=False)
         .values("media__user")
         .annotate(count=Count("id"))
+        # Find people who exceed the threshold
         .filter(count__gte=REPORT_THRESHOLD)
     )
+
+    logger.info(f"{len(media_reports)} media reports")
 
     user_ids = set()
     for r in comment_reports:
@@ -53,10 +80,11 @@ def process_reports():
         return
 
     for user_id in user_ids:
-        # 跳过已封禁的用户
+        # Skip banned users to avoid duplicate reviews
         if UserBan.objects.filter(user_id=user_id).exists():
             continue
 
+        # Asynchronous AI review
         analyze_user_reports.delay(user_id)
 
     logger.info(f"process_reports: queued {len(user_ids)} users for review")
@@ -64,19 +92,17 @@ def process_reports():
 
 @app.task
 def analyze_user_reports(user_id: int):
-    """AI 分析用户的举报内容，决定是否封禁"""
+    """AI analyzes user reports to determine whether to ban users."""
     import httpx, json
     from django.contrib.auth.models import User
     from .models import ContentReport, UserBan
-
-
 
     try:
         user = User.objects.get(id=user_id)
     except User.DoesNotExist:
         return
 
-    # 收集所有未处理的举报内容
+    # Collect all unprocessed reports.
     reports = ContentReport.objects.filter(
         resolved=False
     ).filter(
@@ -86,7 +112,7 @@ def analyze_user_reports(user_id: int):
     if not reports.exists():
         return
 
-    # 整理举报内容给 AI 分析
+    # Organize the report content and send it to AI for analysis
     report_texts = []
     for r in reports:
         if r.comment:
@@ -123,54 +149,56 @@ Respond ONLY with valid JSON:
 }}"""
 
     try:
+        # Call Ollama LLM
         r = httpx.post(
             f"{OLLAMA_BASE_URL}/api/generate",
             json={
-                "model":  OLLAMA_MODEL,
+                "model": OLLAMA_MODEL,
                 "prompt": prompt,
                 "stream": False,
             },
             timeout=60,
         )
         r.raise_for_status()
-        raw   = r.json()["response"].strip()
+        raw = r.json()["response"].strip()
         start = raw.find("{")
-        end   = raw.rfind("}") + 1
-        data  = json.loads(raw[start:end])
+        end = raw.rfind("}") + 1
+        data = json.loads(raw[start:end])
 
         logger.info(
             f"AI review for {user.username}: "
             f"ban={data['should_ban']}, severity={data['severity']}"
         )
 
+        # AI automatically bans accounts
         if data["should_ban"]:
-            # 封禁用户
+            # Banned users
             UserBan.objects.get_or_create(
                 user=user,
                 defaults={
-                    "reason":    data["reason"],
+                    "reason": data["reason"],
                     "banned_by": "ai",
                 }
             )
-            # 停用账号
+            # Deactivate account
             user.is_active = False
             user.save(update_fields=["is_active"])
 
-            # 标记所有相关举报为已处理
+            # Mark all related reports as processed.
             reports.update(resolved=True)
 
             logger.warning(
                 f"User {user.username} BANNED by AI: {data['reason']}"
             )
 
-            # 发邮件通知管理员
+            # Send email notification to administrator
             _notify_admin_ban(user, data["reason"], data["severity"])
 
         else:
             logger.info(
                 f"User {user.username} reviewed - no ban: {data['reason']}"
             )
-            # 低严重度举报标记为已处理
+            # Low-severity reports are marked as processed.
             if data["severity"] == "low":
                 reports.update(resolved=True)
 
@@ -179,7 +207,7 @@ Respond ONLY with valid JSON:
 
 
 def _notify_admin_ban(user, reason: str, severity: str):
-    """通知管理员有用户被封禁"""
+    """Notify the administrator that a user has been banned."""
     from django.core.mail import send_mail
     from django.conf import settings
 

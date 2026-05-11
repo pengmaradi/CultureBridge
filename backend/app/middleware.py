@@ -1,7 +1,7 @@
 from django.http import JsonResponse
 
 class BanCheckMiddleware:
-    """检查用户是否被封禁"""
+    """Check if the user has been banned"""
     def __init__(self, get_response):
         self.get_response = get_response
 
