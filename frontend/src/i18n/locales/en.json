@@ -41,7 +41,8 @@
             "online": "Online",
             "offline": "Offline",
             "with": "with {{name}}",
-            "completed": "Task completed — submit feedback"
+            "completed": "Task completed — submit feedback",
+            "notask": "Task not found."
         },
         "feedback": {
             "title": "How did it go?",

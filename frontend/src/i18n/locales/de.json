@@ -41,7 +41,8 @@
             "online": "Online",
             "offline": "Offline",
             "with": "mit {{name}}",
-            "completed": "Aufgabe erledigt — Feedback geben"
+            "completed": "Aufgabe erledigt — Feedback geben",
+            "notask": "Aufgabe nicht gefunden."
         },
         "feedback": {
             "title": "Wie war es?",

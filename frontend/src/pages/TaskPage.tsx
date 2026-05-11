@@ -2,19 +2,31 @@ import { useEffect, useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { getMyTasks } from '@/api/tasks';
 import { useTranslation } from 'react-i18next';
+import Loading from '@/components/Loading';
+import i18n from '@/i18n';
+
+interface Task {
+  task_id: number;
+  level: number;
+  task_type: string;
+  partner: string;
+  title: string;
+  description: string;
+}
 
 export default function TaskPage() {
+  const [currentLang, setCurrentLang] = useState(i18n.language?.slice(0, 2) || 'en');
   const { taskId } = useParams();
-  const [task, setTask] = useState<{
-    task_id: number,
-    level: number,
-    task_type: string,
-    partner: string,
-    title: string,
-    description: string
-  } | null>(null);
+  const [task, setTask] = useState<Task | null>(null);
   const [loading, setLoading] = useState(true);
   const { t } = useTranslation();
+
+
+  useEffect(() => {
+    const handler = (lang: string) => setCurrentLang(lang.slice(0, 2));
+    i18n.on('languageChanged', handler);
+    return () => i18n.off('languageChanged', handler);
+  }, []);
 
   useEffect(() => {
     getMyTasks()
@@ -23,10 +35,10 @@ export default function TaskPage() {
         setTask(found || null);
       })
       .finally(() => setLoading(false));
-  }, [taskId]);
+  }, [taskId, currentLang]);
 
-  if (loading) return <div className="text-gray-400 py-10 text-center">Loading...</div>;
-  if (!task)   return <div className="text-gray-400 py-10 text-center">Task not found.</div>;
+  if (loading) return <Loading />;
+  if (!task)   return <div className="text-gray-400 py-10 text-center">{t('task.notask')}</div>;
 
   return (
     <div className="max-w-2xl mx-auto px-4 py-8">

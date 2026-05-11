@@ -38,3 +38,5 @@ media/
 static/
 index.html
 blocks
+
+celerybeat-schedule*

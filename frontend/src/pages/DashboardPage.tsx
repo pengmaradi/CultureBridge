@@ -3,6 +3,7 @@ import { useAuthStore } from '@/store/authStore';
 import { useTaskPolling } from '@/hooks/useTaskPolling';
 import NewTaskBanner from '@/components/NewTaskBanner';
 import { useTranslation } from 'react-i18next';
+import Loading from '@/components/Loading';
 
 const LEVEL_COLORS = [
   '', 'bg-blue-100 text-blue-700', 'bg-teal-100 text-teal-700',
@@ -16,9 +17,7 @@ export default function DashboardPage() {
   const { t } = useTranslation();
 
   if (loading) return (
-    <div className="flex items-center justify-center py-20 text-gray-400">
-            Loading...
-    </div>
+    <Loading />
   );
 
   return (
@@ -33,7 +32,7 @@ export default function DashboardPage() {
         <h1 className="text-2xl font-semibold text-gray-900 dark:text-white">
           {t('dashboard.greeting', { name: username })}
         </h1>
-        <p className="text-sm text-gray-500 dark:text-gray-400 mt-1">
+        <p className="text-sm text-gray-600 dark:text-gray-300 mt-1">
           {t('dashboard.subtitle')}
         </p>
       </div>
@@ -61,11 +60,11 @@ export default function DashboardPage() {
                   <span className={`text-xs font-medium px-2 py-0.5 rounded-full ${LEVEL_COLORS[task.level]}`}>
                     {t('task.level', { n:  task.level })}
                   </span>
-                  <span className="text-xs text-gray-400 capitalize">
+                  <span className="text-xs text-gray-600 dark:text-gray-300 capitalize">
                     {task.task_type}
                   </span>
                 </div>
-                <span className="text-xs text-gray-400">
+                <span className="text-xs text-gray-600 dark:text-gray-300">
                   {t('task.with', { name:  task.partner })}
                 </span>
               </div>
@@ -101,7 +100,7 @@ export default function DashboardPage() {
       )}
 
       {/* Auto-refresh indicator */}
-      <p className="text-center text-xs text-gray-300 dark:text-gray-600 mt-6">
+      <p className="text-center text-xs text-gray-100 dark:text-gray-400 mt-6">
         {t('dashboard.autoRefresh')}
       </p>
     </div>

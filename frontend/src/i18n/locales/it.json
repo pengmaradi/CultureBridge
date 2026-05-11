@@ -41,7 +41,8 @@
             "online": "Online",
             "offline": "Di persona",
             "with": "con {{name}}",
-            "completed": "Compito completato — dai un feedback"
+            "completed": "Compito completato — dai un feedback",
+            "notask": "Attività non trovata."
         },
         "feedback": {
             "title": "Com'è andata?",

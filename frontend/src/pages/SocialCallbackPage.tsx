@@ -4,10 +4,10 @@ import { useAuthStore } from '@/store/authStore';
 import { socialLogin } from '@/api/auth';
 
 export default function SocialCallbackPage() {
-  const { provider }     = useParams();
-  const [searchParams]   = useSearchParams();
-  const navigate         = useNavigate();
-  const setAuth          = useAuthStore(s => s.setAuth);
+  const { provider } = useParams();
+  const [searchParams] = useSearchParams();
+  const navigate = useNavigate();
+  const setAuth = useAuthStore(s => s.setAuth);
 
   useEffect(() => {
     const code = searchParams.get('code');

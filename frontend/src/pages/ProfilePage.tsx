@@ -3,6 +3,7 @@ import { getProfile, updateProfile } from '@/api/auth';
 import { LANGUAGES, CANTONS } from '@/utils/options';
 import type { Profile } from '@/utils/types';
 import { useTranslation } from 'react-i18next';
+import Loading from '@/components/Loading';
 
 const LANGUAGE_OPTIONS = Object.entries(LANGUAGES);
 
@@ -53,9 +54,7 @@ export default function ProfilePage() {
   };
 
   if (loading) return (
-    <div className="flex items-center justify-center py-20 ">
-      Loading...
-    </div>
+    <Loading />
   );
 
   if (!profile) return null;

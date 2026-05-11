@@ -2,6 +2,8 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useParams, useNavigate, Link } from 'react-router-dom';
 import { submitFeedback } from '@/api/tasks';
+import MoodSection from '@/components/MoodSection.tsx';
+import NextType from '@/components/NextType.tsx';
 
 
 export default function FeedbackPage() {
@@ -16,13 +18,6 @@ export default function FeedbackPage() {
   const [done, setDone] = useState(false);
   const [error, setError] = useState('');
 
-  const MOODS = [
-    { value: 1, label: '😞', desc: t('feedback.moodLabels.1') },
-    { value: 2, label: '😕', desc: t('feedback.moodLabels.2') },
-    { value: 3, label: '😐', desc: t('feedback.moodLabels.3') },
-    { value: 4, label: '😊', desc: t('feedback.moodLabels.4') },
-    { value: 5, label: '😄', desc: t('feedback.moodLabels.5') },
-  ];
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -83,55 +78,16 @@ export default function FeedbackPage() {
 
           <form onSubmit={handleSubmit} className="space-y-6">
             {/* Mood */}
-            <div>
-              <label className="block text-sm font-medium mb-3">
-                {t('feedback.mood')}
-              </label>
-              <div className="flex gap-3 justify-between">
-                {MOODS.map(m => (
-                  <button
-                    key={m.value}
-                    type="button"
-                    onClick={() => setMood(m.value)}
-                    className={`flex-1 flex flex-col items-center gap-1 py-3 rounded-xl border-2 transition-all ${
-                      mood === m.value
-                        ? 'border-blue-500 bg-sky-500/50'
-                        : 'border-gray-200 hover:border-gray-300'
-                    }`}
-                  >
-                    <span className="text-2xl">{m.label}</span>
-                    <span className="text-xs">{m.desc}</span>
-                  </button>
-                ))}
-              </div>
-            </div>
+            <MoodSection
+              mood={mood}
+              setMood={setMood}
+            />
 
             {/* Next type */}
-            <div>
-              <label className="block text-sm font-medium mb-2">
-                {t('feedback.nextType')}
-              </label>
-              <div className="grid grid-cols-3 gap-2">
-                {[
-                  { value: 'online',  label: t('feedback.online') },
-                  { value: 'offline', label: t('feedback.offline') },
-                  { value: 'same',    label: t('feedback.same') },
-                ].map(opt => (
-                  <button
-                    key={opt.value}
-                    type="button"
-                    onClick={() => setNextType(opt.value)}
-                    className={`py-2 rounded-lg text-sm border-2 transition-all ${
-                      nextType === opt.value
-                        ? 'border-blue-500 bg-sky-500/80 text-blue-700'
-                        : 'border-gray-200 hover:border-gray-300'
-                    }`}
-                  >
-                    {opt.label}
-                  </button>
-                ))}
-              </div>
-            </div>
+            <NextType
+              nextType={nextType}
+              setNextType={setNextType}
+            />
 
             {/* Comment */}
             <div>

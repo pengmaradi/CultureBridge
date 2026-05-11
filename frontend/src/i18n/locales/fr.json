@@ -41,7 +41,8 @@
             "online": "En ligne",
             "offline": "Hors ligne",
             "with": "avec {{name}}",
-            "completed": "Tâche terminée — donner un retour"
+            "completed": "Tâche terminée — donner un retour",
+            "notask": "Tâche introuvable."
         },
         "feedback": {
             "title": "Comment ça s'est passé ?",
