@@ -15,10 +15,20 @@ import ResetPasswordPage from '@/pages/ResetPasswordPage';
 import { useAutoLanguage } from '@/hooks/useAutoLanguage';
 
 
-function PrivateRoute({ children }: { children: React.ReactNode }) {
+const PrivateRoute = ({ children }: { children: React.ReactNode }) => {
   const token = useAuthStore(s => s.token);
-  return token ? <>{children}</> : <Navigate to="/login" replace/>;
-}
+  return token
+    ? <>{children}</>
+    : <Navigate to="/login" replace/>;
+};
+
+const PublicRoute = ({ children }: { children: React.ReactNode }) => {
+  const token = useAuthStore(s => s.token);
+
+  return token
+    ? <Navigate to="/" replace />
+    : <>{children}</>;
+};
 
 export default function App() {
   useAutoLanguage();
@@ -34,10 +44,32 @@ export default function App() {
       <main className="main">
         <Routes>
           {/* Unprotected routes */}
-          <Route path="/register" element={<RegisterPage/>}/>
-          <Route path="/login" element={<LoginPage/>}/>
-          <Route path="/forgot-password" element={<ForgotPasswordPage/>}/>
-          <Route path="/reset-password/:uid/:token" element={<ResetPasswordPage/>}/>
+          <Route
+            path="/register"
+            element={
+              <PublicRoute>
+                <RegisterPage/>
+              </PublicRoute>
+            }
+          />
+          <Route
+            path="/login"
+            element={
+              <PublicRoute>
+                <LoginPage/>
+              </PublicRoute>
+            }
+          />
+          <Route path="/forgot-password" element={
+            <PublicRoute>
+              <ForgotPasswordPage/>
+            </PublicRoute>
+          }/>
+          <Route path="/reset-password/:uid/:token" element={
+            <PublicRoute>
+              <ResetPasswordPage/>
+            </PublicRoute>
+          }/>
 
           {/* Protected Routes */}
           <Route path="/" element={
