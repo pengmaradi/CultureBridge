@@ -42,12 +42,12 @@ export default function ForgotPasswordPage() {
   );
 
   return (
-    <div className="bg-gray-50/30 dark:bg-gray-900/30 py-10 flex items-center justify-center px-4">
-      <div className="w-full max-w-sm bg-white/50 dark:bg-gray-800/50 rounded-2xl shadow-sm border border-gray-200 dark:border-gray-700 p-8">
+    <div className="bg-gray-50/10 dark:bg-gray-900/60 rounded py-10 flex items-center justify-center px-4">
+      <div className="w-full max-w-sm bg-white/10 dark:bg-gray-800/50 rounded-2xl shadow-sm border border-gray-200 dark:border-gray-700 p-8">
         <h1 className="text-2xl font-semibold text-gray-900 dark:text-white mb-1">
           {t('reset.forget')}
         </h1>
-        <p className="text-sm text-gray-500 dark:text-gray-400 mb-6">
+        <p className="text-sm dark:text-gray-400 mb-6">
           {t('reset.enterEamil')}
         </p>
 
@@ -81,7 +81,7 @@ export default function ForgotPasswordPage() {
         </form>
 
         <p className="mt-4 text-center text-sm text-gray-500">
-          <Link to="/login" className="text-blue-600 hover:underline">
+          <Link to="/login" className="text-sky-800 dark:text-sky-600 hover:underline">
             {t('reset.backToLogin')}
           </Link>
         </p>

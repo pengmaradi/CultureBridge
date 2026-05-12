@@ -32,7 +32,7 @@ export default function DashboardPage() {
         <h1 className="text-2xl font-semibold text-gray-900 dark:text-white">
           {t('dashboard.greeting', { name: username })}
         </h1>
-        <p className="text-sm text-gray-600 dark:text-gray-300 mt-1">
+        <p className="text-sm text-gray-800 dark:text-gray-300 mt-1">
           {t('dashboard.subtitle')}
         </p>
       </div>
@@ -53,7 +53,7 @@ export default function DashboardPage() {
           {tasks.map(task => (
             <div
               key={task.task_id}
-              className="bg-white/80 dark:bg-gray-800/80 rounded-2xl border border-gray-200 dark:border-gray-700 p-5 hover:shadow-sm transition-shadow"
+              className="bg-white/50 dark:bg-gray-800/80 rounded-2xl border border-gray-200 dark:border-gray-700 p-5 hover:shadow-sm transition-shadow"
             >
               <div className="flex items-start justify-between mb-3">
                 <div className="flex items-center gap-2">
@@ -86,7 +86,7 @@ export default function DashboardPage() {
                   </Link>
                   <Link
                     to={`/tasks/${task.task_id}/feedback`}
-                    className="flex-1 text-center text-sm bg-blue-600 text-white rounded-lg py-2 hover:bg-blue-700 transition-colors"
+                    className="flex-1 text-center text-sm bg-teal-600 text-white rounded-lg py-2 hover:bg-teal-700 transition-colors"
                   >
                     {t('dashboard.feedback')}
                   </Link>
@@ -100,7 +100,7 @@ export default function DashboardPage() {
       )}
 
       {/* Auto-refresh indicator */}
-      <p className="text-center text-xs text-gray-100 dark:text-gray-400 mt-6">
+      <p className="text-center text-xs text-gray-600 dark:text-gray-400 mt-6">
         {t('dashboard.autoRefresh')}
       </p>
     </div>

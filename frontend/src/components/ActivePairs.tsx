@@ -26,7 +26,7 @@ const ActivePairs = ({ pairs }: ActivePairsProps) => {
           >
             <div className="flex items-center gap-3">
               <div
-                className="w-10 h-10 rounded-full bg-blue-100 dark:bg-blue-900 flex items-center justify-center text-blue-700 dark:text-blue-300 font-semibold text-sm">
+                className="w-10 h-10 rounded-full bg-blue-100 dark:bg-blue-900 flex items-center justify-center text-blue-700 dark:text-blue-300 font-semibold text-sm shadow-xl">
                 {pair.partner[0].toUpperCase()}
               </div>
               <div>

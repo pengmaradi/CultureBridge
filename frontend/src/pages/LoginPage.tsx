@@ -49,7 +49,7 @@ export default function LoginPage() {
       <div className="flex items-center justify-center px-4">
         <div className="w-full max-w-sm rounded-2xl shadow-sm border border-gray-200 p-8">
           <h1 className="text-2xl font-semibold text-gray-900 dark:text-gray-100 mb-1">{t('auth.login')}</h1>
-          <p className="text-sm text-gray-500 dark:text-gray-400 mb-6">{t('auth.signInTo')}</p>
+          <p className="text-sm mb-6">{t('auth.signInTo')}</p>
 
           {error && (
             <div className="bg-red-50 text-red-600 text-sm rounded-lg px-4 py-3 mb-4">
@@ -99,15 +99,15 @@ export default function LoginPage() {
             </button>
           </form>
 
-          <div className="flex justify-end mt-1">
-            <Link to="/forgot-password" className="text-xs text-blue-600 hover:underline">
-                            Forgot password?
+          <div className="flex justify-end my-2 text-sm">
+            <Link to="/forgot-password" className="text-sky-800 dark:text-sky-600 hover:underline">
+              {t('reset.forget')}
             </Link>
           </div>
 
           <p className="mt-4 text-center text-sm">
             {t('auth.noAccount')} {' '}
-            <Link to="/register" className="text-sky-600 hover:underline">
+            <Link to="/register" className="text-sky-800 dark:text-sky-600 hover:underline">
               {t('auth.register')}
             </Link>
           </p>

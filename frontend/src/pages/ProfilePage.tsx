@@ -76,9 +76,10 @@ export default function ProfilePage() {
       {/* Header card */}
       <div className="bg-white/20 dark:bg-gray-800/80 rounded-2xl border border-gray-200/20 p-6 mb-4">
         <div className="flex items-start justify-between">
-          <div>
+          <div className="profile-main">
             <div
-              className="w-14 h-14 rounded-full bg-blue-100 flex items-center justify-center text-blue-700 text-xl font-semibold mb-3">
+              className="w-14 h-14 rounded-full bg-blue-100 flex items-center justify-center text-blue-700 text-xl font-semibold mb-3 shadow-xl"
+            >
               {profile.username[0].toUpperCase()}
             </div>
             <h1 className="text-xl font-semibold">{profile.username}</h1>
@@ -90,10 +91,10 @@ export default function ProfilePage() {
           <button
             onClick={() => editing ? handleSave() : setEditing(true)}
             disabled={saving}
-            className={`text-sm px-4 py-2 rounded-lg font-medium transition-colors text-sky-500 ${
+            className={`text-sm px-4 py-2 rounded-lg font-medium transition-colors cursor-pointer shadow-xl ${
               editing
-                ? 'bg-blue-600'
-                : 'bg-gray-200/30  hover:bg-gray-300/50'
+                ? 'bg-teal-600 text-white hover:bg-teal-600/70'
+                : 'bg-teal-200/50  hover:bg-teal-500/50'
             } disabled:opacity-50`}
           >
             {saving ? t('profile.saving') : editing ? t('profile.save') : t('profile.edit') }
@@ -284,7 +285,7 @@ export default function ProfilePage() {
             <button type="submit"
               onClick={handleSave}
               disabled={saving}
-              className="flex-1 text-sm bg-blue-600/90 text-white rounded-lg py-2 hover:bg-blue-700/80 disabled:opacity-50 transition-colors"
+              className="flex-1 text-sm bg-teal-600/90 text-white rounded-lg py-2 hover:bg-teal-700/80 disabled:opacity-50 transition-colors"
             >
               {saving ? t('profile.saving') : t('profile.save')}
             </button>

@@ -107,7 +107,7 @@ export default function FeedbackPage() {
               <button
                 type="submit"
                 disabled={loading || !mood}
-                className="p-4 bg-blue-600/80 text-white rounded-xl py-3 text-sm font-medium hover:bg-blue-700/80 disabled:opacity-50 transition-colors"
+                className="p-4 text-white rounded-xl py-3 text-sm font-medium bg-teal-600/80 hover:bg-teal-700/80 disabled:opacity-50 transition-colors"
               >
                 {loading ? t('feedback.submitting') : t('feedback.submit')}
               </button>

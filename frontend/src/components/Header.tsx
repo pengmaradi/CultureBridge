@@ -20,8 +20,9 @@ export default function Header() {
   return (
     <>
       <Darkmode/>
-      <Logo textColor={'text-gray-900/70 text-shadow-xl text-shadow-gray-600 dark:text-sky-500/90'}/>
-      <LanguageSwitcher/>
+
+      <Logo textColor={'text-sky-800 text-shadow-xl text-shadow-gray-600 dark:text-sky-500/90'}/>
+
       {token && (
         <div className="flex items-center gap-4">
           <NavLink
@@ -46,12 +47,13 @@ export default function Header() {
           </NavLink>
           <button
             onClick={handleLogout}
-            className="navLink"
+            className="navLink cursor-pointer"
           ><RiLogoutCircleRLine size="20" />{t('nav.logout')}
           </button>
         </div>
       )}
 
+      <LanguageSwitcher/>
     </>
   );
 }

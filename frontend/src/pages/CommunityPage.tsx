@@ -47,13 +47,16 @@ export default function CommunityPage() {
   }, []);
 
   useEffect(() => {
-    setLoading(true);
+    const shouldSearch = !search || search.length >= 2;
+    const delay = search ? 400 : 0;
 
     const timer = setTimeout(() => {
-      getPosts({ search, mine: mineOnly, level })
-        .then(r => setPosts(r.data as Post[]))
-        .finally(() => setLoading(false));
-    }, search ? 400 : 0);
+      if (shouldSearch) {
+        getPosts({ search, mine: mineOnly, level })
+          .then(r => setPosts(r.data as Post[]))
+          .finally(() => setLoading(false));
+      }
+    }, delay);
 
     return () => clearTimeout(timer);
   }, [search, mineOnly, level, currentLang]);
@@ -95,7 +98,7 @@ export default function CommunityPage() {
         <h1 className="text-2xl font-semibold text-gray-900 dark:text-white">
           {t('community.bord')}
         </h1>
-        <p className="text-sm text-gray-600 dark:text-gray-200 mt-1">
+        <p className="text-sm text-gray-800 dark:text-gray-200 mt-1">
           {t('community.exchanges')}
         </p>
       </div>

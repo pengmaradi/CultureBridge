@@ -46,7 +46,7 @@ export default function TaskPage() {
         ← Dashboard
       </Link>
 
-      <div className="rounded-2xl border border-gray-200 p-6">
+      <div className="flex flex-col rounded-2xl border border-gray-200 p-6">
         <div className="flex items-center gap-2 mb-4">
           <span className="text-xs font-medium bg-blue-100 text-blue-700 px-2 py-0.5 rounded-full">
             {t('task.level', { n:  task.level })}
@@ -60,7 +60,7 @@ export default function TaskPage() {
 
         <Link
           to={`/tasks/${taskId}/feedback`}
-          className="text-center bg-blue-600/80 text-white rounded-xl p-3 text-sm font-medium hover:bg-blue-700/80 transition-colors"
+          className="ml-auto text-center text-white rounded-xl p-3 text-sm font-medium bg-teal-600/80 hover:bg-teal-700/80 transition-colors"
         >
           {t('task.completed')}
         </Link>

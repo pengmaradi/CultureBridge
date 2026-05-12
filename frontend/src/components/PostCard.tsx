@@ -4,10 +4,12 @@ import { addComment, deleteComment, deleteMedia, reportContent } from '@/api/com
 import i18n from '@/i18n';
 import MediaDisplay from '@/components/MediaDisplay.tsx';
 import { FaPhotoVideo } from 'react-icons/fa';
+import { PiPaperclip } from 'react-icons/pi';
 import MediaUploader from '@/components/MediaUploader.tsx';
 import { TiDelete } from 'react-icons/ti';
 import { MdOutlineReportProblem } from 'react-icons/md';
 import { LuMessageCircleReply } from 'react-icons/lu';
+import { BsChatDots } from 'react-icons/bs';
 
 const LEVEL_COLORS = [
   '', 'bg-blue-100 text-blue-700', 'bg-teal-100 text-teal-700',
@@ -40,7 +42,7 @@ export default function PostCard({ post, username, onLike, onComment }: {
 
   return (
     <div
-      className="bg-white/50 dark:bg-gray-800/60 rounded-2xl border border-gray-200 dark:border-gray-700 overflow-hidden">
+      className="bg-white/20 dark:bg-gray-800/60 rounded-2xl border border-gray-200 dark:border-gray-700 overflow-hidden">
 
       {/* Post header */}
       <div className="p-5">
@@ -57,7 +59,7 @@ export default function PostCard({ post, username, onLike, onComment }: {
         <h2 className="font-medium text-gray-900 dark:text-white mb-1">
           {post.title}
         </h2>
-        <p className="text-sm text-gray-500 dark:text-gray-400">
+        <p className="text-sm text-gray-800 dark:text-gray-400">
           {post.description}
         </p>
 
@@ -76,6 +78,7 @@ export default function PostCard({ post, username, onLike, onComment }: {
             }
           }}
         />
+
       </div>
 
       {/* Actions */}
@@ -87,7 +90,7 @@ export default function PostCard({ post, username, onLike, onComment }: {
             onLike(e);
           }}
           className={`flex items-center gap-1.5 text-sm transition-colors ${
-            post.liked ? 'text-red-500' : 'text-gray-400 hover:text-red-400'
+            post.liked ? 'text-red-500' : 'hover:text-red-400'
           }`}
         >
           <span>{post.liked ? '❤️' : '🤍'}</span>
@@ -96,24 +99,25 @@ export default function PostCard({ post, username, onLike, onComment }: {
 
         <button
           onClick={() => setShowComments(!showComments)}
-          className="flex items-center gap-1.5 text-sm text-gray-400 hover:text-blue-500 transition-colors"
+          className="flex items-center gap-1.5 text-sm hover:text-blue-500 transition-colors"
         >
-          <span>💬</span>
+          <span><BsChatDots /></span>
           <span>{post.comments_count}</span>
         </button>
 
         {post.is_participant && (
           <button
             onClick={() => setShowUploader(!showUploader)}
-            className="flex items-center gap-1.5 text-sm text-gray-400 hover:text-green-500 transition-colors ml-auto"
+            className="flex items-center gap-1.5 text-sm hover:text-sky-500 transition-colors ml-auto"
           >
-            <span>📎</span>
+            <span className="text-md"><PiPaperclip /></span>
             <span className="text-xs"><FaPhotoVideo size={20} /></span>
           </button>
         )}
       </div>
 
       {/* Media uploader */}
+
       {showUploader && (
         <div className="px-5 pb-4">
           <MediaUploader
@@ -142,7 +146,7 @@ export default function PostCard({ post, username, onLike, onComment }: {
                       {comment.author[0]}
                     </div>
                     <div
-                      className="flex-1 bg-gray-50 dark:bg-gray-700/50 rounded-xl px-3 py-2 flex items-start justify-between gap-2">
+                      className="flex-1 bg-gray-50/40 dark:bg-gray-700/50 rounded-xl px-3 py-2 flex items-start justify-between gap-2">
                       <div className="author">
                         <span
                           className="text-xs font-medium text-gray-500 dark:text-gray-400 mr-2">
@@ -158,7 +162,7 @@ export default function PostCard({ post, username, onLike, onComment }: {
                             await deleteComment(comment.id);
                             onComment();
                           }}
-                          className="text-gray-300 hover:text-red-400 transition-colors text-base leading-none flex-shrink-0"
+                          className="hover:text-red-400 transition-colors text-base leading-none flex-shrink-0"
                         >
                           <TiDelete size={20}/>
                           <span className="sr-only">×</span>
@@ -199,7 +203,7 @@ export default function PostCard({ post, username, onLike, onComment }: {
                             {reply.author[0]}
                           </div>
                           <div
-                            className="flex-1 bg-gray-50 dark:bg-gray-700/50 rounded-xl px-3 py-2 flex items-start justify-between gap-2">
+                            className="flex-1 bg-gray-50/30 dark:bg-gray-700/50 rounded-xl px-3 py-2 flex items-start justify-between gap-2">
                             <div>
                               <span
                                 className="text-xs font-medium text-gray-500 dark:text-gray-400 mr-2">
@@ -215,7 +219,7 @@ export default function PostCard({ post, username, onLike, onComment }: {
                                   await deleteComment(reply.id);
                                   onComment();
                                 }}
-                                className="text-gray-300 hover:text-red-400 transition-colors text-base leading-none flex-shrink-0"
+                                className="text-gray-600 dark:text-gray-300 hover:text-red-400 transition-colors text-base leading-none flex-shrink-0"
                               >
                                 <TiDelete size={20}/>
                                 <span className="sr-only">×</span>
@@ -230,7 +234,7 @@ export default function PostCard({ post, username, onLike, onComment }: {
                   {/* Reply button */}
                   <button
                     onClick={() => setReplyTo({ id: comment.id, author: comment.author })}
-                    className="text-xs text-gray-400 hover:text-blue-500 ml-auto my-1 mr-4 transition-colors"
+                    className="text-xs hover:text-blue-500 ml-auto my-2 mr-4 transition-colors"
                   ><LuMessageCircleReply size={'15'}/><span className="sr-only">Reply</span>
                   </button>
                 </div>
@@ -265,7 +269,7 @@ export default function PostCard({ post, username, onLike, onComment }: {
                 onKeyDown={e => e.key === 'Enter' && handleComment()}
                 placeholder={replyTo ? `Reply to ${replyTo.author}...` : 'Add a comment...'}
                 maxLength={500}
-                className="flex-1 bg-gray-50 dark:bg-gray-700 border border-gray-200 dark:border-gray-600 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 text-gray-900 dark:text-white placeholder-gray-400"
+                className="flex-1 bg-gray-50/80 dark:bg-gray-700 border border-gray-200 dark:border-gray-600 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 text-gray-900 dark:text-white placeholder-gray-400"
               />
               <button
                 onClick={handleComment}

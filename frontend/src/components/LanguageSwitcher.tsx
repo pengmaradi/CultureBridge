@@ -13,14 +13,16 @@ export default function LanguageSwitcher() {
 
         <button
           key={code}
+          type="button"
           onClick={() => i18n.changeLanguage(code)}
-          className={`${
+          title={name}
+          className={`cursor-pointer ${
             i18n.language === code
               ? 'active'
               : 'normal'
           }`}
         >
-          {name}
+          {code.toUpperCase()}
         </button>
       ))}
     </div>

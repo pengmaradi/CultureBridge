@@ -182,7 +182,7 @@ export default function RegisterPage() {
 
             <p className="mt-4 text-center text-sm">
               {t('auth.hasAccount')}{' '}
-              <Link to="/login" className="text-sky-600 hover:underline">{t('auth.login')}</Link>
+              <Link to="/login" className="text-sky-800 dark:text-sky-600 hover:underline">{t('auth.login')}</Link>
             </p>
           </div>
         </div>
