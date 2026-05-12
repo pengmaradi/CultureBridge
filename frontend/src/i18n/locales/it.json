@@ -119,7 +119,10 @@
             "toolbar": "Customize Toolbar…",
             "task": "I miei compiti",
             "report": "Segnalazione inviata. Grazie!",
-            "report_reason": "Base per la fusione:"
+            "report_reason": "Base per la fusione:",
+            "noresult": "Nessun risultato trovato.",
+            "clear": "Cancella filtri",
+            "report": "Report"
         }
     }
 }

@@ -119,7 +119,10 @@
             "toolbar": "Customize Toolbar…",
             "task": "Meine Aufgaben",
             "report": "Bericht eingereicht. Vielen Dank!",
-            "report_reason": "Grund für die Meldung:"
+            "report_reason": "Grund für die Meldung:",
+            "noresult": "Keine Ergebnisse gefunden.",
+            "clear": "Filter löschen",
+            "report": "Bericht"
         }
     }
 }

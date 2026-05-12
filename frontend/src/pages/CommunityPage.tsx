@@ -126,18 +126,19 @@ export default function CommunityPage() {
         <div
           className="text-center py-16 bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700">
           <p className="text-sm">
-            {search || mineOnly || level ? 'No results found.' : 'No completed tasks yet.'}
+            {search || mineOnly || level ?  t('community.noresult') : t('community.notask')}
           </p>
           {(search || mineOnly || level) && (
             <button
+              type="button"
               onClick={() => {
                 handleSetMineOnly(false);
                 handleSetLevel(undefined);
                 setSearch('');
               }}
-              className="text-xs text-blue-500 hover:underline mt-2"
+              className="text-xs text-blue-500 hover:underline mt-2 cursor-pointer"
             ><FcClearFilters size={20} />
-              <span className="sr-only">Clear filters</span>
+              <span className="sr-only">{t('community.clear')}</span>
             </button>
           )}
         </div>

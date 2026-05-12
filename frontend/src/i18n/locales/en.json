@@ -119,7 +119,10 @@
             "toolbar": "Customize Toolbar…",
             "task": "My tasks",
             "report": "Report submitted. Thank you!",
-            "report_reason": "Report reasen:"
+            "report_reason": "Report reasen:",
+            "noresult": "No results found.",
+            "clear": "Clear filters",
+            "report": "Report"
         }
     }
 }

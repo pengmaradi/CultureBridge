@@ -53,7 +53,7 @@ const SearchBox = memo(({
       <div className="flex items-center gap-2 flex-wrap">
         <button
           onClick={() => setMineOnly(!mineOnly)}
-          className={`flex gap-2 text-xs px-3 py-1.5 rounded-lg font-medium transition-colors shadow-xl ${
+          className={`flex gap-2 text-xs px-3 py-1.5 rounded-lg font-medium transition-colors cursor-pointer shadow-xl ${
             mineOnly
               ? 'bg-teal-600 text-white'
               : 'bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-600'
@@ -72,7 +72,7 @@ const SearchBox = memo(({
           <button
             key={l}
             onClick={() => setLevel(level === l ? undefined : l)}
-            className={`text-xs px-3 py-1.5 rounded-lg font-medium transition-colors shadow-xl ${
+            className={`text-xs px-3 py-1.5 rounded-lg font-medium transition-colors cursor-pointer shadow-xl ${
               level === l
                 ? 'bg-teal-600 text-white'
                 : 'bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-600'
@@ -84,12 +84,13 @@ const SearchBox = memo(({
 
         {(mineOnly || level || search) && (
           <button
+            type="button"
             onClick={() => {
               setMineOnly(false);
               setLevel(undefined);
               setSearch('');
             }}
-            className="text-xs text-red-400 hover:text-red-600 transition-colors ml-auto"
+            className="text-xs text-red-400 hover:text-red-600 transition-colors ml-auto cursor-pointer"
           >
             <FcClearFilters size={20} />
             <span className="sr-only">Clear filters</span>

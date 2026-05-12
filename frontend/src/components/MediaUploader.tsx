@@ -69,8 +69,8 @@ export default function MediaUploader({ postId, onUpload }: Props) {
   };
 
   return (
-    <div className="border border-gray-200 dark:border-gray-700 rounded-xl p-4 mt-3">
-      <p className="text-xs font-medium text-gray-500 dark:text-gray-400 mb-3">
+    <div className="flex flex-col border border-gray-200 dark:border-gray-700 rounded-xl p-4 mt-3">
+      <p className="text-xs font-medium dark:text-gray-400 mb-3">
         Share a photo or video
       </p>
 
@@ -78,11 +78,12 @@ export default function MediaUploader({ postId, onUpload }: Props) {
       <div className="flex gap-2 mb-3">
         {(['photo', 'youtube'] as const).map(t => (
           <button
+            type="button"
             key={t}
             onClick={() => setTab(t)}
-            className={`text-xs px-3 py-1.5 rounded-lg font-medium transition-colors ${
+            className={`text-xs px-3 py-1.5 rounded-lg font-medium transition-colors cursor-pointer ${
               tab === t
-                ? 'bg-blue-600 text-white'
+                ? 'bg-teal-600 text-white'
                 : 'bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300'
             }`}
           >
@@ -115,7 +116,7 @@ export default function MediaUploader({ postId, onUpload }: Props) {
               onClick={() => fileRef.current?.click()}
               className="border-2 border-dashed border-gray-300 dark:border-gray-600 rounded-lg h-24 flex items-center justify-center cursor-pointer hover:border-blue-400 transition-colors mb-3"
             >
-              <p className="text-sm text-gray-400">Click to select image</p>
+              <p className="text-sm">Click to select image</p>
             </div>
           )}
           <input
@@ -132,17 +133,17 @@ export default function MediaUploader({ postId, onUpload }: Props) {
           value={ytUrl}
           onChange={e => setYtUrl(e.target.value)}
           placeholder="https://youtube.com/watch?v=..."
-          className="w-full border border-gray-200 dark:border-gray-600 rounded-lg px-3 py-2 text-sm bg-transparent text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 mb-3"
+          className="w-full border border-gray-200 dark:border-gray-600 rounded-lg px-3 py-2 text-sm bg-transparent text-gray-900 dark:text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500 mb-3"
         />
       )}
-
       <input
         type="text"
+        name="caption"
         value={caption}
         onChange={e => setCaption(e.target.value)}
         placeholder="Add a caption... (optional)"
         maxLength={200}
-        className="w-full border border-gray-200 dark:border-gray-600 rounded-lg px-3 py-2 text-sm bg-transparent text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 mb-3"
+        className="w-full border border-gray-200 dark:border-gray-600 rounded-lg px-3 py-2 text-sm bg-transparent text-gray-900 dark:text-white placeholder-gray-600 focus:outline-none focus:ring-2 focus:ring-blue-500 mb-3"
       />
 
       {error && (
@@ -150,9 +151,10 @@ export default function MediaUploader({ postId, onUpload }: Props) {
       )}
 
       <button
+        type="submit"
         onClick={handleSubmit}
         disabled={uploading}
-        className="w-full bg-blue-600 text-white rounded-lg py-2 text-sm font-medium hover:bg-blue-700 disabled:opacity-50 transition-colors"
+        className="ml-auto text-white rounded-lg px-3 py-2 text-sm font-medium bg-teal-600 hover:bg-teal-700 disabled:opacity-50 transition-colors shadow-xl"
       >
         {uploading ? 'Uploading...' : 'Share'}
       </button>

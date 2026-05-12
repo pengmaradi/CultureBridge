@@ -134,3 +134,9 @@ export interface AuthState {
   setLanguage: (lang: string) => void
   logout: () => void
 }
+
+/**
+ * Post
+ */
+
+export type ReplyToType = { id: number; author: string } | null;

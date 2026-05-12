@@ -119,7 +119,10 @@
             "toolbar": "Customize Toolbar…",
             "task": "Mes tâches",
             "report": "Rapport envoyé. Merci !",
-            "report_reason": "Point pour la fusion:"
+            "report_reason": "Point pour la fusion:",
+            "noresult": "Aucun résultat trouvé.",
+            "clear": "Effacer les filtres",
+            "report": "Signaler"
         }
     }
 }
