@@ -5,7 +5,9 @@ from rest_framework import status
 from .matcher import find_matches, create_pair
 from .models import UserPair
 from .serializers import UserPairSerializer, MatchCandidateSerializer
+import logging
 
+logger = logging.getLogger(__name__)
 
 class MatchListView(APIView):
     """返回当前用户的匹配候选列表"""
@@ -54,8 +56,18 @@ class AcceptMatchView(APIView):
             return Response({"error": "username required"}, status=400)
         try:
             from django.contrib.auth.models import User
+            from tasks.tasks import generate_first_task
+
             partner = User.objects.get(username=username)
             pair, created = create_pair(request.user, partner)
+            if created:
+                try:
+                    generate_first_task.apply_async(args=[pair.id])
+                    logger.info(f"AcceptMatchView: Task queued for pair {pair.id}")
+                except Exception as e:
+                    logger.error(f"AcceptMatchView: Celery delay failed: {e}, running sync")
+                    generate_first_task(pair.id)
+
             return Response({
                 "pair_id": pair.id,
                 "partner": partner.username,
