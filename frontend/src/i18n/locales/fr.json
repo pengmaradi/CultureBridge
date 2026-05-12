@@ -110,7 +110,14 @@
             "enterEamil": "Entrez votre email et nous vous enverrons un lien de réinitialisation.",
             "sending": "Envoi en cours...",
             "send": "Envoyer le lien de réinitialisation",
-            "backToLogin": "Retour à la connexion"
+            "backToLogin": "Retour à la connexion",
+            "resetpass": "Réinitialiser le mot de passe",
+            "yourNewPass": "Saisissez votre nouveau mot de passe ci-dessous.",
+            "newpass": "Nouveau mot de passe",
+            "resetting": "Réinitialisation en cours...",
+            "expired": "Échec de la réinitialisation. Le lien a peut-être expiré.",
+            "notMatch": "Les mots de passe ne correspondent pas.",
+            "resetSuccessful": "Réinitialisation du mot de passe réussie. Veuillez vous connecter."
         },
         "community": {
             "bord": "Conseil communautaire",

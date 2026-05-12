@@ -103,14 +103,21 @@
             "dismiss": "Chiudi"
         },
         "reset": {
-          "wrong": "Qualcosa è andato storto. Per favore riprova.",
-          "checkMail": "Controlla la tua email",
-          "receive": "Se questa email è registrata, riceverai un link di ripristino presto",
-          "forget": "Ha dimenticato la password?",
-          "enterEamil": "Inserisci la tua email e ti invieremo un link di ripristino.",
-          "sending": "Inviando...",
-          "send": "Invia il link di ripristino",
-          "backToLogin": "Torna al login"
+            "wrong": "Qualcosa è andato storto. Per favore riprova.",
+            "checkMail": "Controlla la tua email",
+            "receive": "Se questa email è registrata, riceverai un link di ripristino presto",
+            "forget": "Ha dimenticato la password?",
+            "enterEamil": "Inserisci la tua email e ti invieremo un link di ripristino.",
+            "sending": "Inviando...",
+            "send": "Invia il link di ripristino",
+            "backToLogin": "Torna al login",
+            "resetpass": "Reimposta la password",
+            "yourNewPass": "Inserisci la tua nuova password qui sotto.",
+            "newpass": "Nuova password",
+            "resetting": "Reimpostazione in corso...",
+            "expired": "Reimpostazione non riuscita. Il link potrebbe essere scaduto.",
+            "notMatch": "Le password non corrispondono",
+            "resetSuccessful": "Password reimpostata correttamente. Effettua il login."
         },
         "community": {
             "bord": "Consiglio di quartiere",

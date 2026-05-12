@@ -110,7 +110,14 @@
             "enterEamil": "Geben Sie Ihre E-Mail ein, und wir senden Ihnen einen Link zum Zurücksetzen.",
             "sending": "Wird gesendet...",
             "send": "Link zum Zurücksetzen senden",
-            "backToLogin": "Zurück zum Login"
+            "backToLogin": "Zurück zum Login",
+            "resetpass": "Passwort zurücksetzen",
+            "yourNewPass": "Geben Sie unten Ihr neues Passwort ein.",
+            "newpass": "Neues Passwort",
+            "resetting": "Zurücksetzen...",
+            "expired": "Zurücksetzen fehlgeschlagen. Der Link ist möglicherweise abgelaufen.",
+            "notMatch": "Passwörter stimmen nicht überein",
+            "resetSuccessful": "Passwort erfolgreich zurückgesetzt. Bitte melden Sie sich an."
         },
         "community": {
             "bord": "Bürgerforum",

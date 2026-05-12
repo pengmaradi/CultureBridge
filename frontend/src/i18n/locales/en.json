@@ -110,7 +110,14 @@
             "enterEamil": "Enter your email and we'll send you a reset link.",
             "sending": "Sending...",
             "send": "Send reset link",
-            "backToLogin": "Back to login"
+            "backToLogin": "Back to login",
+            "resetpass": "Reset password",
+            "yourNewPass": "Enter your new password below.",
+            "newpass": "New password",
+            "resetting": "Resetting...",
+            "expired": "Reset failed. Link may have expired.",
+            "notMatch": "Passwords do not match",
+            "resetSuccessful": "Password reset successful. Please log in."
         },
         "community": {
             "bord": "Community board",
