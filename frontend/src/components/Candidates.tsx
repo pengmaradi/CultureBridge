@@ -69,7 +69,7 @@ const Candidates = ({ accepting, candidates, handleAccept }: CandidatesProps) =>
           <button
             onClick={() => handleAccept(c.username)}
             disabled={accepting === c.username}
-            className="text-white rounded-xl p-2.5 ml-auto text-sm font-medium bg-teal-600 hover:bg-teal-700 disabled:opacity-50 transition-colors"
+            className="text-white rounded-xl p-2.5 ml-auto text-sm font-medium bg-teal-600 hover:bg-teal-700 disabled:opacity-50 transition-colors cursor-pointer"
           >
             {accepting === c.username ? t('matches.connecting') : t('matches.startExchange')}
           </button>

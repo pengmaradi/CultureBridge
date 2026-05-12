@@ -91,15 +91,16 @@ export default function FeedbackPage() {
 
             {/* Comment */}
             <div>
-              <label className="block text-sm font-medium mb-1">
+              <label className="block text-sm font-medium mb-1" htmlFor="comment">
                 {t('feedback.comment')} <span className="font-normal">{t('feedback.optional')}</span>
               </label>
               <textarea
+                id="comment"
                 value={comment}
                 onChange={e => setComment(e.target.value)}
                 rows={3}
                 placeholder={t('feedback.placeholder')}
-                className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 resize-none"
+                className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm placeholder-gray-200 dark:placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 resize-none"
               />
             </div>
 
