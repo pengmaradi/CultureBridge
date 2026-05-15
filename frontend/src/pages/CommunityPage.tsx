@@ -6,7 +6,7 @@ import { FcClearFilters } from 'react-icons/fc';
 import type { Post } from '@/utils/types';
 import i18n from '@/i18n';
 import Loading from '@/components/Loading';
-import PostCard from '@/components/PostCard.tsx';
+import PostCard from '@/components/PostCard';
 import SearchBox from '@/components/SearchBox';
 
 
