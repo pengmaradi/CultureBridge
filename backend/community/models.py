@@ -18,6 +18,7 @@ class TaskPost(models.Model):
 
     class Meta:
         ordering = ["-created_at"]
+        app_label = "community"
 
     def __str__(self):
         return f"Post: {self.task}"
@@ -64,6 +65,8 @@ class TaskMedia(models.Model):
 
     class Meta:
         ordering = ["created_at"]
+        app_label = "community"
+        app_label = "community"
 
     def youtube_embed_url(self):
         """把 YouTube URL 转成 embed URL"""
@@ -89,6 +92,7 @@ class TaskLike(models.Model):
 
     class Meta:
         unique_together = ("post", "user")
+        app_label = "community"
 
 
 class Comment(models.Model):
@@ -137,6 +141,9 @@ class UserBan(models.Model):
     reason     = models.TextField()
     banned_by  = models.CharField(max_length=20, default="ai")  # "ai" or "admin"
     created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        app_label = "community"
 
     def __str__(self):
         return f"Banned: {self.user.username} ({self.banned_by})"

@@ -60,6 +60,7 @@ class UserProfile(models.Model):
 
     class Meta:
         verbose_name = "User Profile"
+        app_label = "users"
 
     def __str__(self):
         return f"{self.user.username} ({self.native_language} → {self.learning_language})"
