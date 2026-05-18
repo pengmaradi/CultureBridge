@@ -1,6 +1,7 @@
 # 🌉 KulturBrück
 
 > Connecting people through culture, language, and shared experiences.
+
 ---
 
 ## 🌟 What is KulturBrück?
@@ -9,10 +10,11 @@
 
 It enables users to:
 
-* 🌍 Find cultural partners
-* 🗣 Practice languages in real scenarios
-* 🤝 Collaborate through structured tasks
-* 🤖 Get AI-powered assistance
+It enables users to:
+* 🌍 **Find cultural partners** based on smart criteria.
+* 🗣 **Practice languages** in real-world scenarios.
+* 🤝 **Collaborate** through guided, structured tasks.
+* 🤖 **Get AI-powered assistance** during communication.
 
 ---
 
@@ -27,102 +29,106 @@ It enables users to:
 ### ✅ Solution
 
 KulturBrück introduces:
-
-* Smart **matching system**
-* Guided **task-based interaction**
-* AI-powered **communication support**
-
----
-
-## 👥 User Experience
-
-```mermaid
-flowchart LR
-    User --> Register
-    Register --> Match
-    Match --> Partner
-    Partner --> Task
-    Task --> Progress
-    Progress --> LevelUp
-```
+* A **Smart Matching System** to pair compatible learners.
+* **Task-Based Interaction** providing structured milestones.
+* **AI-Powered Support** for instant translation, explanation, and ice-breaking.
 
 ---
 
 ## ✨ Core Features
 
-### 🔗 Smart Matching
-
-* Match users by language, interests, and goals
-
-### 📋 Task-Based Interaction
-
-* Structured collaboration (not just chatting)
-
-### 🤖 AI Assistance
-
-* Powered by Ollama
-* Translation, explanation, conversation help
-
-### 🧩 Dynamic CMS (Wagtail)
-
-* Modern backend UI
-* Admin-controlled pages
+* **🔗 Smart Matching**: Automatically pair users by native/target languages, locations, and personal interests.
+* **📋 Task-Based Collaboration**: Instead of standard endless chatting, users complete structured, meaningful tasks together.
+* **🤖 Local AI Assistance**: Powered by Ollama (`llama3.2`), offering translation, contextual explanations, and conversation cues without external API costs.
+* **🧩 Dynamic CMS Backend**: Integrated with Wagtail (Django), allowing administrators to seamlessly manage users, content, and system configurations.
 
 ---
 
-## ⚡ Installation
+## 🚀 Tech Stack
 
-| Follow these steps to set up and run the project locally.
+| Layer                         | Technologies                              |
+|:------------------------------|:------------------------------------------|
+| **Frontend**                  | React, TypeScript, Vite, Tailwind CSS     |
+| **Backend**                   | Wagtail CMS (Django)                      |
+| **Asynchronous Architecture** | Celery, Redis                             |
+| **Database**                  | PostgreSQL                                |
+| **Local AI Engine**           | Ollama                                    |
+| **DevOps / Environment**      | Docker, DDEV                              |
+
+---
+
+## ⚡ Quick Start & Installation
+
+ Follow these steps to set up and run the project locally.
 
 ### 1. Environment Configuration
 
-> Create your environment file by copying the example template. This `.env` file is shared by both the DDEV containers and the frontend:
+Create your local environment file by copying the template. This `.env` file is utilized by both the DDEV containers and the frontend:
 
- `cp backend/.env.example backend/.env`
+ ```bash
+ cp backend/.env.example backend/.env
+ ```
 
-> Note: When `NODE_ENV=production`, the frontend will automatically build static files into the public folder.
+> 💡 Pro Tip: When NODE_ENV=production, the frontend automatically builds static production assets directly into the public folder.
 
-### 2. Start the ProjectConfigure
+### 2. Start the Application
 
  `ddev start`
 
-> Make sure the JavaScript modules folder node_modules exists in the frontend. If it doesn't or if dependencies aren't loading properly, run `ddev restart`.
+> Note: Ensure the `node_modules` folder exists in your frontend workspace. If dependencies fail to load or the container behaves unexpectedly, run `ddev restart`.
 
-### 3. Setup Local LLM Models `ddev ollama list`
+> ⚠️ Troubleshooting Frontend 502 Bad Gateway::
+> If the frontend returns a 502 Bad Gateway error, start the frontend service manually:
+> `ddev exec ./frontend-start.sh`
 
-> If llama3.2 is missing, pull and run the model in Docker by executing:
 
-> `ddev ollama run llama3.2:latest`
+### 3. Setup Local LLM Models
 
-> Expected output for ddev ollama list:
-
+Verify that the required local AI models are loaded within your environment:
+```bash
+ddev ollama list
 ```
+> If llama3.2 or the embedding models are missing, pull them into the Docker container by running:
+
+```bash
+ddev ollama run llama3.2:latest
+ddev ollama run nomic-embed-text:latest
+```
+
+> Expected verification output:
+
+```code
 ddev ollama list
 NAME                       ID              SIZE      MODIFIED
-llama3.2:latest            a80c4f17acd5    2.0 GB    9 minutes ago
-nomic-embed-text:latest    0a109f422b47    274 MB    9 minutes ago
+llama3.2:latest            a80c4f17acd5    2.0 GB    n minutes ago
+nomic-embed-text:latest    0a109f422b47    274 MB    n minutes ago
 ```
 
 ### 4. Create Admin User
 
-> Initialize a Django/Wagtail superuser account for backend access:
+Initialize a Django/Wagtail superuser account to access the administration panel:
 
-`ddev run-python manage.py createsuperuser`
+```bash
+ddev run-python manage.py createsuperuser
+```
 
-### 5. Access the Application:
+### 5. Application Access Entrypoints
 
-Once everything is up and running, you can access the project via the following links:
-  > Backend: [Wagtail CMS Admin](https://cultural-bridge.ch/admin/)
+Once all containers are successfully running, access the project via:
 
-  > Frontend: [Application Homepage](https://cultural-bridge.io/)
+  > ⚙️ Backend Admin (Wagtail CMS): [https://cultural-bridge.ch/admin/](https://cultural-bridge.ch/admin/)
 
-  > Testing Docs: [Backend Test Guide](backend/test.md)
+  > 🖥️ Frontend App: [https://cultural-bridge.io](https://cultural-bridge.io/)
+
+  > 🔐 Testing & API Docs: [Backend Test Guide](backend/test.md)
 
 ---
 
 ## 🏗️ Architecture
 
-### System Overview: [backend](backend/diagram.md), [frontend](frontend/diagram.md)
+### System Overview
+
+For granular breakdowns, see: [backend architecture](backend/diagram.md), [frontend architecture](frontend/diagram.md)
 
 ```mermaid
 flowchart LR
@@ -193,34 +199,25 @@ erDiagram
 
 ---
 
-## 🚀 Tech Stack
+## 👥 User Experience
 
-### Backend
+```mermaid
+flowchart LR
+    User --> Register
+    Register --> Match
+    Match --> Partner
+    Partner --> Task
+    Task --> Progress
+    Progress --> LevelUp
+```
 
-* Wagtail CMS (Django)
-* Celery
-* PostgreSQL
-* Redis
-* Ollama (AI)
-
-### Frontend
-
-* React
-* TypeScript
-* Vite
-* tailwindcss
-
-### DevOps
-
-* Docker
-* DDEV
 ---
 
 ## 🤖 AI Integration (Ollama)
 
 ```bash
-curl http://host.docker.internal:11434/api/generate -d '{
-  "model": "llama3",
+ddev exec curl http://ollama:11434/api/generate -d '{
+  "model": "llama3.2",
   "prompt": "Explain cultural exchange",
   "stream": false
 }'
@@ -228,43 +225,36 @@ curl http://host.docker.internal:11434/api/generate -d '{
 
 ---
 
-## 🌍 Internationalization
+## 🌍 Internationalization (i18n)
 
-* Django i18n support
-* Multi-language ready
-* Easily extendable
-
----
-
-## 🧪 Testing in frontend container
-
-```bash
-docker exec -it ddev-ffhs-django-react-frontend bash
-npm test
-```
+* Full runtime localization utilizing Django's native i18n framework.
+* Multi-language middleware pre-configured for global scale.
+* Extensible locale dictionaries located in the backend translation schemas.
 
 ---
+
 
 ## 🤝 Contributing
 
-PRs are welcome!
+Contributions make the open-source community an amazing place to learn, inspire, and create.
 
-1. Fork
-2. Create branch
-3. Commit
-4. Push
-5. Open PR
+1. Fork the Project.
+2. Create your Feature Branch (git checkout -b feature/AmazingFeature).
+3. Commit your Changes (git commit -m 'Add some AmazingFeature').
+4. Push to the Branch (git push origin feature/AmazingFeature).
+5. Open a Pull Request.
 
 ---
 
 ## 📄 License
 
-[MIT License](LICENSE.txt)
+Distributed under the MIT License. See [LICENSE.txt](LICENSE.txt) for more information.
+
 
 ---
 
 ## ✉️ Contact
 
-* Xiaoling Peng
-* [https://github.com/pengmaradi](https://github.com/pengmaradi)
-* [pengmaradi@gmail.com](mailto:pengmaradi@gmail.com)
+* Maintainer: Xiaoling Peng
+* GitHub: [@pengmaradi](https://github.com/pengmaradi)
+* Email: [pengmaradi@gmail.com](mailto:pengmaradi@gmail.com)

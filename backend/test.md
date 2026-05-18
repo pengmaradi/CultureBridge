@@ -20,11 +20,65 @@ Launch your browser to inspect outgoing emails captured by Mailpit:
 
 `ddev mailpit`
 
-### Database Inspection
+## 2. Database Inspection
 
 Connect to PostgreSQL, Run the psql client inside the database container:
 
 `ddev psql`
+
+
+Query Active User Pairs
+
+Run a quick query via DDEV to check the matching status and active tasks for a specific user (e.g., lena):
+
+```bash
+ddev exec "psql -U db -d db -c \
+      \"SELECT p.id, u_a.username, u_b.username as partner, \
+      p.level, p.score, t.status \
+      FROM matching_userpair p \
+      JOIN auth_user u_a ON u_a.id = p.user_a_id \
+      JOIN auth_user u_b ON u_b.id = p.user_b_id \
+      LEFT JOIN tasks_task t ON t.pair_id = p.id AND t.status = 'active' \
+      WHERE u_a.username = 'lena' OR u_b.username = 'lena';\""
+```
+
+## 3. API Examples & Testing
+
+### User Registration
+
+```bash
+curl -s -X POST https://cultural-bridge.ch/api/v2/users/register/ \
+      -H "Content-Type: application/json" \
+      -d '{
+        "username": "lena",
+        "email": "lena@example.com",
+        "password": "Test1234!",
+        "password2": "Test1234!",
+        "native_language": "de",
+        "city": "Bern",
+        "canton": "BE",
+        "interests": "hiking,cooking,photography",
+        "skills": "Deutsch"
+      }' | python3 -m json.tool
+```
+
+### Get User JWT Token
+
+```
+TOKEN=$(curl -s -X POST https://cultural-bridge.ch/api/v2/users/login/ \
+  -H "Content-Type: application/json" \
+  -d '{"username":"anne","password":"Test1234!"}' \
+| jq -r .access)
+echo $TOKEN
+```
+
+### Request Password Reset
+
+```
+curl -s -X POST https://cultural-bridge.ch/api/v2/users/password-reset/ \
+-H "Content-Type: application/json" \
+-d '{"email":"lena@example.com"}' | python3 -m json.tool
+```
 
 ### Flower (Celery Monitoring)
 
@@ -46,70 +100,7 @@ Monitor Celery worker tasks and logs:
 
 ---
 
-## API Examples & Testing
-
-Query Active User Pairs (Example)
-
-Run a quick query via DDEV to check the matching status and active tasks for a specific user (e.g., lena):
-
-### User Registration
-
-```bash
-curl -s -X POST https://cultural-bridge.ch/api/v2/users/register/ \
-      -H "Content-Type: application/json" \
-      -d '{
-        "username": "lena",
-        "email": "lena@example.com",
-        "password": "Test1234!",
-        "password2": "Test1234!",
-        "native_language": "de",
-        "city": "Bern",
-        "canton": "BE",
-        "interests": "hiking,cooking,photography",
-        "skills": "Deutsch"
-      }' | python3 -m json.tool
-```
-
----
-
-
-
-```bash
-ddev exec "psql -U db -d db -c \
-      \"SELECT p.id, u_a.username, u_b.username as partner, \
-      p.level, p.score, t.status \
-      FROM matching_userpair p \
-      JOIN auth_user u_a ON u_a.id = p.user_a_id \
-      JOIN auth_user u_b ON u_b.id = p.user_b_id \
-      LEFT JOIN tasks_task t ON t.pair_id = p.id AND t.status = 'active' \
-      WHERE u_a.username = 'lena' OR u_b.username = 'lena';\""
-```
-
----
-
-### Get User JWT Token
-
-```
-TOKEN=$(curl -s -X POST https://cultural-bridge.ch/api/v2/users/login/ \
-  -H "Content-Type: application/json" \
-  -d '{"username":"anne","password":"Test1234!"}' \
-| jq -r .access)
-echo $TOKEN
-```
-
----
-
-### Request Password Reset
-
-```
-curl -s -X POST https://cultural-bridge.ch/api/v2/users/password-reset/ \
--H "Content-Type: application/json" \
--d '{"email":"lena@example.com"}' | python3 -m json.tool
-```
-
----
-
-## Django Backend Unit Tests
+## 4. Django Backend Unit Tests
 
 > A separate test database is used for automated testing,
 > which is isolated from the production and development database.
