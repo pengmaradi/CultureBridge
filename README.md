@@ -72,14 +72,51 @@ flowchart LR
 
 ## ⚡ Installation
 
-1. Create your environment file `cp backend/.env.example backend/.env`, This .env file is used by both the DDEV containers and the frontend.
-2. Configure environment variables: When `NODE_ENV=production`, the frontend will build static files into the public folder.
-3. Start the project with `ddev start`. Make sure the JS modules folder `node_modules` exists in the frontend; otherwise, run `ddev restart`.
-4. Create an admin user `ddev run-python manage.py createsuperuser`
-5. Access the application:
- * [Backend cultural-bridge.ch (Wagtail CMS)](https://cultural-bridge.ch/admin/)
- * [Frontend cultural-bridge.io](https://cultural-bridge.io/)
- * 🔐 [backend test](backend/test.md)
+| Follow these steps to set up and run the project locally.
+
+### 1. Environment Configuration
+
+> Create your environment file by copying the example template. This `.env` file is shared by both the DDEV containers and the frontend:
+
+ `cp backend/.env.example backend/.env`
+
+> Note: When `NODE_ENV=production`, the frontend will automatically build static files into the public folder.
+
+### 2. Start the ProjectConfigure
+
+ `ddev start`
+
+> Make sure the JavaScript modules folder node_modules exists in the frontend. If it doesn't or if dependencies aren't loading properly, run `ddev restart`.
+
+### 3. Setup Local LLM Models `ddev ollama list`
+
+> If llama3.2 is missing, pull and run the model in Docker by executing:
+
+> `ddev ollama run llama3.2:latest`
+
+> Expected output for ddev ollama list:
+
+```
+ddev ollama list
+NAME                       ID              SIZE      MODIFIED
+llama3.2:latest            a80c4f17acd5    2.0 GB    9 minutes ago
+nomic-embed-text:latest    0a109f422b47    274 MB    9 minutes ago
+```
+
+### 4. Create Admin User
+
+> Initialize a Django/Wagtail superuser account for backend access:
+
+`ddev run-python manage.py createsuperuser`
+
+### 5. Access the Application:
+
+Once everything is up and running, you can access the project via the following links:
+  > Backend: [Wagtail CMS Admin](https://cultural-bridge.ch/admin/)
+
+  > Frontend: [Application Homepage](https://cultural-bridge.io/)
+
+  > Testing Docs: [Backend Test Guide](backend/test.md)
 
 ---
 

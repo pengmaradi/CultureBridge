@@ -1,4 +1,58 @@
-### 🔐 API Example
+# Backend Testing & Debugging Guide
+
+> This document provides essential commands for monitoring, database inspection, API testing, and running backend tests in the DDEV development environment.
+
+## 1. Useful DDEV Commands
+
+### Check Project Status
+
+Get a detailed description of the currently running DDEV project:
+
+```bash
+ddev status
+# Shortcut:
+ddev st
+```
+
+### Mailpit (Email Testing)
+
+Launch your browser to inspect outgoing emails captured by Mailpit:
+
+`ddev mailpit`
+
+### Database Inspection
+
+Connect to PostgreSQL, Run the psql client inside the database container:
+
+`ddev psql`
+
+### Flower (Celery Monitoring)
+
+Access the Celery Flower dashboard via your local browser:
+
+* 🌐 URL: [http://127.0.0.1:5555/](http://127.0.0.1:5555/)
+
+### View Application Logs
+
+Stream the main DDEV container logs in real-time:
+
+`ddev logs -f`
+
+### Celery Worker Logs
+
+Monitor Celery worker tasks and logs:
+
+`ddev exec --dir /var/www/html/backend .venv/bin/celery -A app worker -E --loglevel=info`
+
+---
+
+## API Examples & Testing
+
+Query Active User Pairs (Example)
+
+Run a quick query via DDEV to check the matching status and active tasks for a specific user (e.g., lena):
+
+### User Registration
 
 ```bash
 curl -s -X POST https://cultural-bridge.ch/api/v2/users/register/ \
@@ -18,10 +72,12 @@ curl -s -X POST https://cultural-bridge.ch/api/v2/users/register/ \
 
 ---
 
+
+
 ```bash
 ddev exec "psql -U db -d db -c \
       \"SELECT p.id, u_a.username, u_b.username as partner, \
-      p.level, p.score, t.title, t.status \
+      p.level, p.score, t.status \
       FROM matching_userpair p \
       JOIN auth_user u_a ON u_a.id = p.user_a_id \
       JOIN auth_user u_b ON u_b.id = p.user_b_id \
@@ -31,7 +87,7 @@ ddev exec "psql -U db -d db -c \
 
 ---
 
-get a user token
+### Get User JWT Token
 
 ```
 TOKEN=$(curl -s -X POST https://cultural-bridge.ch/api/v2/users/login/ \
@@ -43,22 +99,23 @@ echo $TOKEN
 
 ---
 
-reset password
+### Request Password Reset
 
 ```
 curl -s -X POST https://cultural-bridge.ch/api/v2/users/password-reset/ \
 -H "Content-Type: application/json" \
--d '{"email":"jonas@test.io"}' | python3 -m json.tool
+-d '{"email":"lena@example.com"}' | python3 -m json.tool
 ```
 
 ---
 
-## test
+## Django Backend Unit Tests
 
 > A separate test database is used for automated testing,
 > which is isolated from the production and development database.
 
 * `ddev run-python manage.py test users.tests --verbosity=2`
+
 * `ddev run-python manage.py test users.tests --verbosity=2 --keepdb --failfast`
 
 * `ddev psql -U db -d test_db`
