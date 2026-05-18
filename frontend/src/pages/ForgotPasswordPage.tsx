@@ -10,7 +10,7 @@ export default function ForgotPasswordPage() {
   const [error, setError] = useState('');
   const { t } = useTranslation();
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
     setLoading(true);
     setError('');

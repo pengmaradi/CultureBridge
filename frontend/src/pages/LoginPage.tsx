@@ -18,7 +18,7 @@ export default function LoginPage() {
   const setLanguage = useAuthStore(s => s.setLanguage);
   const { i18n } = useTranslation();
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
     setLoading(true);
     setError('');

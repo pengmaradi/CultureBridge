@@ -19,7 +19,7 @@ export default function FeedbackPage() {
   const [error, setError] = useState('');
 
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (!mood) { setError('Please select a mood.'); return; }
     setLoading(true);

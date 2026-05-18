@@ -51,7 +51,7 @@ export default function RegisterPage() {
       return result;
     }
 
-    const handleSubmit = async (e: React.FormEvent) => {
+    const handleSubmit = async (e: React.SubmitEvent<HTMLFormElement>) => {
       e.preventDefault();
       setLoading(true);
       setError({});
