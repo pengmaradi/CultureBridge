@@ -18,7 +18,7 @@ web_extra_daemons:
     command: "/var/www/html/backend/.venv/bin/python manage.py runserver 0.0.0.0:8000"
     directory: /var/www/html/backend
   - name: celery
-    command: "bash -c 'export DJANGO_SETTINGS_MODULE=app.settings.dev && export REDIS_URL=redis://redis:6379 && export OLLAMA_BASE_URL=http://host.docker.internal:11434 && /var/www/html/backend/.venv/bin/celery -A app worker -E --loglevel=info --autoscale=10,2 -n worker@cultural-bridge'"
+    command: "bash -c 'export DJANGO_SETTINGS_MODULE=app.settings.dev && export REDIS_URL=redis://redis:6379 && export OLLAMA_BASE_URL=http://ollama:11434 && /var/www/html/backend/.venv/bin/celery -A app worker -E --loglevel=info --autoscale=10,2 -n worker@cultural-bridge'"
     directory: /var/www/html/backend
   - name: flower
     command: "/var/www/html/backend/.venv/bin/python -m celery -A app flower --port=5555"
@@ -36,6 +36,7 @@ hooks:
     - exec: "/var/www/html/backend/.venv/bin/python /var/www/html/backend/manage.py compilemessages"
     - exec: "supervisorctl start webextradaemons:celery || true"
     - exec: "supervisorctl start webextradaemons:django || true"
+    - exec-host: "docker exec -d ddev-${DDEV_SITENAME}-ollama sh -c 'until ollama list >/dev/null 2>&1; do sleep 1; done; ollama pull nomic-embed-text && ollama pull llama3.2'"
 
 use_dns_when_possible: true
 corepack_enable: false

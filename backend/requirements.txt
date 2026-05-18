@@ -39,6 +39,7 @@ redis==6.4.0
 # AI
 httpx==0.28.1
 flower==2.0.1
+ollama==0.6.2
 
 # Utils
 PyYAML==6.0.3

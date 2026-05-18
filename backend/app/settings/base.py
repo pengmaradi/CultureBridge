@@ -266,8 +266,9 @@ WAGTAILADMIN_BASE_URL = PROJECT_BACKEND_URL
 # Ollama — Mac 本机
 # Ollama LLM
 # ======================
-OLLAMA_BASE_URL: object = config("OLLAMA_BASE_URL", default="http://localhost:11434")
-OLLAMA_MODEL = config("OLLAMA_MODEL", default="deepseek-coder-v2:16b ")
+OLLAMA_BASE_URL: object = config("OLLAMA_BASE_URL", default="http://ollama:11434")
+OLLAMA_MODEL = config("OLLAMA_MODEL", default="llama3.2:latest")
+OLLAMA_EMBED_MODEL = config("OLLAMA_EMBED_MODEL", default="nomic-embed-text:latest")
 
 CELERY_ACCEPT_CONTENT = ["json"]
 CELERY_TASK_SERIALIZER = "json"

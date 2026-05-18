@@ -1,14 +1,29 @@
-import httpx
-import os
-import json
-import re
-import logging
+import logging, re, json, os, httpx
 from django.db import transaction
+from django.conf import settings
+from ollama import Client
 
 logger = logging.getLogger(__name__)
 
-OLLAMA_BASE_URL = os.environ.get("OLLAMA_BASE_URL", "http://localhost:11434")
-OLLAMA_MODEL    = os.environ.get("OLLAMA_MODEL", "llama3:latest")
+OLLAMA_BASE_URL = getattr(
+    settings,
+    "OLLAMA_BASE_URL",
+    "http://ollama:11434"
+)
+
+OLLAMA_MODEL = getattr(
+    settings,
+    "OLLAMA_MODEL",
+    "llama3.2:latest"
+)
+
+OLLAMA_EMBED_MODEL = getattr(
+    settings,
+    "OLLAMA_EMBED_MODEL",
+    "nomic-embed-text:latest",
+)
+
+client = Client(host=OLLAMA_BASE_URL)
 
 LEVEL_DESCRIPTIONS = {
     1: "online text exchange — send a message, photo or voice note",
@@ -21,35 +36,50 @@ LEVEL_DESCRIPTIONS = {
 
 def generate_task(pair, hint=""):
     """生成任务并保存到数据库，返回 Task 对象"""
+    """
+    Generate task and save to database
+    """
+
     from tasks.models import Task, TaskTranslation
 
     task_data = generate_task_raw_data(pair, hint)
+    task_type = "offline" if pair.level >= 3 else "online"
 
     with transaction.atomic():
         task = Task.objects.create(
-            pair      = pair,
-            task_type = task_data.get("task_type", "online"),
-            level     = pair.level,
-            status    = "active",
+            pair=pair,
+            task_type=task_data.get("task_type", "online"),
+            level=pair.level,
+            status="active",
         )
+
         for lang in ("en", "de", "fr", "it"):
             content = task_data.get(lang)
-            if content and content.get("title"):
+
+            if not content:
+                continue
+
+            if content.get("title"):
                 TaskTranslation.objects.create(
-                    task          = task,
-                    language_code = lang,
-                    title         = content.get("title", ""),
-                    description   = content.get("description", ""),
+                    task=task,
+                    language_code=lang,
+                    title=content.get("title", ""),
+                    description=content.get("description", ""),
                 )
+
         logger.info(
             f"Task {task.id} created for pair {pair.id} "
             f"with {task.translations.count()} translations"
         )
+
         return task
 
 
 def generate_task_raw_data(pair, hint="") -> dict:
     """调用 Ollama 分两步生成多语言任务数据"""
+    """
+    Generate multilingual cultural exchange task
+    """
 
     try:
         profile_a = pair.user_a.profile
@@ -63,6 +93,7 @@ def generate_task_raw_data(pair, hint="") -> dict:
 
     level      = pair.level
     level_desc = LEVEL_DESCRIPTIONS.get(level, "online exchange")
+
     task_type  = "offline" if level >= 3 else "online"
 
     a_native    = profile_a.native_language if profile_a else "en"
@@ -78,39 +109,80 @@ def generate_task_raw_data(pair, hint="") -> dict:
     context_clause = f"Focus: {hint}" if hint else ""
 
     # 第一步：生成英语任务
-    prompt_en = f"""Cultural exchange task for Switzerland platform.
-User A: native={a_native}, learning={a_learning}, interests={a_interests}, city={a_city}
-User B: native={b_native}, learning={b_learning}, interests={b_interests}, city={b_city}
+    prompt_en = f"""
+You are a cultural exchange facilitator.
+Cultural exchange task for Switzerland platform.
+
+Rules:
+- safe and friendly
+- no romance
+- no dating tone
+- max 6 words title
+- max 20 words description
+
+User A:
+native={a_native},
+learning={a_learning},
+interests={a_interests},
+city={a_city}
+
+User B:
+native={b_native},
+learning={b_learning},
+interests={b_interests},
+city={b_city}
+
 Level: {level}/5 — {level_desc}
 task_type: {task_type}
 {context_clause}
 
 Output ONLY this JSON, nothing else. No explanation:
-{{"title": "max 6 words", "description": "one sentence max 20 words"}}"""
+{{"title": "max 6 words", "description": "one sentence max 20 words"}}
+"""
 
+    # =========================
+    # STEP 1: EN generation
+    # =========================
     try:
-        r = httpx.post(
-            f"{OLLAMA_BASE_URL}/api/generate",
-            json={
-                "model":   OLLAMA_MODEL,
-                "prompt":  prompt_en,
-                "stream":  False,
-                "options": {"num_predict": 150, "temperature": 0.7},
+        response = client.generate(
+            model=OLLAMA_MODEL,
+            prompt=prompt_en,
+            format={
+                "type": "object",
+                "properties": {
+                    "title": {"type": "string"},
+                    "description": {"type": "string"},
+                },
+                "required": ["title", "description"],
             },
-            timeout=60,
+            options={
+                "temperature": 0.7,
+                "num_predict": 400,
+            }
         )
-        r.raise_for_status()
-        raw     = r.json()["response"].strip()
+
+        raw = response.get("response", {})
         en_data = _extract_json(raw) or {}
+        if isinstance(en_data, str):
+            import json
+            en_data = json.loads(en_data)
+
         en_title = en_data.get("title", "Cultural Exchange")
-        en_desc  = en_data.get("description", "Share something meaningful with your partner.")
-        logger.info(f"EN task generated: {en_title}")
+        en_desc = en_data.get("description", "Share something meaningful.")
+
+        logger.info(f"EN task generated: {en_title} pair_id={pair.id}")
+
     except Exception as e:
         logger.error(f"EN generation failed: {e}")
         return _fallback_task(task_type)
 
-    # 第二步：翻译成 DE/FR/IT
-    prompt_translate = f"""Translate this cultural exchange task into German, French, and Italian.
+    # =========================
+    # STEP 2: translate in DE/FR/IT
+    # =========================
+    prompt_translate = f"""
+Translate this cultural exchange task into German, French, and Italian.
+
+Keep meaning natural.
 
 Title: "{en_title}"
 Description: "{en_desc}"
@@ -123,19 +195,29 @@ Output ONLY this JSON, nothing else. No explanation:
 }}"""
 
     try:
-        r = httpx.post(
-            f"{OLLAMA_BASE_URL}/api/generate",
-            json={
-                "model":   OLLAMA_MODEL,
-                "prompt":  prompt_translate,
-                "stream":  False,
-                "options": {"num_predict": 400, "temperature": 0.3},
+        response = client.generate(
+            model=OLLAMA_MODEL,
+            prompt=prompt_translate,
+            format={
+                "type": "object",
+                "properties": {
+                    "de": lang_schema(),
+                    "fr": lang_schema(),
+                    "it": lang_schema(),
+                },
+                "required": ["de", "fr", "it"],
             },
-            timeout=60,
+            options={
+                "temperature": 0.2,
+                "num_predict": 400,
+            }
         )
-        r.raise_for_status()
-        raw        = r.json()["response"].strip()
+
+        raw = response.get("response", {})
         trans_data = _extract_json(raw) or {}
+        if isinstance(trans_data, str):
+            trans_data = json.loads(trans_data)
+
         logger.info(f"Translations generated: {list(trans_data.keys())}")
     except Exception as e:
         logger.error(f"Translation failed: {e}")
@@ -148,6 +230,19 @@ Output ONLY this JSON, nothing else. No explanation:
         "de": trans_data.get("de", fallback["de"]),
         "fr": trans_data.get("fr", fallback["fr"]),
         "it": trans_data.get("it", fallback["it"]),
+    }
+
+# =========================
+# Helpers
+# =========================
+def lang_schema():
+    return {
+        "type": "object",
+        "properties": {
+            "title": {"type": "string"},
+            "description": {"type": "string"},
+        },
+        "required": ["title", "description"],
     }
 
 
@@ -189,19 +284,19 @@ def _fallback_task(task_type: str) -> dict:
     return {
         "task_type": task_type,
         "en": {
-            "title":       "Share something from your culture",
+            "title": "Share something from your culture",
             "description": "Send your partner a photo of something typical from your culture and explain it.",
         },
         "de": {
-            "title":       "Teile etwas aus deiner Kultur",
+            "title": "Teile etwas aus deiner Kultur",
             "description": "Schick deinem Partner ein Foto von etwas Typischem aus deiner Kultur und erkläre es.",
         },
         "fr": {
-            "title":       "Partage quelque chose de ta culture",
+            "title": "Partage quelque chose de ta culture",
             "description": "Envoie à ton partenaire une photo de quelque chose de typique de ta culture et explique-le.",
         },
         "it": {
-            "title":       "Condividi qualcosa della tua cultura",
+            "title": "Condividi qualcosa della tua cultura",
             "description": "Manda al tuo partner una foto di qualcosa di tipico della tua cultura e spiegagliela.",
         },
     }

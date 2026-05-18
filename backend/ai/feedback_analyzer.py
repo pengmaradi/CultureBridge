@@ -1,13 +1,27 @@
-import httpx
-import os
-import json
-import logging
+
+import logging, httpx, os, json
+from django.conf import settings
 
 logger = logging.getLogger(__name__)
 
 # 在 Docker 环境中使用 host.docker.internal:11434
-OLLAMA_BASE_URL = os.environ.get("OLLAMA_BASE_URL", "http://localhost:11434")
-OLLAMA_MODEL = os.environ.get("OLLAMA_MODEL", "llama3:latest")
+OLLAMA_BASE_URL = getattr(
+    settings,
+    "OLLAMA_BASE_URL",
+    "http://ollama:11434"
+)
+
+OLLAMA_MODEL = getattr(
+    settings,
+    "OLLAMA_MODEL",
+    "llama3.2:latest"
+)
+
+OLLAMA_EMBED_MODEL = getattr(
+    settings,
+    "OLLAMA_EMBED_MODEL",
+    "nomic-embed-text:latest",
+)
 
 
 def analyze_feedback(task: object, feedbacks: list) -> dict:

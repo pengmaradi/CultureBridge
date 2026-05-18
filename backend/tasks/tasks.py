@@ -19,13 +19,13 @@ def generate_first_task(self, pair_id: int):
 
         # 避免重复生成
         if pair.tasks.filter(status="active").exists():
-            logger.info(f"Task already exists for pair {pair_id}")
+            logger.info(f"generate_first_task already exists for pair {pair_id}")
             return
 
         # AI 生成第一个任务内容
         task = generate_task(pair)
 
-        logger.info(f"Task created: {task}")
+        logger.info(f"generate_first_task created: {task}")
         TaskPost.objects.get_or_create(task=task)
 
         # 发送配对成功邮件 + 新任务邮件
@@ -38,7 +38,7 @@ def generate_first_task(self, pair_id: int):
         # send_new_task_email(pair.user_b, task, pair.user_a.username)
 
         logger.info(
-            f"Task {task.id} generated and saved directly by AI module.")
+            f"generate_first_task {task.id} generated and saved directly by AI module.")
     except Exception as e:
         logger.error(f"generate_first_task failed for pair {pair_id}: {e}")
         raise
@@ -89,7 +89,7 @@ def ensure_all_pairs_have_tasks():
     for pair in pairs:
         active = pair.tasks.filter(status='active').count()
         if active == 0:
-            logger.info(f"Auto-generating task for pair {pair.id}: {pair}")
+            logger.info(f"ensure_all_pairs_have_tasks task for pair {pair.id}: {pair}")
             generate_first_task.delay(pair.id)
             count += 1
 

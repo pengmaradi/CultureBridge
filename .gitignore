@@ -5,6 +5,7 @@ npm-debug.log*
 
 node_modules
 .ddev/ddev-status.json
+.ddev/redis/redis.conf
 *.local
 
 # Editor directories and files

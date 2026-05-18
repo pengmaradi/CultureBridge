@@ -4,5 +4,11 @@
 ## Example: ddev run-python app/try.py
 
 cd /var/www/html/backend
-source .venv/bin/activate
-python "$@"
+
+if [ -f .venv/bin/activate ]; then
+  source .venv/bin/activate
+  python "$@"
+else
+  echo "Error: .venv/bin/activate not found."
+  exit 1
+fi

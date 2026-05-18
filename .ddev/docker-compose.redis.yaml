@@ -12,17 +12,11 @@ services:
     expose:
       - 6379
     volumes:
-#      - ".:/mnt/ddev_config"
-#      - "ddev-global-cache:/mnt/ddev-global-cache"
-#      - "./redis:/etc/redis/conf"
+      - ".:/mnt/ddev_config"
+      - "ddev-global-cache:/mnt/ddev-global-cache"
+      - "./redis:/etc/redis/conf"
       - "redis:/data"
-#    command: /etc/redis/conf/redis.conf
-    command: redis-server --appendonly yes
-    healthcheck:
-      test: [ "CMD", "redis-cli", "ping" ]
-      interval: 5s
-      timeout: 3s
-      retries: 5
+    command: /etc/redis/conf/redis.conf
     x-ddev:
       describe-url-port: |
         Backend: ${REDIS_DOCKER_IMAGE:-redis:7}
