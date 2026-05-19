@@ -48,7 +48,8 @@ def generate_task(pair, hint=""):
     with transaction.atomic():
         task = Task.objects.create(
             pair=pair,
-            task_type=task_data.get("task_type", "online"),
+            # task_type=task_data.get("task_type", "online"),
+            task_type=task_type,
             level=pair.level,
             status="active",
         )

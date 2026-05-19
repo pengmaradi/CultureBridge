@@ -31,6 +31,7 @@ Save to database
 Automatic matching
 """
 
+# with @app.task compute_user_embedding can works with delay()
 # Celery background job
 @app.task(
     bind=True,
@@ -71,7 +72,7 @@ def compute_user_embedding(self, profile_id: int) -> None:
 
         embeddings = response.get("embeddings")
 
-        if not embeddings:
+        if not embeddings or len(embeddings) == 0:
             raise ValueError(
                 "No embeddings returned from Ollama"
             )

@@ -28,6 +28,14 @@ def analyze_feedback(task: object, feedbacks: list) -> dict:
 
     pair = task.pair
 
+    if not feedbacks:
+        return {
+            "score": 5,
+            "decision": "repeat",
+            "next_task_hint": "Awaiting user activity.",
+            "reason": "No feedbacks provided for analysis."
+        }
+
     avg_mood = sum(f.mood for f in feedbacks) / len(feedbacks)
 
     feedback_text = "\n".join([
