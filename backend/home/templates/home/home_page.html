@@ -23,7 +23,7 @@
     <div class="monitor border border-gray-200/30 rounded-xl p-4 mb-6 bg-white/30 shadow-sm">
       <div class="grid grid-cols-4 gap-3 text-center">
         <div class="bg-green-100 rounded-lg p-3">
-          <div class="text-xs text-gray-400 mb-1">Free</div>
+          <div class="text-xs mb-1">Free</div>
           <div class="text-2xl font-semibold text-gray-800" id="s-free">–</div>
         </div>
         <div class="bg-orange-100 rounded-lg p-3">
@@ -40,8 +40,9 @@
         </div>
       </div>
       <!-- Legend -->
-      <div class="flex gap-4 mt-3 text-xs text-gray-500">
-      <span class="flex items-center gap-1"><span
+      <div class="flex gap-4 mt-3 text-xs">
+      <span class="flex items-center gap-1">
+        <span
         class="inline-block w-3 h-3 rounded bg-blue-200 border border-blue-400"></span> Occupied</span>
         <span class="flex items-center gap-1"><span
           class="inline-block w-3 h-3 rounded bg-green-200 border border-green-400"></span> Reserved</span>
@@ -54,9 +55,9 @@
 
     <!-- Grid -->
     <div class="parkinhaus border border-gray-200/30 rounded-xl p-5 mb-6 bg-white/20 shadow-sm">
-      <p class="text-xs text-gray-400 mb-3">Click an <strong>occupied</strong> place to release it.</p>
+      <p class="text-xs mb-3">Click an <strong>occupied</strong> place to release it.</p>
 
-      <div id="grid" class="grid grid-cols-10 gap-2 mt-4"></div>
+      <div id="grid" class="grid grid-cols-5 sm:grid-cols-10 gap-2 mt-4"></div>
 
     </div>
 
@@ -79,15 +80,27 @@
       <!-- Reserve a place -->
       <div class="reserve bg-white/10 border border-gray-200 rounded-xl p-4 shadow-sm">
         <h3 class="text-sm font-medium text-gray-600 mb-3">Reserve a place</h3>
-        <div class="flex gap-2">
-          <input type="text" id="in-res-plate" placeholder="License plate"
-                 class="flex-1 px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-green-400">
-          <input type="number" id="in-res-num" placeholder="Place #" min="1" max="100"
-                 class="w-24 px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-green-400">
-          <button onclick="handleReserve()"
-                  class="px-4 py-2 bg-green-500 hover:bg-green-600 active:bg-green-700 text-white text-sm rounded-lg cursor-pointer transition-colors">
-            Reserve
-          </button>
+        <div class="flex flex-col xs:flex-row md:flex-col lg:flex-row gap-2">
+          <div class="flex flex-1 flex-row gap-2">
+            <input
+              class="flex-1 px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-green-400"
+              type="text"
+              id="in-res-plate"
+              placeholder="License plate"
+            />
+            <input
+              class="w-24 px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-green-400"
+              type="number"
+              id="in-res-num"
+              placeholder="Place #"
+              min="1"
+              max="100"
+            />
+          </div>
+          <button
+            class="ml-auto max-w-20 px-4 py-2 h-10 bg-green-500 hover:bg-green-600 active:bg-green-700 text-white text-sm rounded-lg cursor-pointer transition-colors"
+            onclick="handleReserve()"
+          >Reserve</button>
         </div>
       </div>
 
@@ -121,21 +134,21 @@
 
     <!-- Log -->
     <div class="bg-white/10 border border-gray-200 rounded-xl p-4 shadow-sm mb-10">
-      <div class="text-xs text-gray-400 mb-2">Activity log</div>
+      <div class="text-xs mb-2">Activity log</div>
       <div id="log"
-           class="font-mono text-xs text-gray-500 max-h-28 overflow-y-auto flex flex-col-reverse gap-0.5"></div>
+           class="font-mono text-xs max-h-28 overflow-y-auto flex flex-col-reverse gap-0.5"></div>
     </div>
 
   </div>
 
-  <div class="h-screen container">
-    {% if user_count %}
-      users count: {{ user_count }}<br>
-      {% for user in all_users %}
-        {{ user.username }} - {{ user.email }}<br>
-      {% endfor %}
-    {% endif %}
-  </div>
+{#  <div class="h-screen container">#}
+{#    {% if user_count %}#}
+{#      users count: {{ user_count }}<br>#}
+{#      {% for user in all_users %}#}
+{#        {{ user.username }} - {{ user.email }}<br>#}
+{#      {% endfor %}#}
+{#    {% endif %}#}
+{#  </div>#}
 
 {% endblock content %}
 
