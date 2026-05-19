@@ -115,5 +115,7 @@ Monitor Celery worker tasks and logs:
 
 * `ddev run-python manage.py test community.tests.TaskMediaTest --verbosity=2 --keepdb --failfast`
 
+* `ddev run-python manage.py test matching.tests.ProcessFeedbackCeleryTaskTest --verbosity=2 --keepdb --failfast`
+
 ---
 
