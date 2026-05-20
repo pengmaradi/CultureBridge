@@ -119,3 +119,29 @@ Monitor Celery worker tasks and logs:
 
 ---
 
+### create a task
+
+```bash
+ddev run-python manage.py shell << 'EOF'
+from matching.models import UserPair
+from ai.task_generator import generate_task
+
+pair = UserPair.objects.filter(status='active').first()
+if not pair:
+    print("❌ no active pair!")
+else:
+    print(f" Found active pair: {pair.id}")
+    task = generate_task(pair)
+    print(" create Task:", task)
+
+    print("\n--- translations ---")
+    if hasattr(task, "translations"):
+        for trans in task.translations.all():
+            print(f"[{trans.language_code.upper()}] title: {trans.title}")
+            print(f"[{trans.language_code.upper()}] description: {trans.description}\n")
+    else:
+        print("EN:", getattr(task, 'content_en', getattr(task, 'title_en', 'no title')))
+        print("DE:", getattr(task, 'content_de', getattr(task, 'title_de', 'kein Titel')))
+EOF
+```
+

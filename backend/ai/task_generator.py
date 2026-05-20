@@ -106,6 +106,7 @@ def generate_task_raw_data(pair, hint="") -> dict:
     b_learning  = profile_b.learning_language if profile_b else ""
     b_interests = profile_b.interests if profile_b else ""
     b_city      = profile_b.city if profile_b else ""
+    primary_city = a_city if a_city else (b_city if b_city else "Bern")
 
     context_clause = f"Focus: {hint}" if hint else ""
 
@@ -157,7 +158,7 @@ Output ONLY this JSON, nothing else. No explanation:
                 "required": ["title", "description"],
             },
             options={
-                "temperature": 0.7,
+                "temperature": 0.3, # from 0.7 to 0.3
                 "num_predict": 400,
             }
         )
@@ -181,10 +182,15 @@ Output ONLY this JSON, nothing else. No explanation:
     # STEP 2: translate in DE/FR/IT
     # =========================
     prompt_translate = f"""
-Translate this cultural exchange task into German, French, and Italian.
+You are a strict professional translator for a Swiss platform.
+Translate the following English task into German, French, and Italian.
 
-Keep meaning natural.
+CRITICAL RULES:
+1. TARGET CITY IS LOCK-IN: The task location is strictly "{primary_city}". You MUST use "{primary_city}" (or its exact standard translation like Berna/Berne) in ALL languages. Do NOT mention any other Swiss cities (like Basel, Bâle, Zurich, etc.).
+2. INTERACTION: Ensure the sense of "together / with me" (mit mir / avec moi / con me) is preserved.
+3. NATURAL SCENERY: Do NOT translate "countryside" as "Landstrasse". Use natural regional terms (e.g., "Berner Natur", "campagne de Berne", "campagna di Berna").
 
+English Original:
 Title: "{en_title}"
 Description: "{en_desc}"
 
