@@ -5,6 +5,7 @@
             "logout": "Déconnexion"
         },
         "auth": {
+            "select": "Sélectionnez...",
             "profile": "Profil",
             "community": "Communauté",
             "culture": "Culture",

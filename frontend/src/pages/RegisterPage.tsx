@@ -123,7 +123,7 @@ export default function RegisterPage() {
                     className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
                     required
                   >
-                    <option value="">Select...</option>
+                    <option value="">{t('auth.select')}</option>
                     {LANGUAGE_OPTIONS.map(([v,l]) => (
                       <option key={v} value={v}>{l}</option>
                     ))}
@@ -139,7 +139,7 @@ export default function RegisterPage() {
                     onChange={e => update('learning_language', e.target.value)}
                     className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
                   >
-                    <option value="">Select... (optional)</option>
+                    <option value="">{t('auth.select')} (optional)</option>
                     {LANGUAGE_OPTIONS.map(([v,l]) => (
                       <option key={v} value={v}>{l}</option>
                     ))}
@@ -156,7 +156,7 @@ export default function RegisterPage() {
                     onChange={e => update('canton', e.target.value)}
                     className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
                   >
-                    <option value="">Select...</option>
+                    <option value="">{t('auth.select')}</option>
                     {CANTONS.map(c => <option key={c} value={c}>{c}</option>)}
                   </select>
                 </div>
