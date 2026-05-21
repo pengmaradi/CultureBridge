@@ -16,6 +16,7 @@ from app.content_filter import filter_profile_fields
 from django.conf import settings
 from django.template.loader import render_to_string
 
+
 class RegisterView(APIView):
     permission_classes = [AllowAny]
 
@@ -61,8 +62,10 @@ class LoginView(APIView):
                 pass
             except User.MultipleObjectsReturned:
                 # 多个用户同一邮箱，取第一个激活的
-                u = User.objects.filter(email__iexact=identifier, is_active=True).first()
-                user = authenticate(username=u.username, password=password) if u else None
+                u = User.objects.filter(email__iexact=identifier,
+                                        is_active=True).first()
+                user = authenticate(username=u.username,
+                                    password=password) if u else None
 
         if user:
             refresh = RefreshToken.for_user(user)
@@ -108,12 +111,14 @@ class PasswordResetRequestView(APIView):
         email = request.data.get("email", "").strip()
 
         if not email:
-            return Response({"error": "Email is required."}, status=status.HTTP_400_BAD_REQUEST)
+            return Response({"error": "Email is required."},
+                            status=status.HTTP_400_BAD_REQUEST)
 
         try:
             user = User.objects.get(email=email)
         except User.DoesNotExist:
-            return Response({"error": "Email not found."}, status=status.HTTP_400_BAD_REQUEST)
+            return Response({"error": "Email not found."},
+                            status=status.HTTP_400_BAD_REQUEST)
 
         uid = urlsafe_base64_encode(force_bytes(user.pk))
         token = default_token_generator.make_token(user)
@@ -130,38 +135,15 @@ class PasswordResetRequestView(APIView):
 
         send_mail(
             subject=f"[{settings.PROJECT_DOMAIN}] Reset your password",
-            # message=f"Click to reset your password: {reset_url}",
             message=plain_message,
             from_email=settings.DEFAULT_FROM_EMAIL,
             recipient_list=[email],
             html_message=html_message,
-#             html_message=f"""
-# <!DOCTYPE html>
-# <html>
-# <head><meta charset="utf-8"></head>
-# <body style="font-family:-apple-system,sans-serif;background:#f5f5f5;padding:20px;">
-#   <div style="background:white;border-radius:16px;padding:32px;max-width:480px;margin:0 auto;">
-#     <div style="color:#2563eb;font-size:20px;font-weight:600;margin-bottom:24px;">KulturBrücke</div>
-#     <h2 style="color:#111;margin:0 0 8px;">Reset your password</h2>
-#     <p style="color:#6b7280;margin-bottom:24px;">
-#       Click the button below to reset your password. This link expires in 24 hours.
-#     </p>
-#     <a href="{reset_url}"
-#        style="display:inline-block;background:#2563eb;color:white;text-decoration:none;
-#               padding:12px 24px;border-radius:10px;font-size:14px;font-weight:500;">
-#       Reset password →
-#     </a>
-#     <p style="color:#9ca3af;font-size:12px;margin-top:24px;">
-#       If you didn't request this, you can safely ignore this email.
-#     </p>
-#   </div>
-# </body>
-# </html>
-#             """,
             fail_silently=False,
         )
 
-        return Response({"message": "If this email exists, a reset link has been sent."})
+        return Response(
+            {"message": "If this email exists, a reset link has been sent."})
 
 
 class PasswordResetConfirmView(APIView):
@@ -180,7 +162,9 @@ class PasswordResetConfirmView(APIView):
             return Response({"error": "Passwords do not match"}, status=400)
 
         if len(password) < 8:
-            return Response({"error": "Password must be at least 8 characters"}, status=400)
+            return Response(
+                {"error": "Password must be at least 8 characters"},
+                status=400)
 
         try:
             user_id = force_str(urlsafe_base64_decode(uid))
@@ -189,9 +173,11 @@ class PasswordResetConfirmView(APIView):
             return Response({"error": "Invalid reset link"}, status=400)
 
         if not default_token_generator.check_token(user, token):
-            return Response({"error": "Reset link is invalid or has expired"}, status=400)
+            return Response({"error": "Reset link is invalid or has expired"},
+                            status=400)
 
         user.set_password(password)
         user.save()
 
-        return Response({"message": "Password reset successful. You can now log in."})
+        return Response(
+            {"message": "Password reset successful. You can now log in."})

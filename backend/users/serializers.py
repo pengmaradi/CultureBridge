@@ -86,12 +86,6 @@ class UserProfileSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = UserProfile
-        # fields = [
-        #     "id", "username", "email",
-        #     "native_language", "learning_language",
-        #     "city", "canton", "interests", "skills", "needs",
-        #     "bio", "is_active", "created_at",
-        # ]
         fields = '__all__'
         extra_kwargs = {
             'native_language': {'required': False, 'allow_blank': True},

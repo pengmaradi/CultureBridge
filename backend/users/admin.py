@@ -1,10 +1,6 @@
 from django.contrib import admin
-
-# Register your models here.
 import matplotlib
 from django.shortcuts import render
-
-matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 from io import BytesIO
 from django.http import HttpResponse
@@ -12,6 +8,8 @@ from django.db.models import Count
 from django.db.models.functions import TruncDate
 from matching.models import UserPair
 from datetime import datetime
+
+matplotlib.use('Agg')
 
 
 def userpair_chart_image(request):
@@ -81,6 +79,7 @@ def userpair_chart_image(request):
 
     buffer.seek(0)
     return HttpResponse(buffer.getvalue(), content_type="image/png")
+
 
 def userpair_chart_page(request):
     return render(request, "wagtailadmin/userpair_chart.html", {
