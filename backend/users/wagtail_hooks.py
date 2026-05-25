@@ -22,25 +22,26 @@ from tasks.models import Task
 
 
 class UserBanViewSet(SnippetViewSet):
-    model         = UserBan
-    icon          = "lock"
-    menu_label    = "Bans"
-    list_display  = ("user", "banned_by", "reason", "created_at")
-    list_filter   = ["banned_by"]
+    model = UserBan
+    icon = "lock"
+    menu_label = "Bans"
+    list_display = ("user", "banned_by", "reason", "created_at")
+    list_filter = ["banned_by"]
     search_fields = ["user__username", "reason"]
-    ordering      = ["-created_at"]
-    panels        = [
+    ordering = ["-created_at"]
+    panels = [
         MultiFieldPanel([
             FieldRowPanel([FieldPanel("user"), FieldPanel("banned_by")]),
             FieldPanel("reason"),
         ], heading="Ban info"),
     ]
 
+
 class UserProfileViewSet(SnippetViewSet):
     model = UserProfile
     icon = "user"
     menu_label = "Profiles"
-    list_display = ("user", "native_language", "city", )
+    list_display = ("user", "native_language", "city",)
     list_filter = ["native_language", "learning_language", "is_active"]
     search_fields = ["user__username", "city", "interests"]
     ordering = ["-created_at"]
@@ -97,10 +98,12 @@ class TaskViewSet(SnippetViewSet):
     model = Task
     icon = "list-ul"
     menu_label = "Tasks"
-    list_display = ("__str__", )
+    list_display = ("__str__", "task_type", "level", "status", "post_likes",
+                    "comment_count")
     list_filter = ["status", "task_type", "level"]
     search_fields = ["translations__title"]
     ordering = ["-created_at"]
+
     panels = [
         MultiFieldPanel([
             FieldPanel("pair"),
@@ -142,7 +145,7 @@ class CommentViewSet(SnippetViewSet):
     model = Comment
     icon = "comment"
     menu_label = "Comments"
-    list_display = ("user", "post", )
+    list_display = ("user", "post",)
     search_fields = ["user__username", "content"]
     ordering = ["-created_at"]
     panels = [
@@ -201,14 +204,15 @@ class CommunityMoodSummaryItem(SummaryItem):
             "mood_color": color,
         }
 
+
 class ContentReportViewSet(SnippetViewSet):
-    model         = ContentReport
-    icon          = "warning"
-    menu_label    = "Reports"
-    list_display  = ("reporter", "comment", "media", "resolved")
-    list_filter   = ["report_type", "resolved"]
-    ordering      = ["-created_at"]
-    panels        = [
+    model = ContentReport
+    icon = "warning"
+    menu_label = "Reports"
+    list_display = ("reporter", "comment", "media", "resolved")
+    list_filter = ["report_type", "resolved"]
+    ordering = ["-created_at"]
+    panels = [
         MultiFieldPanel([
             FieldRowPanel([FieldPanel("reporter"), FieldPanel("report_type")]),
             FieldPanel("comment"),
@@ -248,7 +252,8 @@ register_snippet(CultureBridgeGroup)
 def register_admin_urls():
     return [
         path("userpair-chart/", userpair_chart_page, name="userpair_chart"),
-        path("userpair-chart/image/", userpair_chart_image, name="userpair_chart_image"),
+        path("userpair-chart/image/", userpair_chart_image,
+             name="userpair_chart_image"),
     ]
 
 

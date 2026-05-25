@@ -7,6 +7,7 @@ from modelcluster.fields import ParentalKey
 from modelcluster.models import ClusterableModel
 from wagtail.models import Orderable
 
+
 class Task(ClusterableModel):
     TYPE_CHOICES = [
         ("online", "Online"),
@@ -43,6 +44,24 @@ class Task(ClusterableModel):
     @property
     def description(self):
         return self.get_description()
+
+    @property
+    def post_likes(self):
+        try:
+            return self.post.likes_count
+        except Exception:
+            return 0
+
+    post_likes.fget.short_description = "Likes"
+
+    @property
+    def comment_count(self):
+        try:
+            return self.post.comments.count()
+        except Exception:
+            return 0
+
+    comment_count.fget.short_description = "Comments"
 
     # ✅ 兼容旧代码
     def get_title(self, lang="en"):

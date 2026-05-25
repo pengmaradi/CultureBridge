@@ -60,6 +60,108 @@ curl -s -X POST https://cultural-bridge.ch/api/v2/users/register/ \
         "interests": "hiking,cooking,photography",
         "skills": "Deutsch"
       }' | python3 -m json.tool
+
+curl -s -X POST https://cultural-bridge.ch/api/v2/users/register/ \
+      -H "Content-Type: application/json" \
+      -d '{
+        "username": "anne",
+        "email": "anne@example.com",
+        "password": "Test1234!",
+        "password2": "Test1234!",
+        "native_language": "fr",
+        "learning_language": "de",
+        "city": "Lausanne",
+        "canton": "VD",
+        "interests": "hiking,photography,music",
+        "skills": "Français"
+      }' | python3 -m json.tool
+
+curl -s -X POST https://cultural-bridge.ch/api/v2/users/register/ \
+      -H "Content-Type: application/json" \
+      -d '{
+        "username": "minimal_user",
+        "email": "minimal@example.com",
+        "password": "Test1234!",
+        "password2": "Test1234!",
+        "native_language": "it",
+        "city": "Lugano",
+        "canton": "TI"
+      }' | python3 -m json.tool
+
+curl -s -X POST https://cultural-bridge.ch/api/v2/users/register/ \
+      -H "Content-Type: application/json" \
+      -d '{
+        "username": "ghost_user",
+        "email": "ghost@example.com",
+        "password": "Test1234!",
+        "password2": "Test1234!",
+        "native_language": "de",
+        "learning_language": "fr",
+        "city": "Basel",
+        "canton": "BS",
+        "interests": "",
+        "skills": ""
+      }' | python3 -m json.tool
+
+curl -s -X POST https://cultural-bridge.ch/api/v2/users/register/ \
+      -H "Content-Type: application/json" \
+      -d '{
+        "username": "elena_un",
+        "email": "elena.petrova@un.org",
+        "password": "Test1234!",
+        "password2": "Test1234!",
+        "native_language": "en",
+        "learning_language": "fr",
+        "city": "Genève",
+        "canton": "GE",
+        "interests": "art,museums,literature,yoga",
+        "skills": "English,Russian"
+      }' | python3 -m json.tool
+
+curl -s -X POST https://cultural-bridge.ch/api/v2/users/register/ \
+      -H "Content-Type: application/json" \
+      -d '{
+        "username": "marcel",
+        "email": "marcel.meier@ubs.com",
+        "password": "Test1234!",
+        "password2": "Test1234!",
+        "native_language": "de",
+        "learning_language": "en",
+        "city": "Zürich",
+        "canton": "ZH",
+        "interests": "fitness,reading,chess",
+        "skills": "Deutsch,Finanz"
+      }' | python3 -m json.tool
+
+curl -s -X POST https://cultural-bridge.ch/api/v2/users/register/ \
+      -H "Content-Type: application/json" \
+      -d '{
+        "username": "giulia",
+        "email": "giulia.rossi@usi.ch",
+        "password": "Test1234!",
+        "password2": "Test1234!",
+        "native_language": "it",
+        "learning_language": "fr",
+        "city": "Lugano",
+        "canton": "TI",
+        "interests": "hiking,wine_tasting,traveling",
+        "skills": "Italiano,Marketing"
+      }' | python3 -m json.tool
+
+curl -s -X POST https://cultural-bridge.ch/api/v2/users/register/ \
+      -H "Content-Type: application/json" \
+      -d '{
+        "username": "pierre",
+        "email": "pierre.dubois@epfl.ch",
+        "password": "Test1234!",
+        "password2": "Test1234!",
+        "native_language": "fr",
+        "learning_language": "de",
+        "city": "Lausanne",
+        "canton": "VD",
+        "interests": "photography,cooking,cycling",
+        "skills": "Français,Guitare"
+      }' | python3 -m json.tool
 ```
 
 ### Get User JWT Token

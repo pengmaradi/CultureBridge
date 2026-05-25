@@ -1,0 +1,39 @@
+<table border="0" cellpadding="0" cellspacing="0" width="100%">
+    <tr>
+      <td align="center" style="padding: 20px 0;">
+        <table class="content" border="0" cellpadding="0" cellspacing="0">
+          <tr>
+            <td class="header">
+              <h1 style="color: #ffffff; margin: 0; font-size: 24px; letter-spacing: -0.5px;">KulturBrücke</h1>
+            </td>
+          </tr>
+
+          <tr>
+            <td class="body-content">
+              <h2 style="margin-top: 0; color: #0f172a;">{% translate 'Hallo' %} {{ user.username }},</h2>
+              <p>{% translate 'Great news' %}!
+                  {% translate 'We have found a new cultural exchange task for you' %}  and <strong>{{ partner_name }}</strong>.
+                  {% translate 'Ready to build another bridge?' %}</p>
+
+              <div class="task-card">
+                <span class="badge">{% translate 'Level' %} {{ task.level }} • {{ task.task_type|title }}</span>
+                <h3 style="margin: 0 0 12px 0; font-size: 20px; color: #1e293b;">{{ task.title }}</h3>
+                <p style="margin: 0; font-size: 15px; color: #475569;">{{ task.description|linebreaksbr }}</p>
+              </div>
+
+              <div style="text-align: center; margin-top: 32px;">
+                <a href="{{ project_url }}/tasks/{{ task.id }}" class="button">{% translate 'Start Task Now' %}</a>
+              </div>
+            </td>
+          </tr>
+
+          <tr>
+            <td class="footer">
+              <p style="margin: 0 0 10px 0;">{% translate 'You are receiving this as a registered member of KulturBrücke Switzerland.' %}</p>
+              <p style="margin: 0;">&copy; {% now "Y" %} KulturBrücke. {% translate 'Built with ❤️ in Switzerland.' %}</p>
+            </td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+  </table>
