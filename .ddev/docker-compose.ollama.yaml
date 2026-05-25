@@ -3,8 +3,9 @@ services:
   ollama:
     image: ${OLLAMA_DOCKER_IMAGE:-ollama/ollama:latest}
     container_name: ddev-${DDEV_SITENAME}-ollama
+    ports:
+      - "3000:11434"
     command: serve
-#    command: ["sh", "-c", "ollama serve & until ollama list >/dev/null 2>&1; do sleep 1; done; ollama pull nomic-embed-text && ollama pull llama3.2 && wait"]
     volumes:
       - .:/mnt/ddev_config
       - ddev-global-cache:/mnt/ddev-global-cache
