@@ -43,6 +43,7 @@ export interface Post {
   media: MediaItem[]
   created_at: string
   is_participant: boolean
+  partner: string
 }
 
 /**

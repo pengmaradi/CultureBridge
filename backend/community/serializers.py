@@ -108,13 +108,14 @@ class TaskPostSerializer(serializers.ModelSerializer):
     liked = serializers.SerializerMethodField()
     media = serializers.SerializerMethodField()
     is_participant = serializers.SerializerMethodField()
+    partner = serializers.SerializerMethodField()
 
     class Meta:
         model = TaskPost
         fields = [
             "id", "title", "description", "task_type", "level",
             "likes_count", "liked", "comments_count", "comments",
-            "media", "created_at", "is_participant",
+            "media", "created_at", "is_participant", "partner",
         ]
 
     def _get_i18n(self, obj):
@@ -181,3 +182,17 @@ class TaskPostSerializer(serializers.ModelSerializer):
         return TaskMediaSerializer(
             obj.media.all(), many=True, context=self.context
         ).data
+
+    def get_partner(self, obj):
+        request = self.context.get('request')
+        pair = obj.task.pair
+
+        if not request or not request.user.is_authenticated:
+            user = pair.user_a
+        else:
+            if request.user == pair.user_a:
+                user = pair.user_b
+            else:
+                user = pair.user_a
+
+        return user.username

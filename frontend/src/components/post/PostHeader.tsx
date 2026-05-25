@@ -20,6 +20,9 @@ const PostHeader = ({ post, onComment }: {
           {i18n.t('task.level', { n: post.level })}
         </span>
         <span className="text-xs text-gray-600 dark:text-gray-300 capitalize">{post.task_type}</span>
+        <span className="text-xs text-gray-600 dark:text-gray-300">
+          {i18n.t('task.with', { name:  post.partner })}
+        </span>
         <span className="text-xs text-gray-600 dark:text-gray-300 ml-auto">
           {new Date(post.created_at).toLocaleDateString('en-CH')}
         </span>
