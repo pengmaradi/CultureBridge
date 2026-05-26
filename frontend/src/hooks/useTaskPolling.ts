@@ -9,7 +9,6 @@ export function useTaskPolling(intervalMs = 30000) {
   const [newTask, setNewTask] = useState<Task | null>(null);
   const [loading, setLoading] = useState(true);
   const prevTaskIds = useRef<Set<number>>(new Set());
-  const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
   const [currentLang, setCurrentLang] = useState(i18n.language?.slice(0, 2) || 'en');
 
   useEffect(() => {
@@ -44,10 +43,8 @@ export function useTaskPolling(intervalMs = 30000) {
 
   useEffect(() => {
     fetchTasks();
-    intervalRef.current = setInterval(fetchTasks, intervalMs);
     const interval = setInterval(fetchTasks, intervalMs);
     return () => {
-      if (intervalRef.current) clearInterval(intervalRef.current);
       clearInterval(interval);
     };
   }, [fetchTasks, intervalMs]);

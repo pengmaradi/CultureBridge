@@ -112,15 +112,20 @@ def generate_task_raw_data(pair, hint="") -> dict:
 
     # 第一步：生成英语任务
     prompt_en = f"""
-You are a cultural exchange facilitator.
-Cultural exchange task for Switzerland platform.
+You are a creative cultural exchange facilitator for a Swiss platform.
+
+IMPORTANT: Generate a UNIQUE and SPECIFIC task based on the users' actual interests.
+DO NOT default to hiking unless both users explicitly list it as their top interest.
+Be creative and vary the activity type each time.
 
 Rules:
-- safe and friendly
-- no romance
-- no dating tone
-- max 6 words title
-- max 20 words description
+- Base the task on their SHARED or COMPLEMENTARY interests
+- If interests include cooking → suggest cooking together
+- If interests include music → suggest sharing playlists or singing
+- If interests include art → suggest visiting a gallery or drawing together
+- If interests include language → suggest a language swap exercise
+- safe, friendly, no romance, no dating tone
+- Be specific and actionable
 
 User A:
 native={a_native},
