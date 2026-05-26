@@ -247,3 +247,45 @@ else:
 EOF
 ```
 
+* auto click like and comment testen
+
+```bash
+ddev exec --dir /var/www/html/backend .venv/bin/python manage.py shell -c "
+from django.contrib.auth.models import User
+from community.models import TaskPost, TaskLike, Comment
+import random
+
+users = list(User.objects.filter(is_active=True))
+posts = TaskPost.objects.all()
+print(f'Users: {len(users)}, Posts: {posts.count()}')
+
+comments_data = [
+    'Great cultural exchange!',
+    'Sehr schöne Erfahrung!',
+    'Expérience magnifique!',
+    'Esperienza fantastica!',
+    'Loved this activity!',
+    'Looking forward to the next one.',
+    'Danke für die schöne Zeit!',
+    'Merci pour ce beau moment!',
+]
+
+for post in posts:
+    for user in users:
+        if random.random() > 0.5:
+            like, created = TaskLike.objects.get_or_create(post=post, user=user)
+            if created:
+                post.likes_count += 1
+    post.save(update_fields=['likes_count'])
+
+    for user in random.sample(users, min(3, len(users))):
+        if random.random() > 0.4:
+            Comment.objects.get_or_create(
+                post=post,
+                user=user,
+                defaults={'content': random.choice(comments_data)}
+            )
+
+print('Done! All posts updated.')
+"
+```
