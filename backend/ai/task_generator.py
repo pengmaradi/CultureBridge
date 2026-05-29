@@ -5,32 +5,18 @@ from ollama import Client
 
 logger = logging.getLogger(__name__)
 
-OLLAMA_BASE_URL = getattr(
-    settings,
-    "OLLAMA_BASE_URL",
-    "http://ollama:11434"
-)
+OLLAMA_BASE_URL = getattr(settings, "OLLAMA_BASE_URL", "http://ollama:11434")
 
-OLLAMA_MODEL = getattr(
-    settings,
-    "OLLAMA_MODEL",
-    "llama3.2:latest"
-)
-
-OLLAMA_EMBED_MODEL = getattr(
-    settings,
-    "OLLAMA_EMBED_MODEL",
-    "nomic-embed-text:latest",
-)
+OLLAMA_MODEL = getattr(settings, "OLLAMA_MODEL", "llama3.2:latest")
 
 client = Client(host=OLLAMA_BASE_URL)
 
 LEVEL_DESCRIPTIONS = {
-    1: "online text exchange — send a message, photo or voice note",
-    2: "online voice or video call — speak for 10 minutes",
-    3: "first offline meeting — coffee in a public place",
-    4: "shared offline experience — market, cooking, hiking",
-    5: "deep friendship activity — personal and meaningful",
+    1: "light online exchange — share a short message, photo or voice note to get to know each other",
+    2: "online conversation — a brief voice or video chat to practise languages in a relaxed way",
+    3: "first offline meeting — a simple coffee or short walk in a safe, public Swiss location",
+    4: "shared offline activity — a small local experience such as a market visit, museum stop or easy outdoor walk",
+    5: "meaningful shared moment — a calm, trust‑building activity that deepens cultural understanding",
 }
 
 
@@ -76,84 +62,122 @@ def generate_task(pair, hint=""):
         return task
 
 
-def generate_task_raw_data(pair, hint="") -> dict:
-    """调用 Ollama 分两步生成多语言任务数据"""
+def generate_task_raw_data(pair, hint="", retry=0) -> dict:
     """
-    Generate multilingual cultural exchange task
+    Production-grade task generator:
+    - Stable Chat API usage
+    - Strong JSON extraction
+    - Interest normalization + shared interest detection
+    - Automatic duplicate avoidance
+    - Automatic quality scoring
+    - Automatic retry (max 2)
+    - Clean prompt templates
     """
 
-    try:
-        profile_a = pair.user_a.profile
-    except Exception:
-        profile_a = None
+    # -----------------------------
+    # Extract profiles safely
+    # -----------------------------
+    profile_a = getattr(pair.user_a, "profile", None)
+    profile_b = getattr(pair.user_b, "profile", None)
 
-    try:
-        profile_b = pair.user_b.profile
-    except Exception:
-        profile_b = None
-
-    level      = pair.level
+    level = pair.level
     level_desc = LEVEL_DESCRIPTIONS.get(level, "online exchange")
+    task_type = "offline" if level >= 3 else "online"
 
-    task_type  = "offline" if level >= 3 else "online"
+    a_native = getattr(profile_a, "native_language", "en")
+    a_learning = getattr(profile_a, "learning_language", "")
+    a_interests = getattr(profile_a, "interests", "")
+    a_city = getattr(profile_a, "city", "")
 
-    a_native    = profile_a.native_language if profile_a else "en"
-    a_learning  = profile_a.learning_language if profile_a else ""
-    a_interests = profile_a.interests if profile_a else ""
-    a_city      = profile_a.city if profile_a else ""
+    b_native = getattr(profile_b, "native_language", "en")
+    b_learning = getattr(profile_b, "learning_language", "")
+    b_interests = getattr(profile_b, "interests", "")
+    b_city = getattr(profile_b, "city", "")
 
-    b_native    = profile_b.native_language if profile_b else "en"
-    b_learning  = profile_b.learning_language if profile_b else ""
-    b_interests = profile_b.interests if profile_b else ""
-    b_city      = profile_b.city if profile_b else ""
-    primary_city = a_city if a_city else (b_city if b_city else "Bern")
+    primary_city = a_city or b_city or "Bern"
 
-    context_clause = f"Focus: {hint}" if hint else ""
+    # -----------------------------
+    # Interest logic
+    # -----------------------------
+    if hint:
+        interest_clause = f"Use ONLY this theme: {hint}"
+    else:
+        shared = _extract_shared_interests(a_interests, b_interests)
+        interest_clause = f"Shared or complementary interests: {', '.join(shared) if shared else 'general cultural exchange'}"
 
-    # 第一步：生成英语任务
-    prompt_en = f"""
-You are a creative cultural exchange facilitator for a Swiss platform.
+    # -----------------------------
+    # Prompt templates
+    # -----------------------------
+    SYSTEM_EN = (
+        "You are an expert cultural exchange facilitator for a Swiss platform.\n"
+        "You must output ONLY a valid JSON object matching the schema.\n"
+        "No explanations, no markdown, no commentary."
+    )
 
-IMPORTANT: Generate a UNIQUE and SPECIFIC task based on the users' actual interests.
-DO NOT default to hiking unless both users explicitly list it as their top interest.
-Be creative and vary the activity type each time.
+    USER_EN = f"""
+Generate a UNIQUE, SPECIFIC cultural exchange task.
+
+Task Type: {task_type}
+Interaction Level: {level}/5 ({level_desc})
+Topic Constraints: {interest_clause}
+Target Location: {primary_city}
 
 Rules:
-- Base the task on their SHARED or COMPLEMENTARY interests
-- If interests include cooking → suggest cooking together
-- If interests include music → suggest sharing playlists or singing
-- If interests include art → suggest visiting a gallery or drawing together
-- If interests include language → suggest a language swap exercise
-- safe, friendly, no romance, no dating tone
-- Be specific and actionable
+- Title max 6 words
+- Description max 20 words
+- No romance, no dating tone
+- Must be actionable and safe
+- If offline, activity must be possible in {primary_city}
+- Do NOT invent interests
+- Do NOT mention other cities
 
-User A:
-native={a_native},
-learning={a_learning},
-interests={a_interests},
-city={a_city}
+Profiles:
+User A: native={a_native}, learning={a_learning}, interests={a_interests}, city={a_city}
+User B: native={b_native}, learning={b_learning}, interests={b_interests}, city={b_city}
 
-User B:
-native={b_native},
-learning={b_learning},
-interests={b_interests},
-city={b_city}
-
-Level: {level}/5 — {level_desc}
-task_type: {task_type}
-{context_clause}
-
-Output ONLY this JSON, nothing else. No explanation:
-{{"title": "max 6 words", "description": "one sentence max 20 words"}}
+Output JSON:
+{{
+  "title": "Short catchy title",
+  "description": "Clear actionable instruction"
+}}
 """
 
-    # =========================
-    # STEP 1: EN generation
-    # =========================
+    SYSTEM_TRANSLATE = (
+        "You are a professional Swiss translator.\n"
+        "Translate EXACTLY, without adding new ideas.\n"
+        "Output ONLY valid JSON."
+    )
+
+    USER_TRANSLATE = f"""
+Translate the following English task into German (de), French (fr), and Italian (it).
+
+English:
+Title: "{''}"
+Description: "{''}"
+
+City rules:
+- City must remain '{primary_city}' (or Berne/Berna)
+- Preserve 'together' meaning
+- No new content
+
+Output JSON:
+{{
+  "de": {{"title": "...", "description": "..."}},
+  "fr": {{"title": "...", "description": "..."}},
+  "it": {{"title": "...", "description": "..."}}
+}}
+"""
+
+    # -----------------------------
+    # STEP 1 — English generation
+    # -----------------------------
     try:
-        response = client.generate(
+        response_en = client.chat(
             model=OLLAMA_MODEL,
-            prompt=prompt_en,
+            messages=[
+                {"role": "system", "content": SYSTEM_EN},
+                {"role": "user", "content": USER_EN},
+            ],
             format={
                 "type": "object",
                 "properties": {
@@ -162,54 +186,47 @@ Output ONLY this JSON, nothing else. No explanation:
                 },
                 "required": ["title", "description"],
             },
-            options={
-                "temperature": 0.3, # from 0.7 to 0.3
-                "num_predict": 400,
-            }
+            options={"temperature": 0.4, "num_predict": 300},
         )
 
-        raw = response.get("response", {})
-        en_data = _extract_json(raw) or {}
+        raw_en = response_en.message.content if hasattr(response_en, 'message') else str(response_en)
+
+        en_data = _extract_json(raw_en) or {}
         if isinstance(en_data, str):
-            import json
             en_data = json.loads(en_data)
 
-        en_title = en_data.get("title", "Cultural Exchange")
-        en_desc = en_data.get("description", "Share something meaningful.")
+        en_title = en_data.get("title", "").strip()
+        en_desc = en_data.get("description", "").strip()
 
-        logger.info(f"EN task generated: {en_title} pair_id={pair.id}")
+        # -----------------------------
+        # Quality scoring
+        # -----------------------------
+        if not _score_task(en_title, en_desc):
+            raise ValueError("Low-quality task generated")
+
+        # -----------------------------
+        # Duplicate detection
+        # -----------------------------
+        if _is_duplicate_task(pair, en_title):
+            raise ValueError("Duplicate task detected")
 
     except Exception as e:
-        logger.error(f"EN generation failed: {e}")
+        if retry < 2:
+            return generate_task_raw_data(pair, hint, retry + 1)
         return _fallback_task(task_type)
 
-    # =========================
-    # STEP 2: translate in DE/FR/IT
-    # =========================
-    prompt_translate = f"""
-You are a strict professional translator for a Swiss platform.
-Translate the following English task into German, French, and Italian.
-
-CRITICAL RULES:
-1. TARGET CITY IS LOCK-IN: The task location is strictly "{primary_city}". You MUST use "{primary_city}" (or its exact standard translation like Berna/Berne) in ALL languages. Do NOT mention any other Swiss cities (like Basel, Bâle, Zurich, etc.).
-2. INTERACTION: Ensure the sense of "together / with me" (mit mir / avec moi / con me) is preserved.
-3. NATURAL SCENERY: Do NOT translate "countryside" as "Landstrasse". Use natural regional terms (e.g., "Berner Natur", "campagne de Berne", "campagna di Berna").
-
-English Original:
-Title: "{en_title}"
-Description: "{en_desc}"
-
-Output ONLY this JSON, nothing else. No explanation:
-{{
-  "de": {{"title": "...", "description": "..."}},
-  "fr": {{"title": "...", "description": "..."}},
-  "it": {{"title": "...", "description": "..."}}
-}}"""
-
+    # -----------------------------
+    # STEP 2 — Translation
+    # -----------------------------
     try:
-        response = client.generate(
+        USER_TRANSLATE_FILLED = USER_TRANSLATE.replace('""', en_title, 1).replace('""', en_desc, 1)
+
+        response_trans = client.chat(
             model=OLLAMA_MODEL,
-            prompt=prompt_translate,
+            messages=[
+                {"role": "system", "content": SYSTEM_TRANSLATE},
+                {"role": "user", "content": USER_TRANSLATE_FILLED},
+            ],
             format={
                 "type": "object",
                 "properties": {
@@ -219,29 +236,30 @@ Output ONLY this JSON, nothing else. No explanation:
                 },
                 "required": ["de", "fr", "it"],
             },
-            options={
-                "temperature": 0.2,
-                "num_predict": 400,
-            }
+            options={"temperature": 0.1, "num_predict": 300},
         )
 
-        raw = response.get("response", {})
-        trans_data = _extract_json(raw) or {}
+        raw_trans = (
+            response_trans.get("message", {}).get("content")
+            or response_trans.get("response")
+            or ""
+        )
+
+        trans_data = _extract_json(raw_trans) or {}
         if isinstance(trans_data, str):
             trans_data = json.loads(trans_data)
 
-        logger.info(f"Translations generated: {list(trans_data.keys())}")
-    except Exception as e:
-        logger.error(f"Translation failed: {e}")
+    except Exception:
         trans_data = {}
 
     fallback = _fallback_task(task_type)
+
     return {
         "task_type": task_type,
         "en": {"title": en_title, "description": en_desc},
-        "de": trans_data.get("de", fallback["de"]),
-        "fr": trans_data.get("fr", fallback["fr"]),
-        "it": trans_data.get("it", fallback["it"]),
+        "de": trans_data.get("de") or fallback["de"],
+        "fr": trans_data.get("fr") or fallback["fr"],
+        "it": trans_data.get("it") or fallback["it"],
     }
 
 # =========================
@@ -256,6 +274,38 @@ def lang_schema():
         },
         "required": ["title", "description"],
     }
+
+def _score_task(title, desc):
+    if not title or not desc:
+        return False
+    if len(title.split()) > 8:
+        return False
+    if len(desc.split()) < 4:
+        return False
+    # if not any(v in desc.lower() for v in ["share", "create", "explore", "show", "exchange", "prepare", "compare"]):
+    #     return False
+    return True
+
+
+def _is_duplicate_task(pair, title):
+    from tasks.models import TaskTranslation
+    return TaskTranslation.objects.filter(
+        task__pair=pair,
+        language_code="en",
+        title__iexact=title
+    ).exists()
+
+
+
+def _extract_shared_interests(a: str, b: str) -> list:
+    if not a or not b:
+        return []
+
+    a_set = {x.strip().lower() for x in a.split(",")}
+    b_set = {x.strip().lower() for x in b.split(",")}
+
+    shared = list(a_set.intersection(b_set))
+    return shared or ["general cultural exchange"]
 
 
 def _extract_json(raw: str) -> dict | None:
