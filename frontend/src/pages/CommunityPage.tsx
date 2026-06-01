@@ -8,12 +8,28 @@ import i18n from '@/i18n';
 import Loading from '@/components/Loading';
 import PostCard from '@/components/PostCard';
 import SearchBox from '@/components/SearchBox';
+import { usePagination } from '@/hooks/usePagination';
+import { PaginateButton } from '@/components/PaginateButton';
 
-
+const ITEMS_PER_PAGE = 5;
+const SIBLING_COUNT = 2;
 
 export default function CommunityPage() {
   const [currentLang, setCurrentLang] = useState(i18n.language?.slice(0, 2) || 'en');
   const [posts, setPosts] = useState<Post[]>([]);
+  const {
+    currentData,
+    currentPage,
+    totalPages,
+    pageNumbers,
+    goToPage,
+    nextPage,
+    prevPage,
+  } = usePagination({
+    data: posts,
+    itemsPerPage: ITEMS_PER_PAGE,
+    siblingCount: SIBLING_COUNT,
+  });
   const [loading, setLoading] = useState(true);
   const username = useAuthStore(s => s.username);
   const [search, setSearch] = useState('');
@@ -50,11 +66,15 @@ export default function CommunityPage() {
     const shouldSearch = !search || search.length >= 2;
     const delay = search ? 400 : 0;
 
+    setLoading(true);
+
     const timer = setTimeout(() => {
       if (shouldSearch) {
         getPosts({ search, mine: mineOnly, level })
           .then(r => setPosts(r.data as Post[]))
           .finally(() => setLoading(false));
+      } else {
+        setLoading(false);
       }
     }, delay);
 
@@ -144,7 +164,7 @@ export default function CommunityPage() {
         </div>
       ) : (
         <div className="space-y-6">
-          {posts.map(post => (
+          {currentData.map(post => (
             <PostCard
               key={post.id}
               post={post}
@@ -157,6 +177,44 @@ export default function CommunityPage() {
               onComment={() => fetchPostsSilently()}
             />
           ))}
+
+          {totalPages > 1 && (
+            <div className="flex items-center justify-center gap-2 mt-8 flex-wrap">
+              <PaginateButton
+                buttonText="<"
+                onClick={prevPage}
+                disabled={currentPage === 1}
+              />
+
+              {pageNumbers.map((page, index) => {
+                if (page === 'DOTS') {
+                  return (<span key={`dot-${index}`} className="px-2 dark:text-gray-400">...</span>);
+                }
+
+                return (
+                  /*num button*/
+                  <PaginateButton
+                    key={page}
+                    onClick={() => goToPage(page)}
+                    disabled={page === currentPage}
+                    buttonText={page.toString()}
+                    className={
+                      page === currentPage
+                        ? 'bg-sky-500 p-2 rounded'
+                        : 'bg-sky-500/30 p-2 rounded'
+                    }
+                  />
+
+                );
+              })}
+
+              <PaginateButton
+                buttonText=">"
+                onClick={nextPage}
+                disabled={currentPage === totalPages}
+              />
+            </div>
+          )}
         </div>
       )}
     </div>

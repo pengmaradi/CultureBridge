@@ -61,7 +61,7 @@ export default function MatchesPage() {
       )}
 
       {/* Candidates */}
-      <div className="">
+      <div className="candidates">
         <h2 className="text-xs font-medium uppercase tracking-wide mb-3">
           {t('matches.aiSuggested')}
         </h2>
