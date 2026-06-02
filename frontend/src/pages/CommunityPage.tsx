@@ -9,10 +9,14 @@ import Loading from '@/components/Loading';
 import PostCard from '@/components/PostCard';
 import SearchBox from '@/components/SearchBox';
 import { usePagination } from '@/hooks/usePagination';
-import { PaginateButton } from '@/components/PaginateButton';
+import Pagination from '@/components/Pagination';
+import { MdNavigateNext } from 'react-icons/md';
+import { MdNavigateBefore } from 'react-icons/md';
 
 const ITEMS_PER_PAGE = 5;
 const SIBLING_COUNT = 2;
+const PREVIOUS = <MdNavigateBefore />;
+const NEXT = <MdNavigateNext />;
 
 export default function CommunityPage() {
   const [currentLang, setCurrentLang] = useState(i18n.language?.slice(0, 2) || 'en');
@@ -126,22 +130,24 @@ export default function CommunityPage() {
         </p>
       </div>
 
-      {/* search + filter */}
-      <SearchBox
-        search={search}
-        setSearch={setSearch}
-        mineOnly={mineOnly}
-        setMineOnly={handleSetMineOnly}
-        level={level}
-        setLevel={handleSetLevel}
-      />
+      <div className="mb-6">
+        {/* search + filter */}
+        <SearchBox
+          search={search}
+          setSearch={setSearch}
+          mineOnly={mineOnly}
+          setMineOnly={handleSetMineOnly}
+          level={level}
+          setLevel={handleSetLevel}
+        />
 
-      {/* rearch result */}
-      {!loading && (search || mineOnly || level) ? (
-        <p className="text-xs mb-4">
-          {posts.length} result{posts.length !== 1 ? 's' : ''} {search && ` for "${search}"`}
-        </p>
-      ) : (<p className="text-xs mb-4">&nbsp;</p>)}
+        {/* rearch result */}
+        {!loading && (search || mineOnly || level) && (
+          <p className="text-xs">
+            {posts.length} result{posts.length !== 1 ? 's' : ''} {search && ` for "${search}"`}
+          </p>
+        )}
+      </div>
 
       {loading ? (
         <Loading />
@@ -167,6 +173,21 @@ export default function CommunityPage() {
         </div>
       ) : (
         <div className="space-y-6">
+          {totalPages > 1 && (
+            <div className="flex items-center justify-center gap-2 flex-wrap">
+              <Pagination
+                totalPages={totalPages}
+                currentPage={currentPage}
+                pageNumbers={pageNumbers}
+                prevPage={prevPage}
+                goToPage={goToPage}
+                nextPage={nextPage}
+                previous={PREVIOUS}
+                next={NEXT}
+              />
+            </div>
+          )}
+
           {currentData.map(post => (
             <PostCard
               key={post.id}
@@ -182,39 +203,16 @@ export default function CommunityPage() {
           ))}
 
           {totalPages > 1 && (
-            <div className="flex items-center justify-center gap-2 mt-8 flex-wrap">
-              <PaginateButton
-                buttonText="<"
-                onClick={prevPage}
-                disabled={currentPage === 1}
-              />
-
-              {pageNumbers.map((page, index) => {
-                if (page === 'DOTS') {
-                  return (<span key={`dot-${index}`} className="px-2 dark:text-gray-400">...</span>);
-                }
-
-                return (
-                  /*num button*/
-                  <PaginateButton
-                    key={page}
-                    onClick={() => goToPage(page)}
-                    disabled={page === currentPage}
-                    buttonText={page.toString()}
-                    className={
-                      page === currentPage
-                        ? 'bg-sky-500 p-2 rounded'
-                        : 'bg-sky-500/30 p-2 rounded'
-                    }
-                  />
-
-                );
-              })}
-
-              <PaginateButton
-                buttonText=">"
-                onClick={nextPage}
-                disabled={currentPage === totalPages}
+            <div className="flex items-center justify-center gap-2 flex-wrap">
+              <Pagination
+                totalPages={totalPages}
+                currentPage={currentPage}
+                pageNumbers={pageNumbers}
+                prevPage={prevPage}
+                goToPage={goToPage}
+                nextPage={nextPage}
+                previous={PREVIOUS}
+                next={NEXT}
               />
             </div>
           )}

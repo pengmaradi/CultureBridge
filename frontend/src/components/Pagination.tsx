@@ -1,29 +1,63 @@
-type Props = {
-  page: number;
-  totalPages: number;
-  onChange: (page: number) => void;
+import { PaginateButton } from '@/components/PaginateButton';
+import { type PageItem } from '@/hooks/usePagination';
+import type { ReactNode } from 'react';
+
+interface PaginationProps {
+  totalPages: number
+  currentPage: number
+  pageNumbers:  PageItem[]
+  prevPage: () => void
+  goToPage: (num: number) => void
+  nextPage: () => void
+  previous?: string | ReactNode
+  next?: string | ReactNode
 };
 
-export default function Pagination({ page, totalPages, onChange }: Props) {
+export default function Pagination({
+  totalPages,
+  currentPage,
+  pageNumbers,
+  prevPage,
+  goToPage,
+  nextPage,
+  previous = 'previous',
+  next = 'next',
+}: PaginationProps) {
   return (
-    <div className="flex items-center gap-4 mt-6">
-      <button
-        disabled={page <= 1}
-        onClick={() => onChange(page - 1)}
-        className="px-4 py-2 bg-gray-800 rounded disabled:opacity-40"
-      >
-        Prev
-      </button>
-      <span className="text-sm text-gray-300">
-        Page {page} / {totalPages}
-      </span>
-      <button
-        disabled={page >= totalPages}
-        onClick={() => onChange(page + 1)}
-        className="px-4 py-2 bg-gray-800 rounded disabled:opacity-40"
-      >
-        Next
-      </button>
-    </div>
+    <>
+      <PaginateButton
+        buttonText={previous}
+        onClick={prevPage}
+        disabled={currentPage === 1}
+      />
+
+      {pageNumbers.map((page, index) => {
+        if (page === 'DOTS') {
+          return (<span key={`dot-${index}`} className="px-2 dark:text-gray-400">...</span>);
+        }
+
+        return (
+          /*num button*/
+          <PaginateButton
+            key={page}
+            onClick={() => goToPage(page)}
+            disabled={page === currentPage}
+            buttonText={page.toString()}
+            className={
+              page === currentPage
+                ? 'bg-sky-500'
+                : 'bg-sky-500/30'
+            }
+          />
+
+        );
+      })}
+
+      <PaginateButton
+        buttonText={next}
+        onClick={nextPage}
+        disabled={currentPage === totalPages}
+      />
+    </>
   );
 }

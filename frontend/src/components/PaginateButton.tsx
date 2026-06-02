@@ -1,9 +1,9 @@
-import { type ButtonHTMLAttributes } from 'react';
+import { type ButtonHTMLAttributes, type ReactNode } from 'react';
 
 
 interface PaginateButtonProps
   extends ButtonHTMLAttributes<HTMLButtonElement> {
-  buttonText: string
+  buttonText: string | ReactNode
 }
 
 
@@ -13,7 +13,7 @@ export const PaginateButton = ({
   ...props
 }: PaginateButtonProps) => {
 
-  const defaultClass = 'p-2 rounded disabled:cursor-not-allowed disabled:hover:bg-sky-200/30 hover:bg-sky-500';
+  const defaultClass = 'flex justify-center items-center size-10 rounded disabled:cursor-not-allowed shadow-xl cursor-pointer disabled:hover:bg-sky-200/30 hover:bg-sky-700';
 
   return (
     <button
