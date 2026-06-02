@@ -40,7 +40,7 @@ export default function Pagination({
           /*num button*/
           <PaginateButton
             key={page}
-            onClick={() => goToPage(page)}
+            onClick={() => goToPage(page as number)}
             disabled={page === currentPage}
             buttonText={page.toString()}
             className={

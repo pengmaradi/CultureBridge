@@ -13,7 +13,7 @@ export const PaginateButton = ({
   ...props
 }: PaginateButtonProps) => {
 
-  const defaultClass = 'flex justify-center items-center size-10 rounded disabled:cursor-not-allowed shadow-xl cursor-pointer disabled:hover:bg-sky-200/30 hover:bg-sky-700';
+  const defaultClass = 'flex justify-center items-center size-6 rounded disabled:cursor-not-allowed shadow-xl cursor-pointer disabled:hover:bg-sky-200/30 hover:bg-sky-700';
 
   return (
     <button

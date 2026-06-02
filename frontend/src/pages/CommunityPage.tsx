@@ -73,15 +73,11 @@ export default function CommunityPage() {
     const shouldSearch = !search || search.length >= 2;
     const delay = search ? 400 : 0;
 
-    setLoading(true);
-
     const timer = setTimeout(() => {
       if (shouldSearch) {
         getPosts({ search, mine: mineOnly, level })
           .then(r => setPosts(r.data as Post[]))
           .finally(() => setLoading(false));
-      } else {
-        setLoading(false);
       }
     }, delay);
 
