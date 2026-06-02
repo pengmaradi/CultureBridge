@@ -5,6 +5,7 @@ interface UsePaginationOptions<T> {
   data: T[]
   itemsPerPage?: number
   siblingCount?: number
+  resetKey?: string
 }
 
 const getPageNumbers = (
@@ -45,6 +46,7 @@ export function usePagination<T>({
   data,
   itemsPerPage = 10,
   siblingCount = 2,
+  resetKey,
 }: UsePaginationOptions<T>) {
 
   const [currentPage, setCurrentPage] = useState(1);
@@ -87,7 +89,7 @@ export function usePagination<T>({
 
   useEffect(() => {
     setCurrentPage(1);
-  }, [data]);
+  }, [resetKey]);
 
   const goToPage = (page: number) => {
     if (page < 1 || page > totalPages) return;

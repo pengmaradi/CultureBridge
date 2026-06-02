@@ -17,6 +17,19 @@ const SIBLING_COUNT = 2;
 export default function CommunityPage() {
   const [currentLang, setCurrentLang] = useState(i18n.language?.slice(0, 2) || 'en');
   const [posts, setPosts] = useState<Post[]>([]);
+
+  const [loading, setLoading] = useState(true);
+  const username = useAuthStore(s => s.username);
+  const [search, setSearch] = useState('');
+  const [mineOnly, setMineOnly] = useState<boolean>(() => {
+    return localStorage.getItem('community_mine') === 'true';
+  });
+  const [level, setLevel] = useState<number | undefined>(() => {
+    const saved = localStorage.getItem('community_level');
+    return saved ? Number(saved) : undefined;
+  });
+  const { t } = useTranslation();
+
   const {
     currentData,
     currentPage,
@@ -29,18 +42,8 @@ export default function CommunityPage() {
     data: posts,
     itemsPerPage: ITEMS_PER_PAGE,
     siblingCount: SIBLING_COUNT,
+    resetKey: `${search}-${mineOnly}-${level}`,
   });
-  const [loading, setLoading] = useState(true);
-  const username = useAuthStore(s => s.username);
-  const [search, setSearch] = useState('');
-  const [mineOnly, setMineOnly] = useState<boolean>(() => {
-    return localStorage.getItem('community_mine') === 'true';
-  });
-  const [level, setLevel] = useState<number | undefined>(() => {
-    const saved = localStorage.getItem('community_level');
-    return saved ? Number(saved) : undefined;
-  });
-  const { t } = useTranslation();
 
   const handleSetMineOnly = (val: boolean) => {
     setMineOnly(val);
