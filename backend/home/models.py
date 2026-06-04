@@ -26,7 +26,6 @@ class HomePage(Page):
 
     def serve(self, request):
         from django.shortcuts import render
-        from app.secret import get_secret
         from django.conf import settings
         from django.contrib.auth import get_user_model
 

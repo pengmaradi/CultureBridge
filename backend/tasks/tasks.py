@@ -81,8 +81,6 @@ def generate_next_task(self, pair_id: int, hint: str = ""):
 def ensure_all_pairs_have_tasks():
     """定时检查所有 active 配对，补全缺失的任务"""
     from matching.models import UserPair
-    import logging
-    logger = logging.getLogger(__name__)
 
     pairs = UserPair.objects.filter(status='active')
     count = 0
