@@ -52,14 +52,28 @@ class AcceptMatchView(APIView):
 
     def post(self, request):
         username = request.data.get("username")
+        similarity = 0.0
         if not username:
             return Response({"error": "username required"}, status=400)
         try:
             from django.contrib.auth.models import User
             from tasks.tasks import generate_first_task
+            from pgvector.django import CosineDistance
+            from users.models import UserProfile
 
             partner = User.objects.get(username=username)
-            pair, created = create_pair(request.user, partner)
+            current_embedding = request.user.profile.embedding
+
+            if current_embedding is not None:
+                similarity = round(1 - float(
+                    UserProfile.objects.filter(user=partner)
+                    .annotate(dist=CosineDistance("embedding", current_embedding))
+                    .values_list("dist", flat=True)
+                    .first() or 1
+                ), 4)
+
+            pair, created = create_pair(request.user, partner, similarity_score=similarity)
+
             if created:
                 try:
                     generate_first_task.apply_async(args=[pair.id])
