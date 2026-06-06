@@ -60,6 +60,7 @@ KulturBrück introduces:
 ## ⚡ Quick Start & Installation
 
  Follow these steps to set up and run the project locally.
+ You need first docker and DDEV, you can find more information about DDEV [here](https://ddev.readthedocs.io/en/stable/).
 
 ### 1. Environment Configuration
 
