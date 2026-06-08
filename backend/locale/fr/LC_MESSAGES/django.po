@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-04-13 21:14+0200\n"
+"POT-Creation-Date: 2026-06-08 08:13+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -12,44 +12,12 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: home/templates/home/welcome_page.html:29
-msgid "View the release notes"
-msgstr ""
-
-#: home/templates/home/welcome_page.html:42
-msgid "Welcome to your new Wagtail site!"
-msgstr ""
-
-#: home/templates/home/welcome_page.html:54
-msgid "Wagtail Documentation"
-msgstr ""
-
-#: home/templates/home/welcome_page.html:55
-msgid "Topics, references, & how-tos"
-msgstr ""
-
-#: home/templates/home/welcome_page.html:64
-msgid "Tutorial"
-msgstr ""
-
-#: home/templates/home/welcome_page.html:65
-msgid "Build your first Wagtail site"
-msgstr ""
-
-#: home/templates/home/welcome_page.html:75
-msgid "Admin Interface"
-msgstr ""
-
-#: home/templates/home/welcome_page.html:76
-msgid "Create your superuser first!"
-msgstr ""
-
 #: tasks/emails.py:75
 msgid "email_new_task_subject"
 msgstr "[KulturBrücke] Nouvelle tâche avec %(partner)s !"
 
 #: tasks/templates/emails/match_success.html:34
-msgid "It's a Match!"
+msgid "It is a Match!"
 msgstr "C’est un match !"
 
 #: tasks/templates/emails/match_success.html:36
@@ -58,6 +26,7 @@ msgstr "Score de compatibilité"
 
 #: tasks/templates/emails/match_success.html:40
 #: tasks/templates/emails/new_task.html:37
+#: tasks/templates/emails/new_task.txt:14
 msgid "Hallo"
 msgstr "Bonjour"
 
@@ -106,48 +75,63 @@ msgid "update your notifications"
 msgstr "mettre à jour vos notifications"
 
 #: tasks/templates/emails/new_task.html:38
+#: tasks/templates/emails/new_task.txt:15
 msgid "Great news"
 msgstr "Bonne nouvelle"
 
 #: tasks/templates/emails/new_task.html:39
+#: tasks/templates/emails/new_task.txt:16
 msgid "We have found a new cultural exchange task for you"
 msgstr "Nous avons trouvé une nouvelle tâche d’échange culturel pour vous"
 
 #: tasks/templates/emails/new_task.html:40
+#: tasks/templates/emails/new_task.txt:17
 msgid "Ready to build another bridge?"
 msgstr "Prêt à construire un autre pont ?"
 
 #: tasks/templates/emails/new_task.html:43
+#: tasks/templates/emails/new_task.txt:20
 msgid "Level"
 msgstr "Niveau"
 
 #: tasks/templates/emails/new_task.html:49
+#: tasks/templates/emails/new_task.txt:26
 msgid "Start Task Now"
 msgstr "Commencer la tâche maintenant"
 
 #: tasks/templates/emails/new_task.html:56
+#: tasks/templates/emails/new_task.txt:33
 msgid ""
 "You are receiving this as a registered member of KulturBrücke Switzerland."
 msgstr "Vous recevez ceci en tant que membre inscrit de KulturBrücke Suisse."
 
 #: tasks/templates/emails/new_task.html:57
+#: tasks/templates/emails/new_task.txt:34
 msgid "Built with ❤️ in Switzerland."
 msgstr "Créé avec ❤️ en Suisse."
 
 #: users/templates/emails/password_reset.html:10
+#: users/templates/emails/password_reset.txt:2
 msgid "Reset your password"
-msgstr ""
+msgstr "Réinitialisez votre mot de passe"
 
 #: users/templates/emails/password_reset.html:12
 msgid ""
 "Click the button below to reset your password. This link expires in 24 hours."
 msgstr ""
 
+#: users/templates/emails/password_reset.html:17
+msgid "Reset password →"
+msgstr "Réinitialiser le mot de passe →"
+
 #: users/templates/emails/password_reset.html:20
-#, fuzzy
-#| msgid "If you didn't expect this email, you can"
-msgid "If you didn't request this, you can safely ignore this email."
-msgstr "Si vous n’attendiez pas cet e-mail, vous pouvez"
+#: users/templates/emails/password_reset.txt:7
+msgid "If you did not request this, you can safely ignore this email."
+msgstr ""
+
+#: users/templates/emails/password_reset.txt:4
+msgid "Click the link below:"
+msgstr "Cliquez sur le lien ci-dessous:"
 
 #: users/templates/wagtailadmin/feedback_summary.html:4
 msgid "View Detailed Feedbacks"

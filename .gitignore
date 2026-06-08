@@ -39,5 +39,6 @@ media/
 static/
 index.html
 blocks
+*.mo
 
 celerybeat-schedule*

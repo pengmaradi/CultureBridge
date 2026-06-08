@@ -14,42 +14,42 @@ msgstr ""
 
 #: home/templates/home/welcome_page.html:29
 msgid "View the release notes"
-msgstr ""
+msgstr "查看发行说明"
 
 #: home/templates/home/welcome_page.html:42
 msgid "Welcome to your new Wagtail site!"
-msgstr ""
+msgstr "欢迎来到您的全新 Wagtail 网站！"
 
 #: home/templates/home/welcome_page.html:54
 msgid "Wagtail Documentation"
-msgstr ""
+msgstr "鹡鸰文档"
 
 #: home/templates/home/welcome_page.html:55
 msgid "Topics, references, & how-tos"
-msgstr ""
+msgstr "主题、参考资料和操作指南"
 
 #: home/templates/home/welcome_page.html:64
 msgid "Tutorial"
-msgstr ""
+msgstr "Tutorial"
 
 #: home/templates/home/welcome_page.html:65
 msgid "Build your first Wagtail site"
-msgstr ""
+msgstr "建立你的第一个 Wagtail 网站"
 
 #: home/templates/home/welcome_page.html:75
 msgid "Admin Interface"
-msgstr ""
+msgstr "管理员界面"
 
 #: home/templates/home/welcome_page.html:76
 msgid "Create your superuser first!"
-msgstr ""
+msgstr "请先创建超级用户！"
 
 #: tasks/emails.py:75
 msgid "email_new_task_subject"
-msgstr "[KulturBrücke] 您与 %(partner)s 的新任务！"
+msgstr "[文化桥] 您与 %(partner)s 的新任务！"
 
 #: tasks/templates/emails/match_success.html:34
-msgid "It's a Match!"
+msgid "It is a Match!"
 msgstr "匹配成功！"
 
 #: tasks/templates/emails/match_success.html:36
@@ -89,7 +89,7 @@ msgstr "向…打个招呼"
 
 #: tasks/templates/emails/match_success.html:55
 msgid "KulturBrücke Switzerland"
-msgstr "KulturBrücke 瑞士"
+msgstr "瑞士文化桥"
 
 #: tasks/templates/emails/match_success.html:55
 msgid "Connecting cultures through language."
@@ -134,16 +134,14 @@ msgstr "用 ❤️ 于瑞士打造"
 
 #: users/templates/emails/password_reset.html:10
 msgid "Reset your password"
-msgstr ""
+msgstr "重置密码"
 
 #: users/templates/emails/password_reset.html:12
 msgid ""
 "Click the button below to reset your password. This link expires in 24 hours."
-msgstr ""
+msgstr "点击下方按钮重置密码。此链接将在24小时后失效。"
 
 #: users/templates/emails/password_reset.html:20
-#, fuzzy
-#| msgid "If you didn't expect this email, you can"
 msgid "If you didn't request this, you can safely ignore this email."
 msgstr "如果您未预期收到此邮件，您可以"
 

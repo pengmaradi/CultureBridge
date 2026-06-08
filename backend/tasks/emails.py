@@ -116,7 +116,7 @@ def send_match_email(user, partner_name: str, similarity: float):
         }
 
         html_content = render_to_string('emails/match_success.html', context)
-        text_content = f"{_('Hallo')} {user.username}, {_("you've been matched with")} {partner_name} {_('with')} {context['similarity_percent']}% {_('compatibility')}!"
+        text_content = f"{_('Hallo')} {user.username}, {_('you have been matched with')} {partner_name} {_('with')} {context['similarity_percent']}% {_('compatibility')}!"
 
         try:
             send_mail(
