@@ -80,7 +80,7 @@ Create your local environment file by copying the template. This `.env` file is 
 
 > ⚠️ Troubleshooting Frontend 502 Bad Gateway::
 > If the frontend returns a 502 Bad Gateway error, start the frontend service manually:
-> `ddev exec ./frontend-start.sh`
+> `ddev exec .ddev/frontend-start.sh`
 
 
 ### 3. Setup Local LLM Models

@@ -24,12 +24,12 @@ web_extra_daemons:
     command: "/var/www/html/backend/.venv/bin/python -m celery -A app flower --port=5555"
     directory: /var/www/html/backend
   - name: frontend
-    command: "bash /var/www/html/frontend-start.sh"
+    command: "bash /var/www/html/.ddev/frontend-start.sh"
     directory: /var/www/html/frontend
 
 hooks:
   post-start:
-    - exec-host: bash init-pgvector.sh
+    - exec-host: bash .ddev/init-pgvector.sh
     - exec: "[ ! -d /var/www/html/backend/.venv ] && python3 -m venv /var/www/html/backend/.venv || exit 0"
     - exec: "/var/www/html/backend/.venv/bin/pip install -r /var/www/html/backend/requirements.txt"
     - exec: "/var/www/html/backend/.venv/bin/python /var/www/html/backend/manage.py migrate"
