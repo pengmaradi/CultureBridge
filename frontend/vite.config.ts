@@ -35,7 +35,7 @@ export default defineConfig(({ mode }) => {
         clientPort: 443,
         path: '/__vite_hmr',
       },
-      poxy: {
+      proxy: {
         '/api': {
           target: env.PROJECT_BACKEND_URL,
           changeOrigin: true,
@@ -46,7 +46,7 @@ export default defineConfig(({ mode }) => {
 
     build: {
       manifest: true,
-      outDir: resolve(PROJECT_ROOT, OUTPUT),
+      outDir: OUTPUT,
       sourcemap: true,
       emptyOutDir: true,
       copyPublicDir: false,
