@@ -1,19 +1,20 @@
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
+import { lazy, Suspense } from 'react';
 import { useAuthStore } from '@/store/authStore';
-import RegisterPage from '@/pages/RegisterPage';
-import LoginPage from '@/pages/LoginPage';
-import DashboardPage from '@/pages/DashboardPage';
-import TaskPage from '@/pages/TaskPage';
-import FeedbackPage from '@/pages/FeedbackPage';
-import ProfilePage from '@/pages/ProfilePage';
-import MatchesPage from '@/pages/MatchesPage';
+import { useAutoLanguage } from '@/hooks/useAutoLanguage';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
-import CommunityPage from '@/pages/CommunityPage';
-import ForgotPasswordPage from '@/pages/ForgotPasswordPage';
-import ResetPasswordPage from '@/pages/ResetPasswordPage';
-import { useAutoLanguage } from '@/hooks/useAutoLanguage';
 
+const RegisterPage = lazy(() => import('@/pages/RegisterPage'));
+const LoginPage = lazy(() => import('@/pages/LoginPage'));
+const DashboardPage = lazy(() => import('@/pages/DashboardPage'));
+const TaskPage = lazy(() => import('@/pages/TaskPage'));
+const FeedbackPage = lazy(() => import('@/pages/FeedbackPage'));
+const ProfilePage = lazy(() => import('@/pages/ProfilePage'));
+const MatchesPage = lazy(() => import('@/pages/MatchesPage'));
+const CommunityPage = lazy(() => import('@/pages/CommunityPage'));
+const ForgotPasswordPage = lazy(() => import('@/pages/ForgotPasswordPage'));
+const ResetPasswordPage = lazy(() => import('@/pages/ResetPasswordPage'));
 
 const PrivateRoute = ({ children }: { children: React.ReactNode }) => {
   const token = useAuthStore(s => s.token);
@@ -42,58 +43,60 @@ export default function App() {
 
       {/* Main content area */}
       <main className="main">
-        <Routes>
-          {/* Unprotected routes */}
-          <Route
-            path="/register"
-            element={
+        <Suspense>
+          <Routes>
+            {/* Unprotected routes */}
+            <Route
+              path="/register"
+              element={
+                <PublicRoute>
+                  <RegisterPage/>
+                </PublicRoute>
+              }
+            />
+            <Route
+              path="/login"
+              element={
+                <PublicRoute>
+                  <LoginPage/>
+                </PublicRoute>
+              }
+            />
+            <Route path="/forgot-password" element={
               <PublicRoute>
-                <RegisterPage/>
+                <ForgotPasswordPage/>
               </PublicRoute>
-            }
-          />
-          <Route
-            path="/login"
-            element={
+            }/>
+            <Route path="/reset-password/:uid/:token" element={
               <PublicRoute>
-                <LoginPage/>
+                <ResetPasswordPage/>
               </PublicRoute>
-            }
-          />
-          <Route path="/forgot-password" element={
-            <PublicRoute>
-              <ForgotPasswordPage/>
-            </PublicRoute>
-          }/>
-          <Route path="/reset-password/:uid/:token" element={
-            <PublicRoute>
-              <ResetPasswordPage/>
-            </PublicRoute>
-          }/>
+            }/>
 
-          {/* Protected Routes */}
-          <Route path="/" element={
-            <PrivateRoute><DashboardPage/></PrivateRoute>
-          }/>
-          <Route path="/tasks/:taskId" element={
-            <PrivateRoute><TaskPage/></PrivateRoute>
-          }/>
-          <Route path="/tasks/:taskId/feedback" element={
-            <PrivateRoute><FeedbackPage/></PrivateRoute>
-          }/>
-          <Route path="/profile" element={
-            <PrivateRoute><ProfilePage/></PrivateRoute>
-          }/>
-          <Route path="/matches" element={
-            <PrivateRoute><MatchesPage/></PrivateRoute>
-          }/>
-          <Route path="/community" element={
-            <PrivateRoute><CommunityPage/></PrivateRoute>
-          }/>
+            {/* Protected Routes */}
+            <Route path="/" element={
+              <PrivateRoute><DashboardPage/></PrivateRoute>
+            }/>
+            <Route path="/tasks/:taskId" element={
+              <PrivateRoute><TaskPage/></PrivateRoute>
+            }/>
+            <Route path="/tasks/:taskId/feedback" element={
+              <PrivateRoute><FeedbackPage/></PrivateRoute>
+            }/>
+            <Route path="/profile" element={
+              <PrivateRoute><ProfilePage/></PrivateRoute>
+            }/>
+            <Route path="/matches" element={
+              <PrivateRoute><MatchesPage/></PrivateRoute>
+            }/>
+            <Route path="/community" element={
+              <PrivateRoute><CommunityPage/></PrivateRoute>
+            }/>
 
-          {/* 404 Redirect */}
-          <Route path="*" element={<Navigate to="/" replace />}/>
-        </Routes>
+            {/* 404 Redirect */}
+            <Route path="*" element={<Navigate to="/" replace />}/>
+          </Routes>
+        </Suspense>
       </main>
 
       {/* gobal footer */}
