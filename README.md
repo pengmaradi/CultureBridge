@@ -1,12 +1,12 @@
-# 🌉 KulturBrück
+# 🌉 KulturBrücke
 
 > Connecting people through culture, language, and shared experiences.
 
 ---
 
-## 🌟 What is KulturBrück?
+## 🌟 What is KulturBrücke?
 
-**KulturBrück** is a cultural exchange platform that connects people based on shared interests, languages, and goals.
+**KulturBrücke** is a cultural exchange platform that connects people based on shared interests, languages, and goals.
 
 It enables users to:
 
@@ -28,7 +28,7 @@ It enables users to:
 
 ### ✅ Solution
 
-KulturBrück introduces:
+KulturBrücke introduces:
 * A **Smart Matching System** to pair compatible learners.
 * **Task-Based Interaction** providing structured milestones.
 * **AI-Powered Support** for instant translation, explanation, and ice-breaking.
@@ -136,7 +136,7 @@ flowchart LR
     User((User))
     Admin((Admin))
 
-    System[KulturBrück Platform]
+    System[KulturBrücke Platform]
 
     User --> System
     Admin --> System
