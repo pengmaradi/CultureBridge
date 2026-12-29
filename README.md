@@ -8,7 +8,6 @@
 
 **KulturBrücke** is a cultural exchange platform that connects people based on shared interests, languages, and goals.
 
-It enables users to:
 
 It enables users to:
 * 🌍 **Find cultural partners** based on smart criteria.
